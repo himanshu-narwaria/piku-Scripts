@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf9">
+  <meta name="referrer" content="no-referrer">
+  <title>HeeraPadam · Script library</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" class="lotus" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path fill="#f7e1df" d="M24 38C23 29 4 28 6 8q12 2 18 13Q30 10 42 8c2 20-17 21-18 30Z"/>
+        <path d="M16 12Q18 7 24 2q6 5 8 10M24 21v17M1 20q2 19 23 18 21 1 23-18M1 20q8 1 13 6m33-6q-8 1-13 6"/>
+        <path d="M17 41q7-2 14 0"/>
+      </svg>
+      <span>HeeraPadam</span>
+      <span class="brand-sub">Script library</span>
+    </div>
+    <div class="head-actions">
+      <button type="button" id="keys" class="subtle desktop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
+      <div class="export">
+        <button id="download" type="button" class="primary" aria-controls="options" aria-expanded="false">
+          <i data-icon="download"></i><span>Download</span><i data-icon="down"></i>
+        </button>
+        <div id="options" class="popover" hidden>
+          <p>Transcripts · TXT</p>
+          <button id="single" type="button">This video</button>
+          <button id="filtered" type="button">Current results</button>
+          <button id="all" type="button">All videos</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <button class="scrim" id="scrim" type="button" aria-label="Close library" tabindex="-1"></button>
+    <aside id="library" aria-label="Video library">
+      <div class="drawerTitle"><strong>Video library</strong><button class="square" id="dismiss" type="button" aria-label="Close video library"><i data-icon="close"></i></button></div>
+      <div class="browse-tools">
+        <div class="search">
+          <i data-icon="search"></i>
+          <input type="search" id="query" aria-label="Search titles, speakers and transcripts" placeholder="Search title, speaker or transcript" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Show videos by category"></div>
+        <div class="browse-info">
+          <span id="count" role="status"></span>
+          <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Original order</span><i data-icon="down"></i>
+            <select id="order" aria-label="Sort videos">
+              <option value="default">Original order</option>
+              <option value="views">Most viewed</option>
+              <option value="date">Newest upload</option>
+              <option value="short">Shortest first</option>
+              <option value="long">Longest first</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <nav id="list" aria-label="Video results"></nav>
+      <div id="noMatch" class="empty" hidden>
+        <i data-icon="search"></i><strong>No matching videos</strong><p>Try a different word or category.</p>
+        <button class="outline" type="button" id="reset">Show all videos</button>
+      </div>
+    </aside>
+    <main id="reader" aria-label="Current script">
+      <div class="navigation">
+        <button class="browse outline" id="browse" aria-controls="library" aria-expanded="false" type="button"><i data-icon="list"></i>Browse</button>
+        <div class="navigation-left">
+          <button id="prev" type="button" class="square" aria-label="Previous video" title="Previous video (←)"><i data-icon="left"></i></button>
+          <span id="position" aria-live="polite"></span>
+          <button id="next" type="button" class="square" aria-label="Next video" title="Next video (→)"><i data-icon="right"></i></button>
+        </div>
+        <button type="button" id="focus" class="subtle" title="Toggle focus mode (F)" aria-pressed="false"><i data-icon="focus"></i><span>Focus mode</span></button>
+      </div>
+      <div id="scroll" tabindex="0" aria-label="Scrollable transcript">
+        <article id="detail"></article>
+        <div class="empty" id="emptyReader" hidden>
+          <i data-icon="book"></i><strong>No script selected</strong>
+          <button type="button" id="resetReader" class="outline">Show all videos</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="help" aria-labelledby="keysTitle">
+    <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square" aria-label="Close keyboard shortcuts"><i data-icon="close"></i></button></div>
+    <dl>
+      <div><dt>Search videos</dt><dd><kbd>/</kbd></dd></div>
+      <div><dt>Previous or next video</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>Focus mode</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>
+      <div><dt>Change text size</dt><dd><kbd>−</kbd> <kbd>+</kbd></dd></div>
+      <div><dt>Keyboard shortcuts</dt><dd><kbd>?</kbd></dd></div>
+      <div><dt>Close or go back</dt><dd><kbd>Esc</kbd></dd></div>
+    </dl>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to browse the videos and transcripts.</noscript>
+  <script src="library.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
