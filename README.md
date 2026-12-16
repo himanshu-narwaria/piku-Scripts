@@ -1,33 +1,28 @@
-# HeeraPadam script library
+# HeeraPadam Content Plan & Script Library
 
-Browse 30 Hindi and Hinglish YouTube Shorts, split evenly between shayari and conversations about love. The original ten are numbered 01–10. **New** shows 11–30.
+Browse 58 Hindi, Hinglish, and English references — 30 YouTube Shorts (01–30) and 28 downloaded Instagram Reels (31–58), including the curated **Next 10** shoot & edit production pack with local H.264 playback, Hook/B&W Dip/Turn cues, Devanagari + Roman transcripts, and 7-card shoot & edit breakdowns.
 
 ## Open the dashboard
 
-Clone this repository or download and extract the ZIP, then open `index.html` in a browser. The dashboard runs locally with no installation. Keep `library.js`, `styles.css`, `app.js` and the `thumbs` directory beside the HTML file.
+Open `HeeraPadam - Video References.html` in a browser (keep the `videos/` folder beside it for local video playback of reels 31–58), or open `piku-Scripts/index.html` with `library.js`, `styles.css`, `app.js`, and `thumbs/`.
 
-Search by title, speaker or a phrase in the transcript. Hindi and Roman Hindi titles are searchable. Sort by view count, upload date or duration. On a phone, tap **Browse** to switch videos.
-
-- **Watch video** opens the source Short. A timestamp jumps to that point on YouTube.
-- **Focus mode** enlarges the transcript. Use **A−** and **A+** to adjust it.
-- **Copy text** copies the spoken words. **Download** saves a timestamped text file for one video, the filtered results or the entire library.
+- **Next 10** tab filters directly to the 10-clip production lineup (ordered #01–#10) with cue jump buttons, Why It Works notes, and Remotion/Premiere breakdowns.
+- **Reels** tab shows all 28 downloaded Instagram Reels (31–58) with local `<video>` playback, clickable timestamp seeking, live line highlight, and **Both / देवनागरी / Roman** transcript switching.
+- **Shot / Edited** chips save your production progress locally in the browser.
+- **Series Spec** and **Selection Audit** dialogs summarize HeeraPadam's design tokens and Next 10 selection notes.
+- **Focus mode (`F`)** enlarges the transcript as a clean teleprompter.
 
 ## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
 | `/` | Search |
-| `←` or `→` | Previous or next result |
+| `←` or `→` | Previous or next video |
+| `Space` | Play / pause local video |
+| `1`, `2`, `3` | Jump to Hook / B&W Dip / Turn (Next 10) |
 | `F` | Toggle focus mode |
 | `T` | Toggle timestamps |
+| `R` | Cycle script (Both / देवनागरी / Roman) |
 | `−` or `+` | Change text size |
 | `?` | Show shortcuts |
-| `Esc` | Close the active panel or exit focus mode |
-
-## Sources
-
-Each entry links to its source on YouTube. The listed speakers and upload channels may differ. Thumbnails come from those uploads. View and like counts reflect 15 December 2026. Hidden like counts are omitted.
-
-The transcripts follow the spoken audio, with approximate timestamps and notes where speech overlaps or cuts off. Background music is omitted. Recording ideas are suggestions for a new take.
-
-The library works offline. Video playback requires internet access.
+| `Esc` | Close active panel or exit focus mode |

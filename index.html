@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fffdf9">
   <meta name="referrer" content="no-referrer">
-  <title>HeeraPadam · Script library</title>
+  <title>HeeraPadam · Content Plan &amp; Script Library</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,23 +17,35 @@
         <path d="M17 41q7-2 14 0"/>
       </svg>
       <span>HeeraPadam</span>
-      <span class="brand-sub">Script library</span>
+      <span class="brand-sub">Content Plan &amp; Library</span>
     </div>
     <div class="head-actions">
+      <div class="progress-pill" id="progressPill" title="Saved locally in this browser">
+        <span id="shotStat"><b>0</b>/58 shot</span>
+        <span>·</span>
+        <span id="editStat"><b>0</b>/58 edited</span>
+      </div>
+      <button type="button" id="specBtn" class="subtle desktop" title="HeeraPadam series design tokens"><i data-icon="sliders"></i>Series Spec</button>
+      <button type="button" id="auditBtn" class="subtle desktop" title="Next 10 selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
       <button type="button" id="keys" class="subtle desktop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
       <div class="export">
         <button id="download" type="button" class="primary" aria-controls="options" aria-expanded="false">
-          <i data-icon="download"></i><span>Download</span><i data-icon="down"></i>
+          <i data-icon="download"></i><span>Export</span><i data-icon="down"></i>
         </button>
         <div id="options" class="popover" hidden>
           <p>Transcripts · TXT</p>
           <button id="single" type="button">This video</button>
           <button id="filtered" type="button">Current results</button>
           <button id="all" type="button">All videos</button>
+          <p>Next 10 Production Briefs</p>
+          <button id="briefSingle" type="button">This clip edit brief (.txt)</button>
+          <button id="briefNext10" type="button">All Next 10 briefs (.txt)</button>
+          <button id="expJson" type="button">Library data (.json)</button>
         </div>
       </div>
     </div>
   </header>
+
   <div class="workspace">
     <button class="scrim" id="scrim" type="button" aria-label="Close library" tabindex="-1"></button>
     <aside id="library" aria-label="Video library">
@@ -41,7 +53,7 @@
       <div class="browse-tools">
         <div class="search">
           <i data-icon="search"></i>
-          <input type="search" id="query" aria-label="Search titles, speakers and transcripts" placeholder="Search title, speaker or transcript" autocomplete="off" spellcheck="false">
+          <input type="search" id="query" aria-label="Search titles, speakers, transcripts, cues or breakdowns" placeholder="Search title, speaker, script or cue…" autocomplete="off" spellcheck="false">
           <kbd aria-hidden="true">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
         </div>
         <div class="tabs" id="tabs" role="group" aria-label="Show videos by category"></div>
@@ -51,6 +63,7 @@
             <select id="order" aria-label="Sort videos">
               <option value="default">Original order</option>
               <option value="views">Most viewed</option>
+              <option value="likes">Most liked</option>
               <option value="date">Newest upload</option>
               <option value="short">Shortest first</option>
               <option value="long">Longest first</option>
@@ -64,15 +77,20 @@
         <button class="outline" type="button" id="reset">Show all videos</button>
       </div>
     </aside>
+
     <main id="reader" aria-label="Current script">
       <div class="navigation">
-        <button class="browse outline" id="browse" aria-controls="library" aria-expanded="false" type="button"><i data-icon="list"></i>Browse</button>
         <div class="navigation-left">
+          <button class="browse outline" id="browse" aria-controls="library" aria-expanded="false" type="button"><i data-icon="list"></i>Browse</button>
           <button id="prev" type="button" class="square" aria-label="Previous video" title="Previous video (←)"><i data-icon="left"></i></button>
           <span id="position" aria-live="polite"></span>
           <button id="next" type="button" class="square" aria-label="Next video" title="Next video (→)"><i data-icon="right"></i></button>
         </div>
-        <button type="button" id="focus" class="subtle" title="Toggle focus mode (F)" aria-pressed="false"><i data-icon="focus"></i><span>Focus mode</span></button>
+        <div class="nav-right">
+          <button type="button" id="toggleShot" class="check-chip shot-btn" aria-pressed="false" title="Mark video as shot"><span class="chk-box"></span>Shot</button>
+          <button type="button" id="toggleEdited" class="check-chip edit-btn" aria-pressed="false" title="Mark video as edited"><span class="chk-box"></span>Edited</button>
+          <button type="button" id="focus" class="subtle" title="Toggle focus mode / Teleprompter (F)" aria-pressed="false"><i data-icon="focus"></i><span>Focus</span></button>
+        </div>
       </div>
       <div id="scroll" tabindex="0" aria-label="Scrollable transcript">
         <article id="detail"></article>
@@ -83,18 +101,41 @@
       </div>
     </main>
   </div>
+
+  <!-- Series Spec Modal -->
+  <dialog id="specDialog" aria-labelledby="specTitle">
+    <div class="dialogTitle"><h2 id="specTitle">HeeraPadam Series Design Tokens</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p class="dlg-lead">Derived directly from delivered episodes <b>01 Hatasha</b>, <b>02 (Prem)</b>, <b>02.2 (Radhe)</b>, <b>03 (Uska kya)</b>, and <b>04 (Hugs)</b>.</p>
+    <div class="token-grid" id="tokenGrid"></div>
+    <div class="color-row" id="colorRow"></div>
+  </dialog>
+
+  <!-- Selection Audit Modal -->
+  <dialog id="auditDialog" aria-labelledby="auditTitle">
+    <div class="dialogTitle"><h2 id="auditTitle">Next 10 Selection &amp; Exclusion Audit</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="audit-stats" id="auditStats"></div>
+    <p class="dlg-lead" id="auditLead"></p>
+    <h3 class="dlg-sub">Excluded from Next 10 Solo-Camera Cut (still browsable under Reels)</h3>
+    <ul class="excl-list" id="exclList"></ul>
+  </dialog>
+
+  <!-- Keyboard Shortcuts Modal -->
   <dialog id="help" aria-labelledby="keysTitle">
-    <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square" aria-label="Close keyboard shortcuts"><i data-icon="close"></i></button></div>
+    <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square close-dlg" aria-label="Close keyboard shortcuts"><i data-icon="close"></i></button></div>
     <dl>
       <div><dt>Search videos</dt><dd><kbd>/</kbd></dd></div>
       <div><dt>Previous or next video</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
-      <div><dt>Focus mode</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Play / pause local video</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Jump to Hook / B&amp;W Dip / Turn (Next 10)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
+      <div><dt>Focus mode (teleprompter)</dt><dd><kbd>F</kbd></dd></div>
       <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>
+      <div><dt>Cycle script (Both / देवनागरी / Roman)</dt><dd><kbd>R</kbd></dd></div>
       <div><dt>Change text size</dt><dd><kbd>−</kbd> <kbd>+</kbd></dd></div>
       <div><dt>Keyboard shortcuts</dt><dd><kbd>?</kbd></dd></div>
       <div><dt>Close or go back</dt><dd><kbd>Esc</kbd></dd></div>
     </dl>
   </dialog>
+
   <div id="toast" role="status" hidden></div>
   <noscript>Enable JavaScript to browse the videos and transcripts.</noscript>
   <script src="library.js"></script>
