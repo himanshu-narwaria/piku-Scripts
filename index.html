@@ -21,12 +21,12 @@
     </div>
     <div class="head-actions">
       <div class="progress-pill" id="progressPill" title="Saved locally in this browser">
-        <span id="shotStat"><b>0</b>/58 shot</span>
+        <span id="shotStat"><b>0</b>/60 shot</span>
         <span>·</span>
-        <span id="editStat"><b>0</b>/58 edited</span>
+        <span id="editStat"><b>0</b>/60 edited</span>
       </div>
       <button type="button" id="specBtn" class="subtle desktop" title="HeeraPadam series design tokens"><i data-icon="sliders"></i>Series Spec</button>
-      <button type="button" id="auditBtn" class="subtle desktop" title="Next 10 selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
+      <button type="button" id="auditBtn" class="subtle desktop" title="Production plan selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
       <button type="button" id="keys" class="subtle desktop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
       <div class="export">
         <button id="download" type="button" class="primary" aria-controls="options" aria-expanded="false">
@@ -37,9 +37,9 @@
           <button id="single" type="button">This video</button>
           <button id="filtered" type="button">Current results</button>
           <button id="all" type="button">All videos</button>
-          <p>Next 10 Production Briefs</p>
+          <p>Production Briefs</p>
           <button id="briefSingle" type="button">This clip edit brief (.txt)</button>
-          <button id="briefNext10" type="button">All Next 10 briefs (.txt)</button>
+          <button id="briefNext10" type="button">All planned briefs (.txt)</button>
           <button id="expJson" type="button">Library data (.json)</button>
         </div>
       </div>
@@ -59,9 +59,10 @@
         <div class="tabs" id="tabs" role="group" aria-label="Show videos by category"></div>
         <div class="browse-info">
           <span id="count" role="status"></span>
-          <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Original order</span><i data-icon="down"></i>
+          <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Sequence (01 → end)</span><i data-icon="down"></i>
             <select id="order" aria-label="Sort videos">
-              <option value="default">Original order</option>
+              <option value="default">Sequence (01 → end)</option>
+              <option value="newest">Newest added</option>
               <option value="views">Most viewed</option>
               <option value="likes">Most liked</option>
               <option value="date">Newest upload</option>
@@ -112,10 +113,10 @@
 
   <!-- Selection Audit Modal -->
   <dialog id="auditDialog" aria-labelledby="auditTitle">
-    <div class="dialogTitle"><h2 id="auditTitle">Next 10 Selection &amp; Exclusion Audit</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="dialogTitle"><h2 id="auditTitle">Unified Library &amp; Selection Audit</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="audit-stats" id="auditStats"></div>
     <p class="dlg-lead" id="auditLead"></p>
-    <h3 class="dlg-sub">Excluded from Next 10 Solo-Camera Cut (still browsable under Reels)</h3>
+    <h3 class="dlg-sub">Excluded from Solo-Camera Batches (still browsable under Reels)</h3>
     <ul class="excl-list" id="exclList"></ul>
   </dialog>
 
@@ -128,7 +129,7 @@
       <div><dt>Play / pause inline video</dt><dd><kbd>Space</kbd></dd></div>
       <div><dt>Rewind 3 seconds (practice)</dt><dd><kbd>J</kbd></dd></div>
       <div><dt>Toggle Loop / 0.75× slow speed</dt><dd><kbd>L</kbd> <kbd>S</kbd></dd></div>
-      <div><dt>Jump to Hook / B&amp;W Dip / Turn (Next 10)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
+      <div><dt>Jump to Hook / B&amp;W Dip / Turn (Planned clips)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
       <div><dt>Practice / Focus mode (pinned video + big script)</dt><dd><kbd>F</kbd></dd></div>
       <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>
       <div><dt>Cycle script (Both / देवनागरी / Roman)</dt><dd><kbd>R</kbd></dd></div>

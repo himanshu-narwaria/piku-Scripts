@@ -93,7 +93,8 @@ kbd { border: 1px solid var(--edge); padding: 1px 6px; display: inline-block; bo
 .tabs button span { font-size: 11px; opacity: .78; font-variant-numeric: tabular-nums; }
 .tabs button:hover { background: #eee7e2; }
 .tabs button[aria-pressed=true] { background: #462e36; color: #fff; }
-.tabs button[data-tab="next10"][aria-pressed=true] { background: var(--berry); color: #fff; }
+.tabs button[data-tab="planned"][aria-pressed=true],
+.tabs button[data-tab^="batch-"][aria-pressed=true] { background: var(--berry); color: #fff; }
 
 .browse-info { font-size: 12px; font-weight: 500; color: var(--muted); height: 42px; justify-content: space-between; }
 .sort { position: relative; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 5px 6px; margin-right: -6px; border-radius: 6px; }
@@ -122,6 +123,7 @@ kbd { border: 1px solid var(--edge); padding: 1px 6px; display: inline-block; bo
 .kind { color: var(--accent); font-weight: 600; }
 .dot { width: 3px; height: 3px; background: #b5a6a0; border-radius: 50%; flex: none; }
 .n10-tag { padding: 1px 5px; border-radius: 4px; background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #ead09b; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
+.n10-tag.b2 { background: #eaf3f7; color: #1f5670; border-color: #bcd7e4; }
 .number { text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; align-self: start; margin-top: 3px; color: #8c7b7b; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .status-dots { display: flex; gap: 3px; }
 .sdot { width: 6px; height: 6px; border-radius: 50%; background: #dfd7d1; }
@@ -199,6 +201,7 @@ kbd { border: 1px solid var(--edge); padding: 1px 6px; display: inline-block; bo
 .badge .icon { width: 14px; height: 14px; }
 .pill { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; background: #f2ece5; color: #5d4d50; font-size: 11px; font-weight: 600; }
 .pill.n10-pill { background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #ead09b; }
+.pill.n10-pill.b2 { background: #eaf3f7; color: #1f5670; border-color: #bcd7e4; }
 .pill.topup { background: #f3eaf7; color: #673179; }
 .ref { font-size: 12px; color: #827170; font-weight: 600; font-variant-numeric: tabular-nums; }
 

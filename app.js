@@ -61,16 +61,20 @@
   const thumb = item => item.image || ('thumbs/' + item.id + '.jpg');
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
+  const batchOf = item => item.next10 ? (item.next10.batch || 1) : 0;
+  const batches = [...new Set(library.map(batchOf).filter(Boolean))].sort((a, b) => a - b);
+
   const terms = new Map(library.map(item => [item.id, normalize([
-    pad(item.n), item.n, item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
+    pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
     isIG(item) ? 'instagram reel reels local' : 'youtube short shorts',
-    item.next10 ? ('next 10 next10 ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
+    item.next10 ? ('planned next 10 next10 batch ' + batchOf(item) + ' b' + batchOf(item) + ' ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
     ...item.segments.flatMap(s => [s.text, s.roman || ''])
   ].join(' '))]));
 
   const groups = [
     ['all', 'All', () => true],
-    ['next10', 'Next 10', item => !!item.next10],
+    ...(batches.length > 1 ? [['planned', 'Planned', item => !!item.next10]] : []),
+    ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => batchOf(item) === b]),
     ['reels', 'Reels', item => isIG(item)],
     ['shayari', 'Shayari', item => item.kind === 'shayari'],
     ['talk', 'Talks', item => item.kind === 'talk']
@@ -94,12 +98,15 @@
   let ytMountedId = null, ytPaused = false, ytTime = 0, ytReady = false, ytPingTimer = null;
   let toastTimer;
 
+  const isPlanTab = tab => tab === 'planned' || tab.startsWith('batch-');
+
   const sortOrder = mode => {
-    if (mode === 'default' && category === 'next10') {
-      return (a, b) => (a.next10?.n ?? 999) - (b.next10?.n ?? 999);
+    if (mode === 'default' && isPlanTab(category)) {
+      return (a, b) => (batchOf(a) - batchOf(b)) || ((a.next10?.n ?? 999) - (b.next10?.n ?? 999)) || (a.n - b.n);
     }
     const map = {
       default: (a,b) => a.n - b.n,
+      newest: (a,b) => b.n - a.n,
       views: (a,b) => (b.views ?? -1) - (a.views ?? -1) || (b.likes ?? 0) - (a.likes ?? 0) || a.n - b.n,
       likes: (a,b) => (b.likes ?? -1) - (a.likes ?? -1) || (b.views ?? 0) - (a.views ?? 0) || a.n - b.n,
       date: (a,b) => (b.date || '').localeCompare(a.date || '') || a.n - b.n,
@@ -117,10 +124,11 @@
   }
 
   function updateProgressUI() {
-    const pool = category === 'next10' ? library.filter(x => x.next10) : library;
+    const grp = groups.find(g => g[0] === category);
+    const pool = isPlanTab(category) && grp ? library.filter(grp[2]) : library;
     const shot = pool.filter(it => getState(it.id).shot).length;
     const edited = pool.filter(it => getState(it.id).edited).length;
-    const suffix = category === 'next10' ? ' (Next 10)' : '';
+    const suffix = isPlanTab(category) && grp ? ' (' + grp[1] + ')' : '';
     $('shotStat').innerHTML = '<b>' + shot + '</b>/' + pool.length + ' shot' + suffix;
     $('editStat').innerHTML = '<b>' + edited + '</b>/' + pool.length + ' edited';
     if (active) {
@@ -137,8 +145,11 @@
     const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(item.seconds) + '</span></span>';
     const stat = item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isIG(item) ? 'Instagram' : ''));
     const titleLang = hasHindi(item.title) ? ' lang="hi"' : '';
-    const n10Badge = item.next10 ? '<span class="n10-tag">N10 #' + item.next10.number + '</span>' : '';
-    const numDisplay = category === 'next10' && item.next10 ? item.next10.number : pad(item.n);
+    const b = batchOf(item);
+    const n10Badge = item.next10
+      ? '<span class="n10-tag' + (b >= 2 ? ' b2' : '') + '">B' + b + ' #' + item.next10.number + '</span>'
+      : '';
+    const numDisplay = pad(item.n);
     const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(item.title) + '</span>' +
       '<span class="by">' + esc(item.speaker) + '</span><span class="item-meta"><span class="kind">' +
       (item.kind === 'shayari' ? 'Shayari' : 'Talk') + '</span>' +
@@ -166,7 +177,7 @@
     $('count').textContent = matches.length + (matches.length === 1 ? ' video' : ' videos');
     $('clear').hidden = !$('query').value;
     document.querySelector('.search kbd').hidden = !$('clear').hidden;
-    $('orderLabel').textContent = ($('order').value === 'default' && category === 'next10') ? 'Plan order' : $('order').selectedOptions[0].textContent;
+    $('orderLabel').textContent = ($('order').value === 'default' && isPlanTab(category)) ? 'Batch order' : $('order').selectedOptions[0].textContent;
     $('list').innerHTML = matches.map(listItem).join('');
     $('list').hidden = !matches.length;
     $('noMatch').hidden = !!matches.length;
@@ -174,6 +185,8 @@
     $('filtered').textContent = 'Current results (' + matches.length + ')';
     $('single').disabled = !active;
     $('briefSingle').disabled = !(active && active.next10);
+    const plannedCount = library.filter(x => x.next10).length;
+    $('briefNext10').textContent = 'All planned briefs (' + plannedCount + ') (.txt)';
     $('all').textContent = 'All videos (' + library.length + ')';
     if (!remember) $('list').scrollTop = 0;
     show(remember);
@@ -433,8 +446,9 @@
   function buildBriefText(v) {
     const n10 = v.next10;
     if (!n10) return buildTranscriptText([v]);
+    const b = batchOf(v);
     const lines = [
-      'HEERAPADAM NEXT 10 · CLIP #' + n10.number + ' (Library #' + pad(v.n) + ') — ' + v.roman.toUpperCase(),
+      'HEERAPADAM · VIDEO #' + pad(v.n) + ' (BATCH ' + b + ' · #' + n10.number + ') — ' + v.roman.toUpperCase(),
       (v.title !== v.roman ? 'Title: ' + v.title + ' (' + v.roman + ')' : 'Title: ' + v.title),
       'Category: ' + (v.kind === 'shayari' ? 'Shayari & Poetry' : 'Talk') + ' · Language: ' + (v.language || '') + ' · Role: ' + n10.role,
       'Source: ' + n10.source_label + ' · ' + v.speaker + ' (' + v.channel + ') · ' + videoURL(v),
@@ -521,7 +535,7 @@
       '<div class="eyebrow">' +
         '<span class="badge">' + (v.kind === 'shayari' ? icon('feather') + 'Shayari' : icon('mic') + 'Talk') + '</span>' +
         '<span class="ref">#' + pad(v.n) + (ig ? ' · Instagram' : ' · YouTube') + '</span>' +
-        (n10 ? '<span class="pill n10-pill">Next 10 · #' + n10.number + '</span>' : '') +
+        (n10 ? '<span class="pill n10-pill' + (batchOf(v) >= 2 ? ' b2' : '') + '">Batch ' + batchOf(v) + ' · #' + n10.number + '</span>' : '') +
         (v.language ? '<span class="pill">' + esc(v.language) + '</span>' : '') +
         (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill topup">Reference Top-Up</span>' : '') +
       '</div>';
@@ -814,13 +828,13 @@
       const c = au.counts || {};
       $('auditStats').innerHTML = [
         [library.length, 'Total library'],
-        [c.total || 10, 'Next 10 picks'],
-        [(c.shayari || 5) + ' / ' + (c.talk || 5), 'Next 10 S/T'],
+        [c.total || library.filter(x => x.next10).length, 'Planned clips'],
+        [(c.shayari || 0) + ' / ' + (c.talk || 0), 'Planned S/T'],
         [library.filter(isIG).length, 'Local Reels']
       ].map(([v, lbl]) => '<div class="astat"><strong>' + v + '</strong><span>' + lbl + '</span></div>').join('');
       $('auditLead').textContent = au.summary || '';
       $('exclList').innerHTML = (au.excluded_local_clips || []).map(e =>
-        '<li><code>' + esc(e.file) + '</code> (' + Number(e.duration).toFixed(1) + 's) — ' + esc(e.reason) + '</li>'
+        '<li>' + (e.batch ? '<b>[Batch ' + e.batch + ']</b> ' : '') + '<code>' + esc(e.file) + '</code> (' + Number(e.duration).toFixed(1) + 's) — ' + esc(e.reason) + '</li>'
       ).join('');
     }
     document.querySelectorAll('dialog').forEach(dlg => {
@@ -897,12 +911,12 @@
   $('all').onclick = () => download(library);
   $('briefSingle').onclick = () => {
     if (!active || !active.next10) return;
-    saveFile('HeeraPadam - Next 10 #' + active.next10.number + ' ' + active.roman.replace(/[?<>:"/\\|*]/g,'') + '.txt', '\ufeff' + buildBriefText(active));
+    saveFile('HeeraPadam - #' + pad(active.n) + ' B' + batchOf(active) + ' ' + active.roman.replace(/[?<>:"/\\|*]/g,'') + '.txt', '\ufeff' + buildBriefText(active));
   };
   $('briefNext10').onclick = () => {
-    const n10s = library.filter(x => x.next10).sort((a,b) => a.next10.n - b.next10.n);
+    const n10s = library.filter(x => x.next10).sort((a,b) => (batchOf(a) - batchOf(b)) || (a.next10.n - b.next10.n));
     const body = n10s.map(buildBriefText).join('\r\n\r\n============================================================\r\n\r\n');
-    saveFile('HeeraPadam - Next 10 Edit Briefs.txt', '\ufeff' + body);
+    saveFile('HeeraPadam - All Planned Edit Briefs (' + n10s.length + ').txt', '\ufeff' + body);
   };
   $('expJson').onclick = () => {
     const clean = library.map(({ image, ...rest }) => rest);
