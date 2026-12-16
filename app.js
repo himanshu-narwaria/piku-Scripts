@@ -29,6 +29,11 @@
     copy:'<rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M16 5V4a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 4v10A1.5 1.5 0 0 0 5 15.5h.5"/>',
     bulb:'<path d="M9 17v-1c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8v1ZM10 21h4"/>',
     play:'<path stroke="none" fill="currentColor" d="M7 4q0-1.5 1.6-.6L21 11q1.3 1 0 2L8.6 20.6Q7 21.5 7 20Z"/>',
+    pause:'<rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/>',
+    rewind:'<path d="M11 19 2 12l9-7v14Zm11 0-9-7 9-7v14Z"/>',
+    repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    speed:'<path d="M12 14l4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>',
+    pin:'<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1Z"/>',
     sliders:'<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M1 14h6m2-6h6m2 8h6"/>',
     check:'<path d="M20 6 9 17l-5-5"/>',
     camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
@@ -85,6 +90,8 @@
 
   let active = fromHash() || library[0];
   let matches = [], category = 'all', times = true, scriptMode = 'both', focused = false, expanded = false, fontStep = 0;
+  let slowMode = false, loopMode = false, pinnedMobile = false;
+  let ytMountedId = null, ytPaused = false, ytTime = 0, ytReady = false, ytPingTimer = null;
   let toastTimer;
 
   const sortOrder = mode => {
@@ -185,18 +192,196 @@
     selectItem(matches[matches.indexOf(active) + offset]);
   }
 
-  function seekPlayer(sec) {
-    const vid = $('player');
-    if (!vid) {
-      if (active) notify('Local MP4 not loaded — click Original Reel / Watch reel to view');
+  function highlightLineAt(t) {
+    const ul = $('lines');
+    if (!ul) return;
+    ul.querySelectorAll('li').forEach(li => {
+      const st = parseFloat(li.dataset.start), en = parseFloat(li.dataset.end);
+      li.classList.toggle('active-line', t >= st && t <= en + 0.15);
+    });
+  }
+
+  function ytCommand(func, args = []) {
+    const frame = $('ytFrame');
+    if (!frame || !frame.contentWindow) return false;
+    try {
+      frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
+      return true;
+    } catch { return false; }
+  }
+
+  function mountYouTube(item, startSec = 0) {
+    const shell = document.querySelector('#detail .video-shell');
+    if (!shell || !item) return;
+    const sec = Math.max(0, Math.floor(startSec || 0));
+    if (ytMountedId === item.id && $('ytFrame')) {
+      ytTime = sec;
+      ytCommand('seekTo', [sec, true]);
+      ytCommand('setPlaybackRate', [slowMode ? 0.75 : 1]);
+      ytCommand('playVideo');
+      ytPaused = false;
+      syncPracticeButtons();
       return;
     }
-    const go = () => {
-      vid.currentTime = Math.max(0, Math.min(sec, vid.duration || sec));
-      vid.play().catch(() => {});
+    clearInterval(ytPingTimer);
+    ytReady = false;
+    ytTime = sec;
+    shell.className = 'video-shell embed-yt';
+    const originParam = location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '';
+    const src = 'https://www.youtube.com/embed/' + encodeURIComponent(item.id) +
+      '?autoplay=1&rel=0&playsinline=1&enablejsapi=1&start=' + sec + originParam;
+    shell.innerHTML =
+      '<iframe id="ytFrame" src="' + src + '" title="' + esc(item.title) + '"' +
+      ' referrerpolicy="strict-origin-when-cross-origin"' +
+      ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"' +
+      ' allowfullscreen></iframe>';
+    const frame = $('ytFrame');
+    const ping = () => {
+      if (ytReady || !$('ytFrame') || !frame.contentWindow) { clearInterval(ytPingTimer); return; }
+      try { frame.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 'hp-yt' }), '*'); } catch {}
     };
-    if (vid.readyState >= 1) go();
-    else { vid.addEventListener('loadedmetadata', go, { once: true }); vid.load(); }
+    frame.addEventListener('load', () => {
+      ping();
+      ytPingTimer = setInterval(ping, 500);
+      setTimeout(() => clearInterval(ytPingTimer), 6000);
+    });
+    ytMountedId = item.id;
+    ytPaused = false;
+    if (location.protocol === 'file:' && $('fileTip')) $('fileTip').hidden = false;
+    syncPracticeButtons();
+  }
+
+  window.addEventListener('message', event => {
+    if (!event.origin || !/youtube(-nocookie)?\.com$/.test(event.origin)) return;
+    let data = event.data;
+    if (typeof data === 'string') {
+      try { data = JSON.parse(data); } catch { return; }
+    }
+    if (!data || typeof data !== 'object' || !ytMountedId || !$('ytFrame')) return;
+    if (data.event === 'onReady' || data.event === 'initialDelivery') {
+      ytReady = true;
+      clearInterval(ytPingTimer);
+      if (slowMode) ytCommand('setPlaybackRate', [0.75]);
+    }
+    if (data.info && typeof data.info === 'object') {
+      if (typeof data.info.currentTime === 'number') {
+        ytTime = data.info.currentTime;
+        highlightLineAt(ytTime);
+      }
+      if (typeof data.info.playerState === 'number') {
+        const ps = data.info.playerState;
+        if (ps === 1) { ytPaused = false; syncPracticeButtons(); }
+        else if (ps === 2) { ytPaused = true; syncPracticeButtons(); }
+        else if (ps === 0) {
+          if (loopMode) { ytCommand('seekTo', [0, true]); ytCommand('playVideo'); }
+          else { ytPaused = true; syncPracticeButtons(); }
+        }
+      }
+    }
+  });
+
+  function mountInstagramEmbed(item) {
+    const shell = document.querySelector('#detail .video-shell');
+    if (!shell || !item) return;
+    shell.className = 'video-shell embed-ig';
+    shell.innerHTML =
+      '<iframe id="igFrame" src="https://www.instagram.com/reel/' + encodeURIComponent(item.id) + '/embed/"' +
+      ' title="' + esc(item.title) + '" referrerpolicy="strict-origin-when-cross-origin"' +
+      ' allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    const bar = document.querySelector('#detail .codec-bar');
+    if (bar) bar.innerHTML = '<span class="codec-ok online">Instagram Inline Embed</span><span>' + clock(item.seconds) + '</span>';
+    const col = document.querySelector('#detail .player-col');
+    if (col) col.classList.add('ig-embed');
+    const pb = document.querySelector('#detail .practice-bar');
+    if (pb) pb.querySelectorAll('[data-local-only], #pPlay').forEach(el => { el.hidden = true; });
+    if ($('playInline')) $('playInline').hidden = true;
+  }
+
+  function syncPracticeButtons() {
+    const vid = $('player');
+    const playBtn = $('playInline');
+    const pPlay = $('pPlay');
+    if (vid) {
+      vid.playbackRate = slowMode ? 0.75 : 1;
+      vid.loop = loopMode;
+      const playing = !vid.paused && !vid.ended;
+      if (playBtn) playBtn.innerHTML = (playing ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
+      if (pPlay) pPlay.innerHTML = (playing ? icon('pause') + 'Pause' : icon('play') + 'Play');
+    } else if (active && !isIG(active)) {
+      const mounted = ytMountedId === active.id && !!$('ytFrame');
+      if (mounted) ytCommand('setPlaybackRate', [slowMode ? 0.75 : 1]);
+      if (playBtn) playBtn.innerHTML = (mounted && !ytPaused ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
+      if (pPlay) pPlay.innerHTML = (mounted && !ytPaused ? icon('pause') + 'Pause' : icon('play') + 'Play');
+    }
+    if ($('pSlow')) $('pSlow').setAttribute('aria-pressed', String(slowMode));
+    if ($('pLoop')) $('pLoop').setAttribute('aria-pressed', String(loopMode));
+    if ($('pPin')) $('pPin').setAttribute('aria-pressed', String(pinnedMobile));
+  }
+
+  function rewind3s() {
+    const vid = $('player');
+    if (vid) {
+      vid.currentTime = Math.max(0, vid.currentTime - 3);
+      vid.play().catch(() => {});
+      return;
+    }
+    if (active && !isIG(active)) {
+      if (ytMountedId === active.id && $('ytFrame')) {
+        const target = Math.max(0, ytTime - 3);
+        ytTime = target;
+        ytCommand('seekTo', [target, true]);
+        ytCommand('playVideo');
+        ytPaused = false;
+        syncPracticeButtons();
+      } else {
+        mountYouTube(active, 0);
+      }
+    }
+  }
+
+  function togglePlayInline() {
+    if (!active) return;
+    const vid = $('player');
+    if (vid) {
+      if (vid.paused) vid.play().catch(() => {});
+      else vid.pause();
+      syncPracticeButtons();
+      return;
+    }
+    if (!isIG(active)) {
+      if (ytMountedId === active.id && $('ytFrame')) {
+        if (ytPaused) { ytCommand('playVideo'); ytPaused = false; }
+        else { ytCommand('pauseVideo'); ytPaused = true; }
+        syncPracticeButtons();
+      } else {
+        mountYouTube(active, 0);
+      }
+      return;
+    }
+    if ($('igFrame')) {
+      $('igFrame').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      notify('Tap the play button inside the Instagram player');
+    }
+  }
+
+  function seekPlayer(sec) {
+    if (!active) return;
+    const vid = $('player');
+    if (vid) {
+      const go = () => {
+        vid.currentTime = Math.max(0, Math.min(sec, vid.duration || sec));
+        vid.playbackRate = slowMode ? 0.75 : 1;
+        vid.play().catch(() => {});
+      };
+      if (vid.readyState >= 1) go();
+      else { vid.addEventListener('loadedmetadata', go, { once: true }); vid.load(); }
+      return;
+    }
+    if (!isIG(active)) {
+      mountYouTube(active, sec);
+      return;
+    }
+    notify('Playing via Instagram embed — use the inline player controls');
   }
 
   function setControls() {
@@ -227,11 +412,7 @@
 
   function transcriptLine(item, line, idx) {
     const text = clock(line.start);
-    const hasLocal = !!item.video_file;
-    const stamp = hasLocal
-      ? '<button type="button" class="stamp" data-seek="' + line.start + '" title="Jump video to ' + text + '" aria-label="Jump video to ' + text + '">' + text + '</button>'
-      : '<a class="stamp" href="https://www.youtube.com/watch?v=' + item.id + '&amp;t=' + Math.floor(line.start) +
-        's" target="_blank" rel="noopener noreferrer" title="Play from ' + text + '" aria-label="Play from ' + text + '">' + text + '</a>';
+    const stamp = '<button type="button" class="stamp" data-seek="' + line.start + '" title="Play inline from ' + text + '" aria-label="Play inline from ' + text + '">' + text + '</button>';
     const devLang = hasHindi(line.text) ? ' lang="hi"' : '';
     const devSpan = '<span class="line-dev"' + devLang + '>' + highlight(line.text) + '</span>';
     const romSpan = (line.roman && line.roman !== line.text && hasHindi(line.text))
@@ -328,13 +509,18 @@
     const titleLang = hasHindi(v.title) ? ' lang="hi"' : '';
     const bilingual = hasBilingual(v);
     const link = ' target="_blank" rel="noopener noreferrer" href="' + esc(videoURL(v)) + '"';
+    clearInterval(ytPingTimer);
+    ytMountedId = null;
+    ytPaused = false;
+    ytReady = false;
+    ytTime = 0;
     document.title = v.title + ' · HeeraPadam';
-    $('detail').className = v.kind;
+    $('detail').className = v.kind + (pinnedMobile ? ' pinned' : '');
 
     const eyebrow =
       '<div class="eyebrow">' +
         '<span class="badge">' + (v.kind === 'shayari' ? icon('feather') + 'Shayari' : icon('mic') + 'Talk') + '</span>' +
-        '<span class="ref">#' + pad(v.n) + (ig ? ' · Instagram' : '') + '</span>' +
+        '<span class="ref">#' + pad(v.n) + (ig ? ' · Instagram' : ' · YouTube') + '</span>' +
         (n10 ? '<span class="pill n10-pill">Next 10 · #' + n10.number + '</span>' : '') +
         (v.language ? '<span class="pill">' + esc(v.language) + '</span>' : '') +
         (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill topup">Reference Top-Up</span>' : '') +
@@ -346,65 +532,64 @@
       (v.likes != null ? '<span title="' + v.likes.toLocaleString('en-US') + ' likes">' + icon('like') + formatCount(v.likes) + ' likes</span>' : '') +
       (v.date ? '<time datetime="' + v.date + '">' + dateFmt.format(new Date(v.date)) + '</time>' : '');
 
-    let heroHTML = '';
-    if (v.video_file) {
-      const cuesStrip = n10 ? (
-        '<div class="cue-strip">' +
-          '<button type="button" class="cue-btn c-hook" data-seek="' + n10.cues.hook.start + '" title="Jump to Hook (1)"><span class="cue-k">1 · Hook</span><span class="cue-t">' + esc(n10.cues.hook.label) + '</span></button>' +
-          '<button type="button" class="cue-btn c-dip" data-seek="' + n10.cues.dip.start + '" title="Jump to B&amp;W Dip (2)"><span class="cue-k">2 · B&amp;W Dip</span><span class="cue-t">' + esc(n10.cues.dip.label) + '</span></button>' +
-          '<button type="button" class="cue-btn c-turn" data-seek="' + n10.cues.turn.start + '" title="Jump to Turn / Payoff (3)"><span class="cue-k">3 · Turn</span><span class="cue-t">' + esc(n10.cues.turn.label) + '</span></button>' +
-        '</div>'
-      ) : '';
-      const roleWhy = n10 ? (
-        '<div class="role-why"><span class="role-tag">Role · ' + esc(n10.role) + '</span><p class="why-text">' + highlight(n10.why_it_works) + '</p></div>' +
-        '<div class="cue-notes">' +
-          '<div class="cue-note"><strong>Hook (' + esc(n10.cues.hook.label) + ')</strong>' + esc(n10.cues.hook.note) + '</div>' +
-          '<div class="cue-note"><strong>Silence / B&amp;W Dip (' + esc(n10.cues.dip.label) + ')</strong>' + esc(n10.cues.dip.note) + '</div>' +
-          '<div class="cue-note"><strong>Turn / Payoff (' + esc(n10.cues.turn.label) + ')</strong>' + esc(n10.cues.turn.note) + '</div>' +
-        '</div>'
-      ) : '';
-      const linksHTML = n10
-        ? '<button type="button" class="primary" id="copyBrief">' + icon('copy') + '<span>Copy Edit Brief</span></button>' +
-          '<a class="outline"' + link + '>' + icon('ig') + '<span>Original Reel</span></a>' +
-          '<button class="outline" id="link" title="Copy Instagram link">' + icon('link') + '<span>Copy link</span></button>'
-        : '<a class="primary"' + link + '>' + icon('ig') + '<span>Watch reel</span></a>' +
-          '<button class="outline" id="link" title="Copy Instagram link">' + icon('link') + '<span>Copy link</span></button>';
+    const cuesStrip = n10 ? (
+      '<div class="cue-strip">' +
+        '<button type="button" class="cue-btn c-hook" data-seek="' + n10.cues.hook.start + '" title="Jump to Hook (1)"><span class="cue-k">1 · Hook</span><span class="cue-t">' + esc(n10.cues.hook.label) + '</span></button>' +
+        '<button type="button" class="cue-btn c-dip" data-seek="' + n10.cues.dip.start + '" title="Jump to B&amp;W Dip (2)"><span class="cue-k">2 · B&amp;W Dip</span><span class="cue-t">' + esc(n10.cues.dip.label) + '</span></button>' +
+        '<button type="button" class="cue-btn c-turn" data-seek="' + n10.cues.turn.start + '" title="Jump to Turn / Payoff (3)"><span class="cue-k">3 · Turn</span><span class="cue-t">' + esc(n10.cues.turn.label) + '</span></button>' +
+      '</div>'
+    ) : '';
 
-      heroHTML =
-        '<section class="studio-hero">' +
-          '<div class="player-col">' +
-            '<div class="video-shell ' + (v.orientation === '16:9' ? 'landscape' : 'portrait') + '">' +
-              '<video id="player" controls playsinline preload="metadata" poster="' + thumb(v) + '" src="' + esc(v.video_file) + '"></video>' +
-            '</div>' +
-            '<div class="codec-bar">' +
-              '<span class="codec-ok">' + esc((v.vcodec || 'H264').toUpperCase()) + ' + ' + esc((v.acodec || 'AAC').toUpperCase()) + (v.fps ? ' · ' + v.fps + ' fps' : '') + '</span>' +
-              '<span>' + (v.width ? v.width + '×' + v.height + ' · ' : '') + (v.duration ? v.duration.toFixed(1) + 's' : clock(v.seconds)) + '</span>' +
-            '</div>' +
-            cuesStrip +
-          '</div>' +
-          '<div class="dossier">' +
-            eyebrow +
-            '<h1' + titleLang + '>' + highlight(v.title) + '</h1>' +
-            (v.title !== v.roman ? '<p class="roman-sub">' + highlight(v.roman) + '</p>' : '') +
-            '<p class="speaker">' + esc(v.speaker) + credit + '</p>' +
-            '<div class="stats" title="' + platform + ' counts checked ' + checked + '">' + stats + '</div>' +
-            roleWhy +
-            '<div class="links">' + linksHTML + '</div>' +
-          '</div>' +
-        '</section>';
-    } else {
-      heroHTML =
-        '<section class="hero">' +
-          '<a class="poster" aria-label="Watch ' + esc(v.speaker) + ' on ' + platform + '"' + link + '><img src="' + thumb(v) +
-          '" alt=""><span class="play">' + icon('play') + '</span><span class="duration">' + clock(v.seconds) + '</span></a>' +
-          '<div class="details">' + eyebrow +
-          '<h1' + titleLang + '>' + highlight(v.title) + '</h1>' +
-          '<p class="speaker">' + esc(v.speaker) + credit + '</p>' +
-          '<div class="stats" title="' + platform + ' counts checked ' + checked + '">' + stats + '</div>' +
-          '<div class="links"><a class="primary"' + link + '>' + icon('yt') + 'Watch video</a>' +
-          '<button class="outline" id="link" title="Copy YouTube link" aria-label="Copy YouTube link">' + icon('link') + '<span>Copy link</span></button></div></div>' +
-        '</section>';
-    }
+    const roleWhy = n10 ? (
+      '<div class="role-why"><span class="role-tag">Role · ' + esc(n10.role) + '</span><p class="why-text">' + highlight(n10.why_it_works) + '</p></div>' +
+      '<div class="cue-notes">' +
+        '<div class="cue-note"><strong>Hook (' + esc(n10.cues.hook.label) + ')</strong>' + esc(n10.cues.hook.note) + '</div>' +
+        '<div class="cue-note"><strong>Silence / B&amp;W Dip (' + esc(n10.cues.dip.label) + ')</strong>' + esc(n10.cues.dip.note) + '</div>' +
+        '<div class="cue-note"><strong>Turn / Payoff (' + esc(n10.cues.turn.label) + ')</strong>' + esc(n10.cues.turn.note) + '</div>' +
+      '</div>'
+    ) : '';
+
+    const playerHTML = v.video_file
+      ? '<div class="video-shell ' + (v.orientation === '16:9' ? 'landscape' : 'portrait') + '">' +
+          '<video id="player" controls playsinline preload="metadata" poster="' + thumb(v) + '" src="' + esc(v.video_file) + '"></video>' +
+        '</div>' +
+        '<div class="practice-bar">' +
+          '<button type="button" class="pbtn" id="pPlay" title="Play / pause (Space)">' + icon('play') + 'Play</button>' +
+          '<button type="button" class="pbtn" id="pBack" data-local-only title="Rewind 3 seconds (J)">' + icon('rewind') + '−3s</button>' +
+          '<button type="button" class="pbtn" id="pSlow" data-local-only aria-pressed="' + slowMode + '" title="0.75× practice speed (S)">' + icon('speed') + '0.75×</button>' +
+          '<button type="button" class="pbtn" id="pLoop" data-local-only aria-pressed="' + loopMode + '" title="Loop clip while practicing (L)">' + icon('repeat') + 'Loop</button>' +
+          '<button type="button" class="pbtn pin-btn" id="pPin" aria-pressed="' + pinnedMobile + '" title="Pin video while scrolling script">' + icon('pin') + 'Pin</button>' +
+        '</div>' +
+        '<div class="codec-bar">' +
+          '<span class="codec-ok">' + esc((v.vcodec || 'H264').toUpperCase()) + ' + ' + esc((v.acodec || 'AAC').toUpperCase()) + (v.fps ? ' · ' + v.fps + ' fps' : '') + '</span>' +
+          '<span>' + (v.width ? v.width + '×' + v.height + ' · ' : '') + (v.duration ? v.duration.toFixed(1) + 's' : clock(v.seconds)) + '</span>' +
+        '</div>'
+      : '<div class="video-shell portrait">' +
+          '<button type="button" class="poster-btn" id="ytStart" aria-label="Play ' + esc(v.title) + ' inline">' +
+            '<img src="' + thumb(v) + '" alt="">' +
+            '<span class="poster-play">' + icon('play') + '</span>' +
+            '<span class="poster-hint">Play inline</span>' +
+            '<span class="duration">' + clock(v.seconds) + '</span>' +
+          '</button>' +
+        '</div>' +
+        '<div class="practice-bar">' +
+          '<button type="button" class="pbtn" id="pPlay" title="Play / pause inline (Space)">' + icon('play') + 'Play</button>' +
+          '<button type="button" class="pbtn" id="pBack" title="Rewind 3 seconds (J)">' + icon('rewind') + '−3s</button>' +
+          '<button type="button" class="pbtn" id="pSlow" aria-pressed="' + slowMode + '" title="0.75× practice speed (S)">' + icon('speed') + '0.75×</button>' +
+          '<button type="button" class="pbtn" id="pLoop" aria-pressed="' + loopMode + '" title="Loop clip while practicing (L)">' + icon('repeat') + 'Loop</button>' +
+          '<button type="button" class="pbtn pin-btn" id="pPin" aria-pressed="' + pinnedMobile + '" title="Pin video while scrolling script">' + icon('pin') + 'Pin</button>' +
+        '</div>' +
+        '<div class="file-tip" id="fileTip" hidden>YouTube blocks embeds opened directly via <code>file://</code> (Error 153). Run <b>Open HeeraPadam Library.bat</b> (or use the hosted web link) to play YouTube Shorts inline, or <a' + link + '>open on YouTube</a>.</div>' +
+        '<div class="codec-bar">' +
+          '<span class="codec-ok online">YouTube Inline Player</span>' +
+          '<span>' + clock(v.seconds) + '</span>' +
+        '</div>';
+
+    const linksHTML =
+      '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play inline</span></button>' +
+      (n10 ? '<button type="button" class="outline" id="copyBrief">' + icon('copy') + '<span>Copy Edit Brief</span></button>' : '') +
+      '<button type="button" class="outline" id="link" title="Copy ' + platform + ' link">' + icon('link') + '<span>Copy link</span></button>' +
+      '<a class="outline"' + link + '>' + icon(ig ? 'ig' : 'yt') + '<span>Open on ' + platform + '</span></a>';
 
     const breakdownHTML = n10 ? (
       '<section class="breakdown-section">' +
@@ -423,29 +608,43 @@
     ) : '';
 
     const footNote = v.video_file
-      ? 'Click any timestamp to jump the local video. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
-      : 'Timestamps are approximate. Select a time to play that line on YouTube. Counts checked ' + checked + '.';
+      ? 'Video stays pinned beside the script while you practice. Click any timestamp to jump inline. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
+      : 'Video stays pinned beside the script while you practice. Click Play or any timestamp to jump inline without leaving the page. Counts checked ' + checked + '.';
 
     $('detail').innerHTML =
-      heroHTML +
-      '<section class="transcript-section">' +
-        '<div class="script-tools"><h2>Transcript</h2><div class="adjust">' +
-          (bilingual ? '<div class="seg" role="group" aria-label="Script display">' +
-            '<button type="button" data-smode="both">Both</button>' +
-            '<button type="button" data-smode="dev">देवनागरी</button>' +
-            '<button type="button" data-smode="roman">Roman</button>' +
-          '</div>' : '') +
-          '<label class="toggle" title="Show timestamps (T)"><input id="times" type="checkbox"><span class="switch"></span><span>Timestamps</span></label>' +
-          '<div class="font"><button id="smaller" aria-label="Smaller text" title="Smaller text (−)">A−</button><button id="larger" aria-label="Larger text" title="Larger text (+)">A+</button></div>' +
-          '<button class="outline" id="copy" title="Copy transcript without timestamps">' + icon('copy') + '<span>Copy text</span></button></div></div>' +
-        '<ol class="lines" id="lines">' + v.segments.map((s, idx) => transcriptLine(v, s, idx)).join('') + '</ol>' +
-        (v.note ? '<p class="note" lang="hi">' + esc(v.note) + '</p>' : '') +
-        (v.idea ? '<section class="idea">' + icon('bulb') + '<div><h3>Recording idea</h3><p>' + esc(v.idea) + '</p></div></section>' : '') +
-      '</section>' +
+      '<div class="practice-layout">' +
+        '<aside class="player-col">' + playerHTML + cuesStrip + '</aside>' +
+        '<div class="content-col">' +
+          '<section class="dossier">' +
+            eyebrow +
+            '<h1' + titleLang + '>' + highlight(v.title) + '</h1>' +
+            (v.title !== v.roman ? '<p class="roman-sub">' + highlight(v.roman) + '</p>' : '') +
+            '<p class="speaker">' + esc(v.speaker) + credit + '</p>' +
+            '<div class="stats" title="' + platform + ' counts checked ' + checked + '">' + stats + '</div>' +
+            roleWhy +
+            '<div class="links">' + linksHTML + '</div>' +
+          '</section>' +
+          '<section class="transcript-section">' +
+            '<div class="script-tools"><h2>Transcript</h2><div class="adjust">' +
+              (bilingual ? '<div class="seg" role="group" aria-label="Script display">' +
+                '<button type="button" data-smode="both">Both</button>' +
+                '<button type="button" data-smode="dev">देवनागरी</button>' +
+                '<button type="button" data-smode="roman">Roman</button>' +
+              '</div>' : '') +
+              '<label class="toggle" title="Show timestamps (T)"><input id="times" type="checkbox"><span class="switch"></span><span>Timestamps</span></label>' +
+              '<div class="font"><button id="smaller" aria-label="Smaller text" title="Smaller text (−)">A−</button><button id="larger" aria-label="Larger text" title="Larger text (+)">A+</button></div>' +
+              '<button class="outline" id="copy" title="Copy transcript without timestamps">' + icon('copy') + '<span>Copy text</span></button></div></div>' +
+            '<ol class="lines" id="lines">' + v.segments.map((s, idx) => transcriptLine(v, s, idx)).join('') + '</ol>' +
+            (v.note ? '<p class="note" lang="hi">' + esc(v.note) + '</p>' : '') +
+            (v.idea ? '<section class="idea">' + icon('bulb') + '<div><h3>Recording idea</h3><p>' + esc(v.idea) + '</p></div></section>' : '') +
+          '</section>' +
+        '</div>' +
+      '</div>' +
       breakdownHTML +
       '<p class="foot">' + footNote + '</p>';
 
     setControls();
+    syncPracticeButtons();
 
     const firstHit = $('lines').querySelector('mark');
     if (firstHit && firstHit.getBoundingClientRect().bottom > $('scroll').getBoundingClientRect().bottom - 24) {
@@ -455,19 +654,44 @@
     $('detail').querySelectorAll('[data-seek]').forEach(btn => {
       btn.onclick = () => seekPlayer(parseFloat(btn.dataset.seek));
     });
+    if ($('ytStart')) $('ytStart').onclick = () => mountYouTube(v, 0);
+    if ($('playInline')) $('playInline').onclick = togglePlayInline;
+    if ($('pPlay')) $('pPlay').onclick = togglePlayInline;
+    if ($('pBack')) $('pBack').onclick = rewind3s;
+    if ($('pSlow')) $('pSlow').onclick = () => {
+      slowMode = !slowMode;
+      syncPracticeButtons();
+      notify(slowMode ? 'Practice speed: 0.75×' : 'Normal speed: 1×');
+    };
+    if ($('pLoop')) $('pLoop').onclick = () => {
+      loopMode = !loopMode;
+      syncPracticeButtons();
+      notify(loopMode ? 'Loop enabled' : 'Loop off');
+    };
+    if ($('pPin')) $('pPin').onclick = () => {
+      pinnedMobile = !pinnedMobile;
+      $('detail').classList.toggle('pinned', pinnedMobile);
+      syncPracticeButtons();
+    };
+
     const vid = $('player');
     if (vid) {
-      vid.addEventListener('timeupdate', () => {
-        const t = vid.currentTime;
-        $('lines').querySelectorAll('li').forEach(li => {
-          const st = parseFloat(li.dataset.start), en = parseFloat(li.dataset.end);
-          li.classList.toggle('active-line', t >= st && t <= en + 0.15);
-        });
-      });
+      vid.playbackRate = slowMode ? 0.75 : 1;
+      vid.loop = loopMode;
+      vid.addEventListener('play', syncPracticeButtons);
+      vid.addEventListener('pause', syncPracticeButtons);
+      vid.addEventListener('ended', syncPracticeButtons);
+      vid.addEventListener('timeupdate', () => highlightLineAt(vid.currentTime));
+      let triedParent = false;
       vid.addEventListener('error', () => {
-        const shell = vid.closest('.video-shell');
-        if (shell) shell.innerHTML = '<a class="video-fallback"' + link + '><img src="' + thumb(v) + '" alt=""><span class="play">' + icon('play') + '</span><span class="duration">' + clock(v.seconds) + '</span></a>';
-      }, { once: true });
+        if (!triedParent && v.video_file && !v.video_file.startsWith('../')) {
+          triedParent = true;
+          vid.src = '../' + v.video_file;
+          vid.load();
+          return;
+        }
+        mountInstagramEmbed(v);
+      });
     }
 
     $('times').onchange = () => { times = $('times').checked; setControls(); };
@@ -564,8 +788,8 @@
     focused = on;
     document.body.classList.toggle('focused', on);
     $('focus').setAttribute('aria-pressed', String(on));
-    $('focus').innerHTML = on ? icon('shrink') + '<span>Exit focus</span>' : icon('focus') + '<span>Focus</span>';
-    $('focus').setAttribute('aria-label', on ? 'Exit focus' : 'Focus mode');
+    $('focus').innerHTML = on ? icon('shrink') + '<span>Exit practice</span>' : icon('focus') + '<span>Practice</span>';
+    $('focus').setAttribute('aria-label', on ? 'Exit practice mode' : 'Practice mode');
     $('scroll').scrollTop = 0;
     if (!on) reveal();
   }
@@ -724,10 +948,18 @@
       event.preventDefault();
       navigate(key === 'ArrowLeft' ? -1 : 1);
       if (event.target.matches('.result')) $('list').querySelector('[aria-current]')?.focus({preventScroll:true});
-    } else if (key === ' ' && $('player') && !event.target.matches('button,a')) {
+    } else if (key === ' ' && !event.target.matches('button,a')) {
       event.preventDefault();
-      const vid = $('player');
-      vid.paused ? vid.play().catch(() => {}) : vid.pause();
+      togglePlayInline();
+    } else if (key.toLowerCase() === 'j' && ($('player') || !isIG(active))) {
+      event.preventDefault();
+      rewind3s();
+    } else if (key.toLowerCase() === 's' && ($('player') || !isIG(active))) {
+      slowMode = !slowMode; syncPracticeButtons();
+      notify(slowMode ? 'Practice speed: 0.75×' : 'Normal speed: 1×');
+    } else if (key.toLowerCase() === 'l' && ($('player') || !isIG(active))) {
+      loopMode = !loopMode; syncPracticeButtons();
+      notify(loopMode ? 'Loop enabled' : 'Loop off');
     } else if (key === '1' && active.next10) seekPlayer(active.next10.cues.hook.start);
     else if (key === '2' && active.next10) seekPlayer(active.next10.cues.dip.start);
     else if (key === '3' && active.next10) seekPlayer(active.next10.cues.turn.start);
@@ -743,7 +975,7 @@
 
   small.addEventListener('change', () => { setDrawer(false); reveal(); });
   $('library').inert = small.matches;
-  $('focus').setAttribute('aria-label', 'Focus mode');
+  $('focus').setAttribute('aria-label', 'Practice mode');
   initModals();
   clearFilters();
   refresh(true);
