@@ -20,10 +20,10 @@
       <span class="brand-sub">Content Plan &amp; Library</span>
     </div>
     <div class="head-actions">
-      <div class="progress-pill" id="progressPill" title="Saved locally in this browser">
-        <span id="shotStat"><b>0</b>/75 shot</span>
-        <span>·</span>
-        <span id="editStat"><b>0</b>/75 edited</span>
+      <div class="progress-pill" id="progressPill" title="Saved locally in this browser — click to filter">
+        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/75 shot</button>
+        <span class="stat-sep">·</span>
+        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/75 edited</button>
       </div>
       <button type="button" id="specBtn" class="subtle desktop" title="HeeraPadam series design tokens"><i data-icon="sliders"></i>Series Spec</button>
       <button type="button" id="auditBtn" class="subtle desktop" title="Production plan selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
@@ -59,17 +59,21 @@
         <div class="tabs" id="tabs" role="group" aria-label="Show videos by category"></div>
         <div class="browse-info">
           <span id="count" role="status"></span>
-          <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Sequence (01 → end)</span><i data-icon="down"></i>
-            <select id="order" aria-label="Sort videos">
-              <option value="default">Sequence (01 → end)</option>
-              <option value="newest">Newest added</option>
-              <option value="views">Most viewed</option>
-              <option value="likes">Most liked</option>
-              <option value="date">Newest upload</option>
-              <option value="short">Shortest first</option>
-              <option value="long">Longest first</option>
-            </select>
-          </label>
+          <div class="sort-wrap">
+            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">75→1</button>
+            <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Newest added</span><i data-icon="down"></i>
+              <select id="order" aria-label="Sort videos">
+                <option value="newest" selected>Newest added</option>
+                <option value="edited">Recently edited</option>
+                <option value="default">Sequence (01 → end)</option>
+                <option value="views">Most viewed</option>
+                <option value="likes">Most liked</option>
+                <option value="date">Newest upload</option>
+                <option value="short">Shortest first</option>
+                <option value="long">Longest first</option>
+              </select>
+            </label>
+          </div>
         </div>
       </div>
       <nav id="list" aria-label="Video results"></nav>

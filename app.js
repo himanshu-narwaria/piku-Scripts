@@ -5,6 +5,7 @@
   const library = window.HEERA_LIBRARY || [];
   const meta = window.HEERA_META || {};
   const STORE_KEY = 'heerapadam_next10_progress_v1';
+  const SORT_KEY = 'heerapadam_sort_v1';
 
   const icons = {
     search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
@@ -63,27 +64,39 @@
 
   const batchOf = item => item.next10 ? (item.next10.batch || 1) : 0;
   const batches = [...new Set(library.map(batchOf).filter(Boolean))].sort((a, b) => a - b);
+  const latestFrom = meta.sequence?.latest_added_from || (() => {
+    const dated = library.filter(v => v.checked);
+    if (!dated.length) return Math.max(1, library.length - 14);
+    const newestDate = dated[dated.length - 1].checked;
+    const first = dated.find(v => v.checked === newestDate);
+    return first ? first.n : Math.max(1, library.length - 14);
+  })();
+  const isLatest = item => item.n >= latestFrom;
+
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { progress = {}; }
+  const saveProgress = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch {} };
+  const getState = id => progress[id] || { shot: false, edited: false };
 
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
     isIG(item) ? 'instagram reel reels local' : 'youtube short shorts',
+    isLatest(item) ? 'latest new recent recently added' : '',
     item.next10 ? ('planned next 10 next10 batch ' + batchOf(item) + ' b' + batchOf(item) + ' ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
     ...item.segments.flatMap(s => [s.text, s.roman || ''])
   ].join(' '))]));
 
   const groups = [
     ['all', 'All', () => true],
+    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'Latest', item => isLatest(item)]] : []),
+    ['edited', 'Edited', item => !!getState(item.id).edited, true],
+    ['shot', 'Shot', item => !!getState(item.id).shot, true],
     ...(batches.length > 1 ? [['planned', 'Planned', item => !!item.next10]] : []),
     ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => batchOf(item) === b]),
     ['reels', 'Reels', item => isIG(item)],
     ['shayari', 'Shayari', item => item.kind === 'shayari'],
     ['talk', 'Talks', item => item.kind === 'talk']
-  ].filter(group => library.some(group[2]));
-
-  let progress = {};
-  try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { progress = {}; }
-  const saveProgress = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch {} };
-  const getState = id => progress[id] || { shot: false, edited: false };
+  ].filter(group => group[3] || library.some(group[2]));
 
   const small = matchMedia('(max-width: 860px)');
   const fromHash = () => {
@@ -92,28 +105,51 @@
     return library.find(v => v.id === h || pad(v.n) === h || String(v.n) === h);
   };
 
-  let active = fromHash() || library[0];
+  let savedSort = 'newest';
+  try {
+    const s = localStorage.getItem(SORT_KEY);
+    if (s && ['newest', 'edited', 'default', 'views', 'likes', 'date', 'short', 'long'].includes(s)) savedSort = s;
+  } catch {}
+  const saveSort = val => { try { localStorage.setItem(SORT_KEY, val); } catch {} };
+
+  let active = fromHash() || null;
   let matches = [], category = 'all', times = true, scriptMode = 'both', focused = false, expanded = false, fontStep = 0;
-  let slowMode = false, loopMode = false, pinnedMobile = false;
+  let slowMode = false, loopMode = false, pinnedMobile = false, planOrderOverride = false;
   let ytMountedId = null, ytPaused = false, ytTime = 0, ytReady = false, ytPingTimer = null;
   let toastTimer;
 
   const isPlanTab = tab => tab === 'planned' || tab.startsWith('batch-');
 
   const sortOrder = mode => {
-    if (mode === 'default' && isPlanTab(category)) {
+    if (isPlanTab(category) && !planOrderOverride && (mode === 'newest' || mode === 'default')) {
       return (a, b) => (batchOf(a) - batchOf(b)) || ((a.next10?.n ?? 999) - (b.next10?.n ?? 999)) || (a.n - b.n);
     }
+    if (category === 'edited' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
+      return (a, b) => ((getState(b.id).editedAt || 0) - (getState(a.id).editedAt || 0)) || (b.n - a.n);
+    }
+    if (category === 'shot' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
+      return (a, b) => ((getState(b.id).shotAt || 0) - (getState(a.id).shotAt || 0)) || (b.n - a.n);
+    }
     const map = {
-      default: (a,b) => a.n - b.n,
       newest: (a,b) => b.n - a.n,
+      edited: (a,b) => {
+        const sa = getState(a.id), sb = getState(b.id);
+        const ea = sa.edited ? (sa.editedAt || 1) : 0;
+        const eb = sb.edited ? (sb.editedAt || 1) : 0;
+        if (eb !== ea) return eb - ea;
+        const sha = sa.shot ? (sa.shotAt || 1) : 0;
+        const shb = sb.shot ? (sb.shotAt || 1) : 0;
+        if (shb !== sha) return shb - sha;
+        return b.n - a.n;
+      },
+      default: (a,b) => a.n - b.n,
       views: (a,b) => (b.views ?? -1) - (a.views ?? -1) || (b.likes ?? 0) - (a.likes ?? 0) || a.n - b.n,
       likes: (a,b) => (b.likes ?? -1) - (a.likes ?? -1) || (b.views ?? 0) - (a.views ?? 0) || a.n - b.n,
       date: (a,b) => (b.date || '').localeCompare(a.date || '') || a.n - b.n,
       short: (a,b) => a.seconds - b.seconds || a.n - b.n,
       long: (a,b) => b.seconds - a.seconds || a.n - b.n
     };
-    return map[mode] || map.default;
+    return map[mode] || map.newest;
   };
 
   function notify(text) {
@@ -131,6 +167,8 @@
     const suffix = isPlanTab(category) && grp ? ' (' + grp[1] + ')' : '';
     $('shotStat').innerHTML = '<b>' + shot + '</b>/' + pool.length + ' shot' + suffix;
     $('editStat').innerHTML = '<b>' + edited + '</b>/' + pool.length + ' edited';
+    $('shotStat').setAttribute('aria-pressed', String(category === 'shot'));
+    $('editStat').setAttribute('aria-pressed', String(category === 'edited'));
     if (active) {
       const st = getState(active.id);
       $('toggleShot').setAttribute('aria-pressed', String(!!st.shot));
@@ -148,7 +186,7 @@
     const b = batchOf(item);
     const n10Badge = item.next10
       ? '<span class="n10-tag' + (b >= 2 ? ' b2' : '') + '">B' + b + ' #' + item.next10.number + '</span>'
-      : '';
+      : (isLatest(item) ? '<span class="n10-tag new-tag">NEW</span>' : '');
     const numDisplay = pad(item.n);
     const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(item.title) + '</span>' +
       '<span class="by">' + esc(item.speaker) + '</span><span class="item-meta"><span class="kind">' +
@@ -168,16 +206,28 @@
     const group = groups.find(g => g[0] === category) || groups[0];
     matches = subset.filter(group[2]).sort(sortOrder($('order').value));
     if (!matches.includes(active)) active = matches[0] || null;
-    for (const [type, , accept] of groups) {
+    for (const [type, , accept, dynamic] of groups) {
       const tab = document.querySelector('[data-tab="' + type + '"]');
       if (!tab) continue;
+      const cnt = subset.filter(accept).length;
+      if (dynamic) tab.hidden = (cnt === 0 && category !== type);
       tab.setAttribute('aria-pressed', String(type === category));
-      tab.querySelector('span').textContent = subset.filter(accept).length;
+      tab.querySelector('span').textContent = cnt;
     }
     $('count').textContent = matches.length + (matches.length === 1 ? ' video' : ' videos');
     $('clear').hidden = !$('query').value;
     document.querySelector('.search kbd').hidden = !$('clear').hidden;
-    $('orderLabel').textContent = ($('order').value === 'default' && isPlanTab(category)) ? 'Batch order' : $('order').selectedOptions[0].textContent;
+    const ord = $('order').value;
+    const usingBatch = isPlanTab(category) && !planOrderOverride && (ord === 'newest' || ord === 'default');
+    const usingRecentStatus = (category === 'edited' || category === 'shot') && (ord === 'newest' || ord === 'default' || ord === 'edited');
+    $('orderLabel').textContent = usingBatch ? 'Batch order' : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : 'Recently shot') : $('order').selectedOptions[0].textContent);
+    const flipBtn = $('flipOrder');
+    if (flipBtn) {
+      const isDesc = ord === 'newest';
+      flipBtn.textContent = isDesc ? (library.length + '→1') : ('1→' + library.length);
+      flipBtn.setAttribute('aria-pressed', String(isDesc));
+      flipBtn.title = isDesc ? 'Showing newest first — click for 01 → ' + library.length : 'Showing oldest first — click for newest first (' + library.length + ' → 01)';
+    }
     $('list').innerHTML = matches.map(listItem).join('');
     $('list').hidden = !matches.length;
     $('noMatch').hidden = !!matches.length;
@@ -854,15 +904,39 @@
 
   function clearFilters() {
     category = 'all';
+    planOrderOverride = false;
     $('query').value = '';
-    $('order').value = 'default';
+    $('order').value = savedSort;
   }
 
-  $('tabs').innerHTML = groups.map(([key, label]) => '<button type="button" data-tab="' + key + '">' + label + ' <span></span></button>').join('');
+  $('tabs').innerHTML = groups.map(([key, label, , dynamic]) => '<button type="button" data-tab="' + key + '"' + (dynamic ? ' hidden' : '') + '>' + label + ' <span></span></button>').join('');
   $('tabs').onclick = event => {
     const button = event.target.closest('[data-tab]');
     if (!button || category === button.dataset.tab) return;
     category = button.dataset.tab;
+    planOrderOverride = false;
+    updateResults();
+  };
+  $('shotStat').onclick = () => {
+    const count = library.filter(it => getState(it.id).shot).length;
+    if (!count && category !== 'shot') { notify('No videos marked Shot yet'); return; }
+    category = category === 'shot' ? 'all' : 'shot';
+    planOrderOverride = false;
+    updateResults();
+  };
+  $('editStat').onclick = () => {
+    const count = library.filter(it => getState(it.id).edited).length;
+    if (!count && category !== 'edited') { notify('No videos marked Edited yet'); return; }
+    category = category === 'edited' ? 'all' : 'edited';
+    planOrderOverride = false;
+    updateResults();
+  };
+  $('flipOrder').onclick = () => {
+    const next = $('order').value === 'newest' ? 'default' : 'newest';
+    $('order').value = next;
+    savedSort = next;
+    saveSort(next);
+    planOrderOverride = isPlanTab(category);
     updateResults();
   };
   $('list').onclick = event => {
@@ -874,9 +948,14 @@
     if (event.key === 'Enter' && active) { selectItem(active); $('scroll').focus(); }
     if (event.key === 'ArrowDown') { event.preventDefault(); $('list').firstElementChild?.focus(); }
   };
-  $('order').onchange = updateResults;
+  $('order').onchange = () => {
+    savedSort = $('order').value;
+    saveSort(savedSort);
+    planOrderOverride = isPlanTab(category);
+    updateResults();
+  };
   $('clear').onclick = () => { $('query').value = ''; updateResults(); $('query').focus(); };
-  $('reset').onclick = $('resetReader').onclick = () => { clearFilters(); updateResults(); };
+  $('reset').onclick = $('resetReader').onclick = () => { savedSort = 'newest'; saveSort('newest'); clearFilters(); updateResults(); };
   $('prev').onclick = () => navigate(-1);
   $('next').onclick = () => navigate(1);
   $('focus').onclick = () => setFocus(!focused);
@@ -890,6 +969,7 @@
     if (!active) return;
     const st = { ...getState(active.id) };
     st.shot = !st.shot;
+    st.shotAt = st.shot ? Date.now() : 0;
     progress[active.id] = st;
     saveProgress();
     refresh(true);
@@ -899,6 +979,7 @@
     if (!active) return;
     const st = { ...getState(active.id) };
     st.edited = !st.edited;
+    st.editedAt = st.edited ? Date.now() : 0;
     progress[active.id] = st;
     saveProgress();
     refresh(true);
@@ -926,7 +1007,7 @@
   document.addEventListener('focusin', event => { if (!event.target.closest('.export')) setMenu(false); });
 
   window.addEventListener('hashchange', () => {
-    const next = fromHash() || library[0];
+    const next = fromHash() || matches[0] || library[0];
     if (next === active) return;
     if (!matches.includes(next)) { clearFilters(); refresh(); }
     selectItem(next, false);

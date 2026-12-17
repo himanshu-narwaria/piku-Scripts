@@ -17,7 +17,8 @@ Unified sequential catalog of **75** Hindi, Hinglish, and English references —
 - **Practice Controls:** Built-in **Play/Pause**, **−3s** rewind, **0.75×** slow speed, **Loop**, and live active-line highlighting.
 - **Planned / Batch 1 / Batch 2** tabs filter directly to each curated 10-clip production lineup with cue jump buttons, Why It Works notes, and Remotion/Premiere breakdowns (while preserving each video's permanent `#01`–`#75` sequence number).
 - **Reels** tab shows all 45 local Instagram Reels (`#31`–`#75`) with local `<video>` playback (falling back to `../videos/` and inline Instagram embed if hosted without local MP4s), clickable timestamp seeking, and **Both / देवनागरी / Roman** transcript switching.
-- **Shot / Edited** chips save your production progress locally in the browser.
+- **Newest-First & Latest Tab:** Opens sorted **Newest added (`75 → 01`)** by default with a **Latest** tab (`#61`–`#75`), a one-click **`75→1` / `1→75`** flip button, and a **Recently edited** sort option.
+- **Shot / Edited** chips save your production progress (with timestamps) locally in the browser; click the header **shot** / **edited** counters (or the dynamic **Edited** / **Shot** tabs) to jump straight to recently marked clips.
 - **Series Spec** and **Selection Audit** dialogs summarize HeeraPadam's design tokens and batch selection notes.
 - **Practice mode (`F`)** hides chrome and enlarges the transcript as a clean teleprompter while keeping the inline video pinned beside it.
 

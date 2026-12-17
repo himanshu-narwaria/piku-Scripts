@@ -66,8 +66,15 @@ mark { color: inherit; background: #ffe3a3; border-radius: 3px; padding: 0 1px; 
 .lotus { width: 36px; height: 36px; color: var(--berry); flex: none; }
 .brand-sub { border-left: 1px solid #d9cdc5; padding-left: 16px; margin-left: 6px; color: #766568; font: 550 13.5px/1.3 var(--sans); letter-spacing: 0; white-space: nowrap; }
 .head-actions { gap: 8px; flex-wrap: nowrap; }
-.progress-pill { gap: 7px; padding: 5px 11px; border-radius: 99px; background: var(--rail); border: 1px solid var(--edge); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress-pill { gap: 4px; padding: 3px 5px; border-radius: 99px; background: var(--rail); border: 1px solid var(--edge); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .progress-pill b { color: var(--ink-deep); font-weight: 650; }
+.stat-sep { opacity: .55; padding: 0 1px; }
+.stat-filter { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 99px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.stat-filter:hover { background: #ede5de; color: var(--ink); }
+.stat-filter[aria-pressed=true]#shotStat { background: var(--amber-bg); color: var(--amber-ink); box-shadow: inset 0 0 0 1px #e6c281; }
+.stat-filter[aria-pressed=true]#shotStat b { color: var(--amber-ink); }
+.stat-filter[aria-pressed=true]#editStat { background: var(--teal-tint); color: var(--teal); box-shadow: inset 0 0 0 1px #aad0c6; }
+.stat-filter[aria-pressed=true]#editStat b { color: var(--teal); }
 .export { position: relative; }
 .popover { box-shadow: 0 12px 34px #4a242622; z-index: 20; position: absolute; top: calc(100% + 8px); right: 0; width: 236px; padding: 6px; border-radius: 12px; background: #fffefa; border: 1px solid var(--edge); }
 .popover p { font-size: 10.5px; text-transform: uppercase; font-weight: 650; color: var(--muted); padding: 8px 11px 6px; letter-spacing: .09em; }
@@ -93,10 +100,18 @@ kbd { border: 1px solid var(--edge); padding: 1px 6px; display: inline-block; bo
 .tabs button span { font-size: 11px; opacity: .78; font-variant-numeric: tabular-nums; }
 .tabs button:hover { background: #eee7e2; }
 .tabs button[aria-pressed=true] { background: #462e36; color: #fff; }
+.tabs button[data-tab="latest"] { color: var(--berry); }
+.tabs button[data-tab="latest"][aria-pressed=true],
 .tabs button[data-tab="planned"][aria-pressed=true],
 .tabs button[data-tab^="batch-"][aria-pressed=true] { background: var(--berry); color: #fff; }
+.tabs button[data-tab="edited"] { color: var(--teal); }
+.tabs button[data-tab="edited"][aria-pressed=true] { background: var(--teal); color: #fff; }
 
-.browse-info { font-size: 12px; font-weight: 500; color: var(--muted); height: 42px; justify-content: space-between; }
+.browse-info { font-size: 12px; font-weight: 500; color: var(--muted); height: 42px; justify-content: space-between; gap: 6px; }
+.sort-wrap { display: inline-flex; align-items: center; gap: 4px; }
+.flip-btn { font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; padding: 3px 7px; border-radius: 6px; border: 1px solid var(--edge); background: #fff; color: #5e4d51; min-height: 25px; }
+.flip-btn:hover { background: #eee7e2; border-color: #d5c3c3; color: var(--berry); }
+.flip-btn[aria-pressed=true] { background: var(--blush); border-color: #e2bfc8; color: var(--berry); }
 .sort { position: relative; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; padding: 5px 6px; margin-right: -6px; border-radius: 6px; }
 .sort .icon { width: 14px; height: 14px; }
 .sort select { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 13.5px; }
@@ -124,6 +139,7 @@ kbd { border: 1px solid var(--edge); padding: 1px 6px; display: inline-block; bo
 .dot { width: 3px; height: 3px; background: #b5a6a0; border-radius: 50%; flex: none; }
 .n10-tag { padding: 1px 5px; border-radius: 4px; background: var(--amber-bg); color: var(--amber-ink); border: 1px solid #ead09b; font-size: 10px; font-weight: 700; letter-spacing: .02em; }
 .n10-tag.b2 { background: #eaf3f7; color: #1f5670; border-color: #bcd7e4; }
+.n10-tag.new-tag { background: var(--blush); color: var(--berry); border-color: #e8c4cd; }
 .number { text-align: right; font-size: 11px; font-variant-numeric: tabular-nums; font-weight: 600; align-self: start; margin-top: 3px; color: #8c7b7b; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
 .status-dots { display: flex; gap: 3px; }
 .sdot { width: 6px; height: 6px; border-radius: 50%; background: #dfd7d1; }
