@@ -519,7 +519,7 @@
     const ig = isIG(v);
     const n10 = v.next10 || null;
     const platform = ig ? 'Instagram' : 'YouTube';
-    const checked = ig ? '16 December 2026' : '15 December 2026';
+    const checked = v.checked || (ig ? '16 December 2026' : '15 December 2026');
     const titleLang = hasHindi(v.title) ? ' lang="hi"' : '';
     const bilingual = hasBilingual(v);
     const link = ' target="_blank" rel="noopener noreferrer" href="' + esc(videoURL(v)) + '"';
