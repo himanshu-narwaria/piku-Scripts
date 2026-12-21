@@ -20,11 +20,16 @@
       <span class="brand-sub">Content Plan &amp; Library</span>
     </div>
     <div class="head-actions">
-      <div class="progress-pill" id="progressPill" title="Saved locally in this browser — click to filter">
-        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/75 shot</button>
+      <div class="progress-pill" id="progressPill" title="Saved &amp; synced — click any counter to filter">
+        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/106 shot</button>
         <span class="stat-sep">·</span>
-        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/75 edited</button>
+        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/106 edited</button>
+        <span class="stat-sep" id="hidSep" hidden>·</span>
+        <button type="button" id="hidStat" class="stat-filter" aria-pressed="false" hidden title="Show hidden videos"><b>0</b> hidden</button>
       </div>
+      <button type="button" id="syncBtn" class="outline sync-btn" title="Live sync &amp; share hidden / shot / edited updates">
+        <span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncLabel">Share</span>
+      </button>
       <button type="button" id="specBtn" class="subtle desktop" title="HeeraPadam series design tokens"><i data-icon="sliders"></i>Series Spec</button>
       <button type="button" id="auditBtn" class="subtle desktop" title="Production plan selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
       <button type="button" id="keys" class="subtle desktop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
@@ -60,7 +65,7 @@
         <div class="browse-info">
           <span id="count" role="status"></span>
           <div class="sort-wrap">
-            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">75→1</button>
+            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">106→1</button>
             <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Newest added</span><i data-icon="down"></i>
               <select id="order" aria-label="Sort videos">
                 <option value="newest" selected>Newest added</option>
@@ -74,6 +79,13 @@
               </select>
             </label>
           </div>
+        </div>
+      </div>
+      <div id="hiddenTools" class="hidden-tools" hidden>
+        <span id="hiddenNote">Hidden from main library</span>
+        <div class="hidden-actions">
+          <button type="button" id="copyHiddenList" class="mini-btn" title="Copy list of hidden videos">Copy list</button>
+          <button type="button" id="restoreAllBtn" class="mini-btn danger" title="Restore all hidden videos back to library">Restore all</button>
         </div>
       </div>
       <nav id="list" aria-label="Video results"></nav>
@@ -94,6 +106,7 @@
         <div class="nav-right">
           <button type="button" id="toggleShot" class="check-chip shot-btn" aria-pressed="false" title="Mark video as shot"><span class="chk-box"></span>Shot</button>
           <button type="button" id="toggleEdited" class="check-chip edit-btn" aria-pressed="false" title="Mark video as edited"><span class="chk-box"></span>Edited</button>
+          <button type="button" id="toggleHidden" class="check-chip hide-btn" aria-pressed="false" title="Hide video from library (H)"><i data-icon="eyeOff"></i><span>Hide</span></button>
           <button type="button" id="focus" class="subtle" title="Practice / Teleprompter mode (F)" aria-pressed="false"><i data-icon="focus"></i><span>Practice</span></button>
         </div>
       </div>
@@ -124,6 +137,34 @@
     <ul class="excl-list" id="exclList"></ul>
   </dialog>
 
+  <!-- Sync & Share Modal -->
+  <dialog id="syncDialog" aria-labelledby="syncTitle">
+    <div class="dialogTitle"><h2 id="syncTitle">Sync &amp; Share Changes</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="sync-status-card" id="syncStatusCard">
+      <div class="sync-status-row">
+        <span class="sync-dot" id="syncModalDot" aria-hidden="true"></span>
+        <strong id="syncStatusHeading">Checking live sync…</strong>
+      </div>
+      <p class="dlg-lead" id="syncStatusDesc"></p>
+      <div class="sync-row-actions">
+        <button type="button" id="syncNowBtn" class="outline"><i data-icon="repeat"></i>Sync now</button>
+      </div>
+    </div>
+    <div class="audit-stats sync-stats" id="syncStats"></div>
+    <h3 class="dlg-sub">Send updates via WhatsApp or link</h3>
+    <p class="dlg-lead">Works anytime — even offline. Opening a shared link automatically applies hidden, shot, and edited updates on another device.</p>
+    <div class="sync-actions">
+      <button type="button" id="copyWaShare" class="primary"><i data-icon="copy"></i>Copy WhatsApp summary &amp; link</button>
+      <button type="button" id="copySyncLink" class="outline"><i data-icon="link"></i>Copy sync link</button>
+      <button type="button" id="exportStateBtn" class="outline"><i data-icon="download"></i>Export state (.json)</button>
+      <label class="outline import-lbl" for="importStateInput"><i data-icon="sliders"></i>Import state (.json)<input type="file" id="importStateInput" accept="application/json,.json" hidden></label>
+    </div>
+    <div id="syncHiddenWrap" hidden>
+      <h3 class="dlg-sub">Currently Hidden Videos (<span id="syncHiddenCount">0</span>)</h3>
+      <ul class="excl-list sync-hidden-list" id="syncHiddenList"></ul>
+    </div>
+  </dialog>
+
   <!-- Keyboard Shortcuts Modal -->
   <dialog id="help" aria-labelledby="keysTitle">
     <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square close-dlg" aria-label="Close keyboard shortcuts"><i data-icon="close"></i></button></div>
@@ -134,6 +175,7 @@
       <div><dt>Rewind 3 seconds (practice)</dt><dd><kbd>J</kbd></dd></div>
       <div><dt>Toggle Loop / 0.75× slow speed</dt><dd><kbd>L</kbd> <kbd>S</kbd></dd></div>
       <div><dt>Jump to Hook / B&amp;W Dip / Turn (Planned clips)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
+      <div><dt>Hide or restore current video</dt><dd><kbd>H</kbd></dd></div>
       <div><dt>Practice / Focus mode (pinned video + big script)</dt><dd><kbd>F</kbd></dd></div>
       <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>
       <div><dt>Cycle script (Both / देवनागरी / Roman)</dt><dd><kbd>R</kbd></dd></div>

@@ -6,6 +6,10 @@
   const meta = window.HEERA_META || {};
   const STORE_KEY = 'heerapadam_next10_progress_v1';
   const SORT_KEY = 'heerapadam_sort_v1';
+  const CLOUD_ORIGIN = 'https://piku-scripts.vercel.app';
+  const SYNC_ENDPOINT = (location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname))
+    ? '/api/state'
+    : (CLOUD_ORIGIN + '/api/state');
 
   const icons = {
     search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
@@ -23,6 +27,7 @@
     feather:'<path d="M3 21 15 9M6 18l1-7 7-7a4.25 4.25 0 0 1 6 6l-4 4h-4l1.5 2L12 17.5Z"/>',
     mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1.5a7 7 0 0 0 14 0V10m-7 9v3m-4 0h8"/>',
     eye:'<path d="M1.5 12c1.9-3.6 5.6-7 10.5-7s8.6 3.4 10.5 7c-1.9 3.6-5.6 7-10.5 7S3.4 15.6 1.5 12Z"/><circle cx="12" cy="12" r="3"/>',
+    eyeOff:'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><path d="M1 1l22 22"/>',
     like:'<path d="M7.5 10.2c3-2 4.8-5.2 4.8-8 5.5-.1 2.2 7.3 2.2 7.3h5.3c1.5 0 2.2 1.5 1.9 2.8L20 19.2a2.4 2.4 0 0 1-2.4 1.8h-6.3L7.5 20m0-10H2.8V21h4.7z"/>',
     yt:'<rect fill="currentColor" stroke="none" x="1" y="4.5" width="22" height="15" rx="5"/><path fill="var(--play)" stroke="none" d="m10 8 6.3 4L10 16Z"/>',
     ig:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>',
@@ -76,7 +81,231 @@
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { progress = {}; }
   const saveProgress = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch {} };
-  const getState = id => progress[id] || { shot: false, edited: false };
+  const getState = id => progress[id] || { shot: false, edited: false, hidden: false };
+  const isHidden = id => !!getState(id).hidden;
+
+  function mergeProgressItems(incoming) {
+    let changed = false;
+    let localAhead = false;
+    const allIds = new Set([...Object.keys(progress), ...Object.keys(incoming || {})]);
+    for (const id of allIds) {
+      const loc = progress[id] || {};
+      const rem = (incoming && incoming[id]) || null;
+      if (!rem) {
+        if (loc.shot || loc.edited || loc.hidden || loc.shotAt || loc.editedAt || loc.hiddenAt) localAhead = true;
+        continue;
+      }
+      const next = { ...loc };
+      for (const [flag, tsKey] of [['shot', 'shotAt'], ['edited', 'editedAt'], ['hidden', 'hiddenAt']]) {
+        const hasLoc = flag in loc || tsKey in loc;
+        const hasRem = flag in rem || tsKey in rem;
+        if (!hasRem) {
+          if (hasLoc) localAhead = true;
+          continue;
+        }
+        const tLoc = Number(loc[tsKey]) || (loc[flag] ? 1 : 0);
+        const tRem = Number(rem[tsKey]) || (rem[flag] ? 1 : 0);
+        if (!hasLoc || tRem > tLoc) {
+          if (!!next[flag] !== !!rem[flag] || (Number(next[tsKey]) || 0) !== tRem) changed = true;
+          next[flag] = !!rem[flag];
+          next[tsKey] = tRem;
+        } else if (tLoc > tRem) {
+          localAhead = true;
+        }
+      }
+      progress[id] = next;
+    }
+    if (changed) saveProgress();
+    return { changed, localAhead };
+  }
+
+  let cloudStatus = 'checking'; // checking | live | local | busy | err
+  let cloudDriver = '';
+  let lastSyncAt = 0;
+
+  function updateSyncUI() {
+    const dot = $('syncDot'), lbl = $('syncLabel');
+    const mdot = $('syncModalDot'), head = $('syncStatusHeading'), desc = $('syncStatusDesc');
+    const cls = 'sync-dot' + (cloudStatus === 'live' ? ' live' : cloudStatus === 'busy' ? ' busy' : cloudStatus === 'err' ? ' err' : '');
+    if (dot) dot.className = cls;
+    if (mdot) mdot.className = cls;
+    if (lbl) lbl.textContent = cloudStatus === 'live' ? 'Synced' : (cloudStatus === 'busy' ? 'Syncing…' : 'Share');
+    if (head && desc) {
+      if (cloudStatus === 'live') {
+        const t = lastSyncAt ? new Date(lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now';
+        head.textContent = 'Live Cloud Sync active (' + (cloudDriver || 'cloud') + ')';
+        desc.textContent = 'Hidden, Shot, and Edited changes sync automatically across all devices. Last synced ' + t + '.';
+      } else if (cloudStatus === 'busy') {
+        head.textContent = 'Syncing with cloud…';
+        desc.textContent = 'Merging your latest Hidden, Shot, and Edited updates.';
+      } else if (cloudStatus === 'err') {
+        head.textContent = 'Offline — saved locally';
+        desc.textContent = 'Changes are safely stored in this browser and will sync next time you are online. You can also send a WhatsApp share link below.';
+      } else if (cloudStatus === 'local') {
+        head.textContent = 'Local mode · Share Link ready';
+        desc.textContent = 'Live cloud storage is not configured on Vercel yet (connect Upstash Redis in Vercel Storage for automatic sync). Meanwhile, use Copy WhatsApp summary & link below to send updates instantly.';
+      } else {
+        head.textContent = 'Checking live sync…';
+        desc.textContent = 'Connecting to ' + SYNC_ENDPOINT;
+      }
+    }
+    if ($('syncDialog')?.open) renderSyncModal();
+  }
+
+  async function pullCloud(manual = false) {
+    cloudStatus = 'busy';
+    updateSyncUI();
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(SYNC_ENDPOINT, { method: 'GET', cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(timer);
+      if (res.status === 404) {
+        cloudStatus = 'local';
+        updateSyncUI();
+        if (manual) notify('Cloud sync endpoint not deployed yet — use Share Link');
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.configured) {
+        cloudStatus = 'local';
+        updateSyncUI();
+        if (manual) notify('Cloud storage not enabled yet — use Share Link');
+        return;
+      }
+      cloudDriver = data.driver || 'cloud';
+      const { changed, localAhead } = mergeProgressItems(data.state?.items || {});
+      lastSyncAt = Date.now();
+      cloudStatus = 'live';
+      if (changed) refresh(true);
+      if (localAhead && Object.keys(progress).length) {
+        await pushCloud(progress, true);
+      } else {
+        updateSyncUI();
+      }
+      if (manual) notify(changed ? 'Synced latest updates from cloud' : 'Already up to date');
+    } catch {
+      cloudStatus = 'err';
+      updateSyncUI();
+      if (manual) notify('Could not reach cloud sync — saved locally');
+    }
+  }
+
+  async function pushCloud(itemsPatch, silent = false) {
+    if (cloudStatus === 'local') return;
+    cloudStatus = 'busy';
+    updateSyncUI();
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 7000);
+      const res = await fetch(SYNC_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ items: itemsPatch }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      if (res.status === 404) {
+        cloudStatus = 'local';
+        updateSyncUI();
+        return;
+      }
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      if (!data.configured) {
+        cloudStatus = 'local';
+        updateSyncUI();
+        return;
+      }
+      cloudDriver = data.driver || 'cloud';
+      const { changed } = mergeProgressItems(data.state?.items || {});
+      lastSyncAt = Date.now();
+      cloudStatus = 'live';
+      if (changed) refresh(true);
+      updateSyncUI();
+    } catch {
+      cloudStatus = 'err';
+      updateSyncUI();
+      if (!silent) notify('Saved locally (will sync when online)');
+    }
+  }
+
+  function encodeSharePayload() {
+    const h = [], s = [], e = [];
+    for (const v of library) {
+      const st = getState(v.id);
+      if (st.hidden) h.push(v.n);
+      if (st.shot) s.push(v.n);
+      if (st.edited) e.push(v.n);
+    }
+    const json = JSON.stringify({ v: 2, t: Math.floor(Date.now() / 1000), h, s, e });
+    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function buildShareLink() {
+    const base = (location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname))
+      ? (location.origin + location.pathname)
+      : (CLOUD_ORIGIN + '/');
+    return base + '?sync=' + encodeSharePayload();
+  }
+
+  function buildWhatsAppSummary() {
+    const hidden = library.filter(v => isHidden(v.id)).sort((a, b) => (getState(b.id).hiddenAt || 0) - (getState(a.id).hiddenAt || 0) || b.n - a.n);
+    const shot = library.filter(v => !isHidden(v.id) && getState(v.id).shot);
+    const edited = library.filter(v => !isHidden(v.id) && getState(v.id).edited);
+    const lines = [
+      'HeeraPadam Library Updates (' + hidden.length + ' hidden, ' + shot.length + ' shot, ' + edited.length + ' edited)'
+    ];
+    if (hidden.length) {
+      lines.push('');
+      lines.push('Hidden (' + hidden.length + '):');
+      hidden.forEach(v => lines.push('• #' + pad(v.n) + ' — ' + v.title + ' (' + v.id + ')'));
+    }
+    lines.push('');
+    lines.push('Open link to sync on your device:');
+    lines.push(buildShareLink());
+    return lines.join('\n');
+  }
+
+  function applyUrlSync() {
+    const params = new URLSearchParams(location.search);
+    const raw = params.get('sync');
+    if (!raw) return false;
+    try {
+      const b64 = raw.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = b64 + '==='.slice((b64.length + 3) % 4);
+      const data = JSON.parse(decodeURIComponent(escape(atob(padded))));
+      if (!data || typeof data !== 'object') return false;
+      const ts = (Number(data.t) || Math.floor(Date.now() / 1000)) * 1000;
+      const byN = new Map(library.map(v => [v.n, v.id]));
+      const patch = {};
+      const mark = (arr, flag, tsKey) => {
+        if (!Array.isArray(arr)) return;
+        for (const num of arr) {
+          const id = byN.get(Number(num));
+          if (!id) continue;
+          if (!patch[id]) patch[id] = {};
+          patch[id][flag] = true;
+          patch[id][tsKey] = ts;
+        }
+      };
+      mark(data.h, 'hidden', 'hiddenAt');
+      mark(data.s, 'shot', 'shotAt');
+      mark(data.e, 'edited', 'editedAt');
+      const { changed } = mergeProgressItems(patch);
+      params.delete('sync');
+      const cleanUrl = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+      try { history.replaceState(null, '', cleanUrl); } catch {}
+      const hc = (data.h || []).length, sc = (data.s || []).length, ec = (data.e || []).length;
+      if (changed || hc || sc || ec) {
+        notify('Applied shared updates: ' + hc + ' hidden, ' + sc + ' shot, ' + ec + ' edited');
+      }
+      return changed;
+    } catch {
+      return false;
+    }
+  }
 
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
@@ -87,15 +316,16 @@
   ].join(' '))]));
 
   const groups = [
-    ['all', 'All', () => true],
-    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'Latest', item => isLatest(item)]] : []),
-    ['edited', 'Edited', item => !!getState(item.id).edited, true],
-    ['shot', 'Shot', item => !!getState(item.id).shot, true],
-    ...(batches.length > 1 ? [['planned', 'Planned', item => !!item.next10]] : []),
-    ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => batchOf(item) === b]),
-    ['reels', 'Reels', item => isIG(item)],
-    ['shayari', 'Shayari', item => item.kind === 'shayari'],
-    ['talk', 'Talks', item => item.kind === 'talk']
+    ['all', 'All', item => !isHidden(item.id)],
+    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'Latest', item => !isHidden(item.id) && isLatest(item)]] : []),
+    ['edited', 'Edited', item => !isHidden(item.id) && !!getState(item.id).edited, true],
+    ['shot', 'Shot', item => !isHidden(item.id) && !!getState(item.id).shot, true],
+    ['hidden', 'Hidden', item => isHidden(item.id), true],
+    ...(batches.length > 1 ? [['planned', 'Planned', item => !isHidden(item.id) && !!item.next10]] : []),
+    ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => !isHidden(item.id) && batchOf(item) === b]),
+    ['reels', 'Reels', item => !isHidden(item.id) && isIG(item)],
+    ['shayari', 'Shayari', item => !isHidden(item.id) && item.kind === 'shayari'],
+    ['talk', 'Talks', item => !isHidden(item.id) && item.kind === 'talk']
   ].filter(group => group[3] || library.some(group[2]));
 
   const small = matchMedia('(max-width: 860px)');
@@ -130,6 +360,9 @@
     if (category === 'shot' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
       return (a, b) => ((getState(b.id).shotAt || 0) - (getState(a.id).shotAt || 0)) || (b.n - a.n);
     }
+    if (category === 'hidden' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
+      return (a, b) => ((getState(b.id).hiddenAt || 0) - (getState(a.id).hiddenAt || 0)) || (b.n - a.n);
+    }
     const map = {
       newest: (a,b) => b.n - a.n,
       edited: (a,b) => {
@@ -152,29 +385,55 @@
     return map[mode] || map.newest;
   };
 
-  function notify(text) {
+  function notify(text, opts = null) {
     clearTimeout(toastTimer);
-    $('toast').textContent = text;
-    $('toast').hidden = false;
-    toastTimer = setTimeout(() => { $('toast').hidden = true; }, 2400);
+    const toast = $('toast');
+    toast.replaceChildren();
+    const span = document.createElement('span');
+    span.textContent = text;
+    toast.append(span);
+    if (opts && opts.onUndo) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-undo';
+      btn.textContent = opts.undoLabel || 'Undo';
+      btn.onclick = () => { toast.hidden = true; opts.onUndo(); };
+      toast.append(btn);
+    }
+    toast.hidden = false;
+    toastTimer = setTimeout(() => { toast.hidden = true; }, opts?.onUndo ? 5200 : 2600);
   }
 
   function updateProgressUI() {
     const grp = groups.find(g => g[0] === category);
-    const pool = isPlanTab(category) && grp ? library.filter(grp[2]) : library;
+    const visibleLib = library.filter(it => !isHidden(it.id));
+    const pool = isPlanTab(category) && grp ? library.filter(grp[2]) : visibleLib;
     const shot = pool.filter(it => getState(it.id).shot).length;
     const edited = pool.filter(it => getState(it.id).edited).length;
+    const hiddenCount = library.length - visibleLib.length;
     const suffix = isPlanTab(category) && grp ? ' (' + grp[1] + ')' : '';
     $('shotStat').innerHTML = '<b>' + shot + '</b>/' + pool.length + ' shot' + suffix;
     $('editStat').innerHTML = '<b>' + edited + '</b>/' + pool.length + ' edited';
     $('shotStat').setAttribute('aria-pressed', String(category === 'shot'));
     $('editStat').setAttribute('aria-pressed', String(category === 'edited'));
+    if ($('hidStat') && $('hidSep')) {
+      const showHid = hiddenCount > 0 || category === 'hidden';
+      $('hidSep').hidden = !showHid;
+      $('hidStat').hidden = !showHid;
+      $('hidStat').innerHTML = '<b>' + hiddenCount + '</b>&nbsp;hidden';
+      $('hidStat').setAttribute('aria-pressed', String(category === 'hidden'));
+    }
     if (active) {
       const st = getState(active.id);
       $('toggleShot').setAttribute('aria-pressed', String(!!st.shot));
       $('toggleShot').querySelector('.chk-box').textContent = st.shot ? '✓' : '';
       $('toggleEdited').setAttribute('aria-pressed', String(!!st.edited));
       $('toggleEdited').querySelector('.chk-box').textContent = st.edited ? '✓' : '';
+      if ($('toggleHidden')) {
+        $('toggleHidden').setAttribute('aria-pressed', String(!!st.hidden));
+        $('toggleHidden').querySelector('span').textContent = st.hidden ? 'Restore' : 'Hide';
+        $('toggleHidden').title = st.hidden ? 'Restore video to library (H)' : 'Hide video from library (H)';
+      }
     }
   }
 
@@ -196,7 +455,7 @@
     const dots = '<span class="status-dots" aria-hidden="true">' +
       '<span class="sdot' + (st.shot ? ' shot' : '') + '"></span>' +
       '<span class="sdot' + (st.edited ? ' edited' : '') + '"></span></span>';
-    return '<button class="result ' + item.kind + '" type="button" data-id="' + item.id + '">' +
+    return '<button class="result ' + item.kind + (st.hidden ? ' is-hidden' : '') + '" type="button" data-id="' + item.id + '">' +
       image + info + '<span class="number">' + numDisplay + dots + '</span></button>';
   }
 
@@ -219,8 +478,10 @@
     document.querySelector('.search kbd').hidden = !$('clear').hidden;
     const ord = $('order').value;
     const usingBatch = isPlanTab(category) && !planOrderOverride && (ord === 'newest' || ord === 'default');
-    const usingRecentStatus = (category === 'edited' || category === 'shot') && (ord === 'newest' || ord === 'default' || ord === 'edited');
-    $('orderLabel').textContent = usingBatch ? 'Batch order' : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : 'Recently shot') : $('order').selectedOptions[0].textContent);
+    const usingRecentStatus = (category === 'edited' || category === 'shot' || category === 'hidden') && (ord === 'newest' || ord === 'default' || ord === 'edited');
+    $('orderLabel').textContent = usingBatch
+      ? 'Batch order'
+      : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent);
     const flipBtn = $('flipOrder');
     if (flipBtn) {
       const isDesc = ord === 'newest';
@@ -228,18 +489,24 @@
       flipBtn.setAttribute('aria-pressed', String(isDesc));
       flipBtn.title = isDesc ? 'Showing newest first — click for 01 → ' + library.length : 'Showing oldest first — click for newest first (' + library.length + ' → 01)';
     }
+    if ($('hiddenTools')) {
+      $('hiddenTools').hidden = !(category === 'hidden' && matches.length > 0);
+      if ($('hiddenNote')) $('hiddenNote').textContent = matches.length + ' hidden from main library';
+    }
     $('list').innerHTML = matches.map(listItem).join('');
     $('list').hidden = !matches.length;
     $('noMatch').hidden = !!matches.length;
-    $('filtered').hidden = !matches.length || matches.length === library.length;
+    const visibleCount = library.filter(it => !isHidden(it.id)).length;
+    $('filtered').hidden = !matches.length || matches.length === visibleCount;
     $('filtered').textContent = 'Current results (' + matches.length + ')';
     $('single').disabled = !active;
     $('briefSingle').disabled = !(active && active.next10);
-    const plannedCount = library.filter(x => x.next10).length;
+    const plannedCount = library.filter(x => !isHidden(x.id) && x.next10).length;
     $('briefNext10').textContent = 'All planned briefs (' + plannedCount + ') (.txt)';
-    $('all').textContent = 'All videos (' + library.length + ')';
+    $('all').textContent = 'All visible videos (' + visibleCount + ')';
     if (!remember) $('list').scrollTop = 0;
     show(remember);
+    if ($('syncDialog')?.open) renderSyncModal();
   }
 
   function selectItem(item, save = true) {
@@ -549,6 +816,7 @@
     $('focus').disabled = !active;
     $('toggleShot').disabled = !active;
     $('toggleEdited').disabled = !active;
+    if ($('toggleHidden')) $('toggleHidden').disabled = !active;
     $('briefSingle').disabled = !(active && active.next10);
     $('scroll').scrollTop = 0;
 
@@ -675,7 +943,12 @@
       ? 'Video stays pinned beside the script while you practice. Click any timestamp to jump inline. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
       : 'Video stays pinned beside the script while you practice. Click Play or any timestamp to jump inline without leaving the page. Counts checked ' + checked + '.';
 
+    const hiddenBanner = isHidden(v.id)
+      ? '<div class="hidden-banner"><strong>' + icon('eyeOff') + 'This video is hidden from the main library</strong><button type="button" class="outline" id="restoreInline">Restore to library</button></div>'
+      : '';
+
     $('detail').innerHTML =
+      hiddenBanner +
       '<div class="practice-layout">' +
         '<aside class="player-col">' + playerHTML + cuesStrip + '</aside>' +
         '<div class="content-col">' +
@@ -718,6 +991,7 @@
     $('detail').querySelectorAll('[data-seek]').forEach(btn => {
       btn.onclick = () => seekPlayer(parseFloat(btn.dataset.seek));
     });
+    if ($('restoreInline')) $('restoreInline').onclick = () => setHidden(v, false);
     if ($('ytStart')) $('ytStart').onclick = () => mountYouTube(v, 0);
     if ($('playInline')) $('playInline').onclick = togglePlayInline;
     if ($('pPlay')) $('pPlay').onclick = togglePlayInline;
@@ -909,6 +1183,57 @@
     $('order').value = savedSort;
   }
 
+  function setHidden(item, hide) {
+    if (!item) return;
+    const prevIdx = matches.indexOf(item);
+    const nextCandidate = matches[prevIdx + 1] || matches[prevIdx - 1] || null;
+    const st = { ...getState(item.id), hidden: !!hide, hiddenAt: Date.now() };
+    progress[item.id] = st;
+    saveProgress();
+    if (hide && category !== 'hidden' && active === item) {
+      active = nextCandidate;
+    } else if (!hide && category === 'hidden' && active === item) {
+      active = nextCandidate;
+    }
+    refresh(true);
+    if (active && location.hash.slice(1) !== active.id) {
+      try { history.replaceState(null, '', '#' + active.id); } catch {}
+    }
+    pushCloud({ [item.id]: st }, true);
+    if (hide) {
+      notify('#' + pad(item.n) + ' hidden', { undoLabel: 'Undo', onUndo: () => setHidden(item, false) });
+    } else {
+      notify('#' + pad(item.n) + ' restored to library');
+    }
+  }
+
+  function renderSyncModal() {
+    const hidden = library.filter(v => isHidden(v.id)).sort((a, b) => (getState(b.id).hiddenAt || 0) - (getState(a.id).hiddenAt || 0) || b.n - a.n);
+    const shot = library.filter(v => !isHidden(v.id) && getState(v.id).shot).length;
+    const edited = library.filter(v => !isHidden(v.id) && getState(v.id).edited).length;
+    if ($('syncStats')) {
+      $('syncStats').innerHTML = [
+        [hidden.length, 'Hidden'],
+        [shot, 'Shot'],
+        [edited, 'Edited']
+      ].map(([val, lbl]) => '<div class="astat"><strong>' + val + '</strong><span>' + lbl + '</span></div>').join('');
+    }
+    if ($('syncHiddenWrap') && $('syncHiddenList') && $('syncHiddenCount')) {
+      $('syncHiddenWrap').hidden = !hidden.length;
+      $('syncHiddenCount').textContent = String(hidden.length);
+      $('syncHiddenList').innerHTML = hidden.map(v =>
+        '<li><span class="sync-hidden-meta"><b>#' + pad(v.n) + '</b>' + esc(v.title) + '</span>' +
+        '<button type="button" class="mini-btn" data-restore-id="' + v.id + '">Restore</button></li>'
+      ).join('');
+      $('syncHiddenList').querySelectorAll('[data-restore-id]').forEach(btn => {
+        btn.onclick = () => {
+          const item = library.find(x => x.id === btn.dataset.restoreId);
+          if (item) setHidden(item, false);
+        };
+      });
+    }
+  }
+
   $('tabs').innerHTML = groups.map(([key, label, , dynamic]) => '<button type="button" data-tab="' + key + '"' + (dynamic ? ' hidden' : '') + '>' + label + ' <span></span></button>').join('');
   $('tabs').onclick = event => {
     const button = event.target.closest('[data-tab]');
@@ -918,19 +1243,86 @@
     updateResults();
   };
   $('shotStat').onclick = () => {
-    const count = library.filter(it => getState(it.id).shot).length;
+    const count = library.filter(it => !isHidden(it.id) && getState(it.id).shot).length;
     if (!count && category !== 'shot') { notify('No videos marked Shot yet'); return; }
     category = category === 'shot' ? 'all' : 'shot';
     planOrderOverride = false;
     updateResults();
   };
   $('editStat').onclick = () => {
-    const count = library.filter(it => getState(it.id).edited).length;
+    const count = library.filter(it => !isHidden(it.id) && getState(it.id).edited).length;
     if (!count && category !== 'edited') { notify('No videos marked Edited yet'); return; }
     category = category === 'edited' ? 'all' : 'edited';
     planOrderOverride = false;
     updateResults();
   };
+  if ($('hidStat')) {
+    $('hidStat').onclick = () => {
+      const count = library.filter(it => isHidden(it.id)).length;
+      if (!count && category !== 'hidden') { notify('No hidden videos'); return; }
+      category = category === 'hidden' ? 'all' : 'hidden';
+      planOrderOverride = false;
+      updateResults();
+    };
+  }
+  if ($('copyHiddenList')) {
+    $('copyHiddenList').onclick = () => copy(buildWhatsAppSummary(), 'Hidden list & sync link copied');
+  }
+  if ($('restoreAllBtn')) {
+    $('restoreAllBtn').onclick = () => {
+      const hidden = library.filter(it => isHidden(it.id));
+      if (!hidden.length) return;
+      const now = Date.now();
+      const patch = {};
+      for (const v of hidden) {
+        const st = { ...getState(v.id), hidden: false, hiddenAt: now };
+        progress[v.id] = st;
+        patch[v.id] = st;
+      }
+      saveProgress();
+      category = 'all';
+      refresh();
+      pushCloud(patch, true);
+      notify('Restored ' + hidden.length + (hidden.length === 1 ? ' video' : ' videos'));
+    };
+  }
+  if ($('syncBtn')) {
+    $('syncBtn').onclick = () => {
+      setMenu(false);
+      renderSyncModal();
+      updateSyncUI();
+      $('syncDialog').showModal();
+    };
+  }
+  if ($('syncNowBtn')) $('syncNowBtn').onclick = () => pullCloud(true);
+  if ($('copyWaShare')) $('copyWaShare').onclick = () => copy(buildWhatsAppSummary(), 'WhatsApp summary & sync link copied');
+  if ($('copySyncLink')) $('copySyncLink').onclick = () => copy(buildShareLink(), 'Sync link copied');
+  if ($('exportStateBtn')) {
+    $('exportStateBtn').onclick = () => {
+      const payload = { version: 2, exportedAt: new Date().toISOString(), items: progress };
+      saveFile('heerapadam-state.json', JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      notify('State exported');
+    };
+  }
+  if ($('importStateInput')) {
+    $('importStateInput').onchange = async ev => {
+      const file = ev.target.files?.[0];
+      ev.target.value = '';
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const items = parsed?.items || parsed?.progress || parsed;
+        if (!items || typeof items !== 'object') throw new Error('Invalid state file');
+        const { changed } = mergeProgressItems(items);
+        refresh(true);
+        renderSyncModal();
+        if (changed) pushCloud(progress, true);
+        notify(changed ? 'Imported & merged updates' : 'No newer changes in file');
+      } catch {
+        notify('Could not read state JSON file');
+      }
+    };
+  }
   $('flipOrder').onclick = () => {
     const next = $('order').value === 'newest' ? 'default' : 'newest';
     $('order').value = next;
@@ -969,39 +1361,47 @@
     if (!active) return;
     const st = { ...getState(active.id) };
     st.shot = !st.shot;
-    st.shotAt = st.shot ? Date.now() : 0;
+    st.shotAt = Date.now();
     progress[active.id] = st;
     saveProgress();
     refresh(true);
+    pushCloud({ [active.id]: st }, true);
     notify('#' + pad(active.n) + (st.shot ? ' marked Shot' : ' unmarked Shot'));
   };
   $('toggleEdited').onclick = () => {
     if (!active) return;
     const st = { ...getState(active.id) };
     st.edited = !st.edited;
-    st.editedAt = st.edited ? Date.now() : 0;
+    st.editedAt = Date.now();
     progress[active.id] = st;
     saveProgress();
     refresh(true);
+    pushCloud({ [active.id]: st }, true);
     notify('#' + pad(active.n) + (st.edited ? ' marked Edited' : ' unmarked Edited'));
   };
+  if ($('toggleHidden')) {
+    $('toggleHidden').onclick = () => {
+      if (!active) return;
+      setHidden(active, !isHidden(active.id));
+    };
+  }
 
   $('download').onclick = () => setMenu($('options').hidden);
   $('single').onclick = () => { if (active) download([active]); };
   $('filtered').onclick = () => download(matches);
-  $('all').onclick = () => download(library);
+  $('all').onclick = () => download(library.filter(it => !isHidden(it.id)));
   $('briefSingle').onclick = () => {
     if (!active || !active.next10) return;
     saveFile('HeeraPadam - #' + pad(active.n) + ' B' + batchOf(active) + ' ' + active.roman.replace(/[?<>:"/\\|*]/g,'') + '.txt', '\ufeff' + buildBriefText(active));
   };
   $('briefNext10').onclick = () => {
-    const n10s = library.filter(x => x.next10).sort((a,b) => (batchOf(a) - batchOf(b)) || (a.next10.n - b.next10.n));
+    const n10s = library.filter(x => !isHidden(x.id) && x.next10).sort((a,b) => (batchOf(a) - batchOf(b)) || (a.next10.n - b.next10.n));
     const body = n10s.map(buildBriefText).join('\r\n\r\n============================================================\r\n\r\n');
     saveFile('HeeraPadam - All Planned Edit Briefs (' + n10s.length + ').txt', '\ufeff' + body);
   };
   $('expJson').onclick = () => {
     const clean = library.map(({ image, ...rest }) => rest);
-    saveFile('heerapadam-content-plan.json', JSON.stringify({ meta, items: clean }, null, 2), 'application/json;charset=utf-8');
+    saveFile('heerapadam-content-plan.json', JSON.stringify({ meta, progress, items: clean }, null, 2), 'application/json;charset=utf-8');
   };
   document.addEventListener('click', event => { if (!event.target.closest('.export')) setMenu(false); });
   document.addEventListener('focusin', event => { if (!event.target.closest('.export')) setMenu(false); });
@@ -1009,7 +1409,8 @@
   window.addEventListener('hashchange', () => {
     const next = fromHash() || matches[0] || library[0];
     if (next === active) return;
-    if (!matches.includes(next)) { clearFilters(); refresh(); }
+    if (next && isHidden(next.id)) { category = 'hidden'; refresh(); }
+    else if (!matches.includes(next)) { clearFilters(); refresh(); }
     selectItem(next, false);
   });
   document.addEventListener('keydown', event => {
@@ -1058,6 +1459,7 @@
     } else if (key === '1' && active.next10) seekPlayer(active.next10.cues.hook.start);
     else if (key === '2' && active.next10) seekPlayer(active.next10.cues.dip.start);
     else if (key === '3' && active.next10) seekPlayer(active.next10.cues.turn.start);
+    else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
     else if (key.toLowerCase() === 'f') setFocus(!focused);
     else if (key.toLowerCase() === 't') { times = !times; setControls(); }
     else if (key.toLowerCase() === 'r' && hasBilingual(active)) {
@@ -1073,5 +1475,14 @@
   $('focus').setAttribute('aria-label', 'Practice mode');
   initModals();
   clearFilters();
+  applyUrlSync();
+  if (active && isHidden(active.id)) category = 'hidden';
   refresh(true);
+  updateSyncUI();
+  pullCloud(false);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && cloudStatus !== 'local' && Date.now() - lastSyncAt > 15000) {
+      pullCloud(false);
+    }
+  });
 })();
