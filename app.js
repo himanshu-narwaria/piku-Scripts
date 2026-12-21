@@ -61,9 +61,10 @@
   const formatCount = num => num >= 1e6 ? (num/1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : num >= 1e3 ? (num/1e3).toFixed(1).replace(/\.0$/, '') + 'K' : String(num);
   const dateFmt = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
   const isIG = item => item.platform === 'instagram';
+  const isLocal = item => item.platform === 'local';
   const hasHindi = text => /[\u0900-\u097f]/.test(text || '');
   const hasBilingual = item => item.segments.some(s => s.roman && s.roman !== s.text && hasHindi(s.text));
-  const videoURL = item => item.url || ('https://www.youtube.com/shorts/' + item.id);
+  const videoURL = item => item.url || (isLocal(item) ? (item.video_file || '') : ('https://www.youtube.com/shorts/' + item.id));
   const thumb = item => item.image || ('thumbs/' + item.id + '.jpg');
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
@@ -309,7 +310,7 @@
 
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
-    isIG(item) ? 'instagram reel reels local' : 'youtube short shorts',
+    isLocal(item) ? 'local clip video mp4' : (isIG(item) ? 'instagram reel reels local' : 'youtube short shorts'),
     isLatest(item) ? 'latest new recent recently added' : '',
     item.next10 ? ('planned next 10 next10 batch ' + batchOf(item) + ' b' + batchOf(item) + ' ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
     ...item.segments.flatMap(s => [s.text, s.roman || ''])
@@ -323,7 +324,7 @@
     ['hidden', 'Hidden', item => isHidden(item.id), true],
     ...(batches.length > 1 ? [['planned', 'Planned', item => !isHidden(item.id) && !!item.next10]] : []),
     ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => !isHidden(item.id) && batchOf(item) === b]),
-    ['reels', 'Reels', item => !isHidden(item.id) && isIG(item)],
+    ['reels', 'Reels', item => !isHidden(item.id) && (isIG(item) || isLocal(item))],
     ['shayari', 'Shayari', item => !isHidden(item.id) && item.kind === 'shayari'],
     ['talk', 'Talks', item => !isHidden(item.id) && item.kind === 'talk']
   ].filter(group => group[3] || library.some(group[2]));
@@ -440,7 +441,7 @@
   function listItem(item) {
     const st = getState(item.id);
     const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(item.seconds) + '</span></span>';
-    const stat = item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isIG(item) ? 'Instagram' : ''));
+    const stat = item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isLocal(item) ? 'Local clip' : (isIG(item) ? 'Instagram' : '')));
     const titleLang = hasHindi(item.title) ? ' lang="hi"' : '';
     const b = batchOf(item);
     const n10Badge = item.next10
@@ -637,7 +638,7 @@
       const playing = !vid.paused && !vid.ended;
       if (playBtn) playBtn.innerHTML = (playing ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
       if (pPlay) pPlay.innerHTML = (playing ? icon('pause') + 'Pause' : icon('play') + 'Play');
-    } else if (active && !isIG(active)) {
+    } else if (active && !isIG(active) && !isLocal(active)) {
       const mounted = ytMountedId === active.id && !!$('ytFrame');
       if (mounted) ytCommand('setPlaybackRate', [slowMode ? 0.75 : 1]);
       if (playBtn) playBtn.innerHTML = (mounted && !ytPaused ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
@@ -655,7 +656,7 @@
       vid.play().catch(() => {});
       return;
     }
-    if (active && !isIG(active)) {
+    if (active && !isIG(active) && !isLocal(active)) {
       if (ytMountedId === active.id && $('ytFrame')) {
         const target = Math.max(0, ytTime - 3);
         ytTime = target;
@@ -678,7 +679,7 @@
       syncPracticeButtons();
       return;
     }
-    if (!isIG(active)) {
+    if (!isIG(active) && !isLocal(active)) {
       if (ytMountedId === active.id && $('ytFrame')) {
         if (ytPaused) { ytCommand('playVideo'); ytPaused = false; }
         else { ytCommand('pauseVideo'); ytPaused = true; }
@@ -686,6 +687,10 @@
       } else {
         mountYouTube(active, 0);
       }
+      return;
+    }
+    if (isLocal(active)) {
+      notify('Open locally via Open HeeraPadam Library.bat to play this local clip');
       return;
     }
     if ($('igFrame')) {
@@ -707,11 +712,11 @@
       else { vid.addEventListener('loadedmetadata', go, { once: true }); vid.load(); }
       return;
     }
-    if (!isIG(active)) {
+    if (!isIG(active) && !isLocal(active)) {
       mountYouTube(active, sec);
       return;
     }
-    notify('Playing via Instagram embed — use the inline player controls');
+    notify(isLocal(active) ? 'Local clip — open locally via Open HeeraPadam Library.bat to seek video' : 'Playing via Instagram embed — use the inline player controls');
   }
 
   function setControls() {
@@ -835,11 +840,13 @@
 
     const v = active;
     const ig = isIG(v);
+    const localOnly = isLocal(v);
     const n10 = v.next10 || null;
-    const platform = ig ? 'Instagram' : 'YouTube';
+    const platform = localOnly ? 'Local Video' : (ig ? 'Instagram' : 'YouTube');
     const checked = v.checked || (ig ? '16 December 2026' : '15 December 2026');
     const titleLang = hasHindi(v.title) ? ' lang="hi"' : '';
     const bilingual = hasBilingual(v);
+    const hasExtUrl = !localOnly || !!v.url;
     const link = ' target="_blank" rel="noopener noreferrer" href="' + esc(videoURL(v)) + '"';
     clearInterval(ytPingTimer);
     ytMountedId = null;
@@ -852,7 +859,7 @@
     const eyebrow =
       '<div class="eyebrow">' +
         '<span class="badge">' + (v.kind === 'shayari' ? icon('feather') + 'Shayari' : icon('mic') + 'Talk') + '</span>' +
-        '<span class="ref">#' + pad(v.n) + (ig ? ' · Instagram' : ' · YouTube') + '</span>' +
+        '<span class="ref">#' + pad(v.n) + ' · ' + platform + '</span>' +
         (n10 ? '<span class="pill n10-pill' + (batchOf(v) >= 2 ? ' b2' : '') + '">Batch ' + batchOf(v) + ' · #' + n10.number + '</span>' : '') +
         (v.language ? '<span class="pill">' + esc(v.language) + '</span>' : '') +
         (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill topup">Reference Top-Up</span>' : '') +
@@ -920,8 +927,8 @@
     const linksHTML =
       '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play inline</span></button>' +
       (n10 ? '<button type="button" class="outline" id="copyBrief">' + icon('copy') + '<span>Copy Edit Brief</span></button>' : '') +
-      '<button type="button" class="outline" id="link" title="Copy ' + platform + ' link">' + icon('link') + '<span>Copy link</span></button>' +
-      '<a class="outline"' + link + '>' + icon(ig ? 'ig' : 'yt') + '<span>Open on ' + platform + '</span></a>';
+      (hasExtUrl ? '<button type="button" class="outline" id="link" title="Copy ' + platform + ' link">' + icon('link') + '<span>Copy link</span></button>' : '') +
+      (hasExtUrl ? '<a class="outline"' + link + '>' + icon(ig ? 'ig' : 'yt') + '<span>Open on ' + platform + '</span></a>' : '');
 
     const breakdownHTML = n10 ? (
       '<section class="breakdown-section">' +
@@ -1028,6 +1035,16 @@
           vid.load();
           return;
         }
+        if (isLocal(v)) {
+          const shell = document.querySelector('#detail .video-shell');
+          if (shell) {
+            shell.className = 'video-shell landscape';
+            shell.innerHTML = '<div class="poster-btn" style="cursor:default;aspect-ratio:16/9;min-height:175px"><img src="' + thumb(v) + '" alt=""><span class="poster-hint">Local clip · ' + esc(v.video_file || '') + '</span><span class="duration">' + clock(v.seconds) + '</span></div>';
+          }
+          const bar = document.querySelector('#detail .practice-bar');
+          if (bar) bar.hidden = true;
+          return;
+        }
         mountInstagramEmbed(v);
       });
     }
@@ -1038,7 +1055,7 @@
     });
     $('smaller').onclick = () => changeSize(-1);
     $('larger').onclick = () => changeSize(1);
-    $('link').onclick = () => copy(videoURL(v), 'Video link copied');
+    if ($('link')) $('link').onclick = () => copy(videoURL(v), 'Video link copied');
     if ($('copyBrief')) $('copyBrief').onclick = () => copy(buildBriefText(v), 'Edit brief copied');
     $('copy').onclick = () => {
       const mode = bilingual ? scriptMode : 'dev';
@@ -1154,7 +1171,7 @@
         [library.length, 'Total library'],
         [c.total || library.filter(x => x.next10).length, 'Planned clips'],
         [(c.shayari || 0) + ' / ' + (c.talk || 0), 'Planned S/T'],
-        [library.filter(isIG).length, 'Local Reels']
+        [library.filter(x => isIG(x) || isLocal(x)).length, 'Local Videos']
       ].map(([v, lbl]) => '<div class="astat"><strong>' + v + '</strong><span>' + lbl + '</span></div>').join('');
       $('auditLead').textContent = au.summary || '';
       $('exclList').innerHTML = (au.excluded_local_clips || []).map(e =>
@@ -1447,13 +1464,13 @@
     } else if (key === ' ' && !event.target.matches('button,a')) {
       event.preventDefault();
       togglePlayInline();
-    } else if (key.toLowerCase() === 'j' && ($('player') || !isIG(active))) {
+    } else if (key.toLowerCase() === 'j' && ($('player') || (!isIG(active) && !isLocal(active)))) {
       event.preventDefault();
       rewind3s();
-    } else if (key.toLowerCase() === 's' && ($('player') || !isIG(active))) {
+    } else if (key.toLowerCase() === 's' && ($('player') || (!isIG(active) && !isLocal(active)))) {
       slowMode = !slowMode; syncPracticeButtons();
       notify(slowMode ? 'Practice speed: 0.75×' : 'Normal speed: 1×');
-    } else if (key.toLowerCase() === 'l' && ($('player') || !isIG(active))) {
+    } else if (key.toLowerCase() === 'l' && ($('player') || (!isIG(active) && !isLocal(active)))) {
       loopMode = !loopMode; syncPracticeButtons();
       notify(loopMode ? 'Loop enabled' : 'Loop off');
     } else if (key === '1' && active.next10) seekPlayer(active.next10.cues.hook.start);
