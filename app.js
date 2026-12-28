@@ -543,7 +543,7 @@
     const usingRecentStatus = (category === 'edited' || category === 'shot' || category === 'hidden') && (ord === 'newest' || ord === 'default' || ord === 'edited');
     $('orderLabel').textContent = usingBatch
       ? 'Batch order'
-      : (usingRwViral ? '10M Score (Best)' : (usingOrigSeq ? 'Originals #131→140' : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent)));
+      : (usingRwViral ? '10M Score (Best)' : (usingOrigSeq ? 'Originals #' + (meta.sequence?.originals_from || 131) + '→' + (meta.sequence?.originals_to || library.length) : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent)));
     const flipBtn = $('flipOrder');
     if (flipBtn) {
       const isDesc = ord === 'newest';
@@ -1636,7 +1636,7 @@
     $('expRwOriginals').onclick = () => {
       const items = library.filter(x => !isHidden(x.id) && isOriginal(x)).sort((a, b) => a.n - b.n);
       if (!items.length) return;
-      saveFile('HeeraPadam - 10M Original Scripts (#131-#140).txt', buildRewriteText(items));
+      saveFile('HeeraPadam - 10M Original Scripts (#' + items[0].n + '-#' + items[items.length - 1].n + ').txt', buildRewriteText(items));
     };
   }
   $('single').onclick = () => { if (active) download([active]); };
