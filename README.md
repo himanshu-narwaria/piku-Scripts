@@ -1,12 +1,20 @@
 # HeeraPadam Content Plan & Script Library
 
-Unified sequential catalog of **130** Hindi, Hinglish, and English references — **#01–#30** YouTube Shorts and **#31–#130** local H.264 + AAC Reels & clips — including **20 full production briefs** across **Batch 1 (10 clips)** and **Batch 2 (10 clips)** with Hook/B&W Dip/Turn cues, Devanagari + Roman transcripts, and 7-card shoot & edit breakdowns.
+Unified sequential catalog of **140** Hindi, Hinglish, and English scripts — **#01–#30** YouTube Shorts, **#31–#130** local H.264 + AAC Reels & clips, and **#131–#140** brand-new **HeeraPadam 10M Original Scripts** — where EVERY entry (`#01`–`#140`) includes BOTH its untouched **Original** transcript AND a bespoke **10M Rewrite** engineered from `@heerapadam`'s 119-Short channel audit, plus **20 full production briefs** across **Batch 1** and **Batch 2**.
 
 ## Sequential numbering rule
 
-- Every video has one permanent sequence number (`#01`–`#130`) that never changes.
+- Every video/script has one permanent sequence number (`#01`–`#140`) that never changes.
 - All local video files live together inside one `videos/` folder named `<NN>_<id>.mp4` (`31_DcV1OHTNfOT.mp4` through `130_De9vTwLPk2-.mp4`).
-- Newly added videos always append at the next sequence number (`#131`, `#132`, …) in both `videos/` and `library.js`, and new batches automatically appear as filter tabs (`Batch 1`, `Batch 2`, `Batch 3`, …).
+- **#131–#140** (`HP10M_01`–`HP10M_10`) are brand-new HeeraPadam 10M Original solo-mic scripts with editorial covers (`thumbs/HP10M_*.jpg`).
+- Newly added videos/scripts always append at the next sequence number (`#141`, `#142`, …).
+
+## ★ 10M Rewrites Segment & Dual-Mode Reader
+
+- **★ 10M Rewrites tab:** Dedicated segment ranked by **10M Score (Best first)** with 1-click sub-filters for **All (140)**, **Today's 22 (#109–#130)**, **Originals (#131–#140)**, and **S-Tier**.
+- **Originals 10M tab:** Isolates the 10 brand-new superior scripts (`#131`–`#140`) modeled directly on `@heerapadam`'s top-performing Shorts (`Prem tha`, `Uska kya`, `Last time`, `Bo tumhara`, `Vairagya`).
+- **Original | ★ 10M Rewrite toggle (`W`):** Available inside every single reel — compares **Hook Before → 10M Hook After**, **Why it hits 10M**, beat-tagged bilingual lines (`[HOOK]`, `[BUILD]`, `[B&W DIP]`, `[TURN]`, `[LOOP]`), and `1.063×` close-up / B&W Dip / Piano Turn / Accent highlight edit cues.
+- **Export 10M Rewrites:** One-click copy (`Copy 10M`) and `.txt` export for a single script, current results, or all 10M Originals.
 
 ## Open the dashboard
 
@@ -42,6 +50,7 @@ Until cloud storage is connected, the app runs seamlessly in **Local + Share Lin
 | `J` | Rewind 3 seconds (practice) |
 | `S` / `L` | Toggle 0.75× slow speed / Loop |
 | `1`, `2`, `3` | Jump to Hook / B&W Dip / Turn (Next 10) |
+| `W` | Toggle Original / 10M Rewrite script |
 | `H` | Hide or restore current video |
 | `F` | Toggle Practice mode (pinned video + big script) |
 | `T` | Toggle timestamps |

@@ -21,9 +21,9 @@
     </div>
     <div class="head-actions">
       <div class="progress-pill" id="progressPill" title="Saved &amp; synced — click any counter to filter">
-        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/130 shot</button>
+        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/140 shot</button>
         <span class="stat-sep">·</span>
-        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/130 edited</button>
+        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/140 edited</button>
         <span class="stat-sep" id="hidSep" hidden>·</span>
         <button type="button" id="hidStat" class="stat-filter" aria-pressed="false" hidden title="Show hidden videos"><b>0</b> hidden</button>
       </div>
@@ -38,7 +38,11 @@
           <i data-icon="download"></i><span>Export</span><i data-icon="down"></i>
         </button>
         <div id="options" class="popover" hidden>
-          <p>Transcripts · TXT</p>
+          <p>10M Rewrites · TXT</p>
+          <button id="expRwSingle" type="button">This 10M rewrite (.txt)</button>
+          <button id="expRwFiltered" type="button">Current 10M rewrites (.txt)</button>
+          <button id="expRwOriginals" type="button">10M Originals #131–#140 (.txt)</button>
+          <p>Originals · TXT</p>
           <button id="single" type="button">This video</button>
           <button id="filtered" type="button">Current results</button>
           <button id="all" type="button">All videos</button>
@@ -65,10 +69,11 @@
         <div class="browse-info">
           <span id="count" role="status"></span>
           <div class="sort-wrap">
-            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">130→1</button>
+            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">140→1</button>
             <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Newest added</span><i data-icon="down"></i>
               <select id="order" aria-label="Sort videos">
                 <option value="newest" selected>Newest added</option>
+                <option value="viral">10M Score (Best first)</option>
                 <option value="edited">Recently edited</option>
                 <option value="default">Sequence (01 → end)</option>
                 <option value="views">Most viewed</option>
@@ -80,6 +85,12 @@
             </label>
           </div>
         </div>
+      </div>
+      <div id="rewriteTools" class="rewrite-tools" hidden>
+        <button type="button" class="rw-sub" data-rwsub="all" aria-pressed="true">All 10M</button>
+        <button type="button" class="rw-sub" data-rwsub="today" aria-pressed="false">Today's 22</button>
+        <button type="button" class="rw-sub" data-rwsub="originals" aria-pressed="false">Originals 10</button>
+        <button type="button" class="rw-sub" data-rwsub="stier" aria-pressed="false">S-Tier</button>
       </div>
       <div id="hiddenTools" class="hidden-tools" hidden>
         <span id="hiddenNote">Hidden from main library</span>
@@ -133,6 +144,11 @@
     <div class="dialogTitle"><h2 id="auditTitle">Unified Library &amp; Selection Audit</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="audit-stats" id="auditStats"></div>
     <p class="dlg-lead" id="auditLead"></p>
+    <div id="channelAuditWrap" hidden>
+      <h3 class="dlg-sub">@heerapadam Channel Intelligence (119 Shorts Audited)</h3>
+      <p class="dlg-lead" id="channelAuditRule"></p>
+      <ul class="excl-list" id="channelWinnersList"></ul>
+    </div>
     <h3 class="dlg-sub">Excluded from Solo-Camera Batches (still browsable under Reels)</h3>
     <ul class="excl-list" id="exclList"></ul>
   </dialog>
@@ -175,6 +191,7 @@
       <div><dt>Rewind 3 seconds (practice)</dt><dd><kbd>J</kbd></dd></div>
       <div><dt>Toggle Loop / 0.75× slow speed</dt><dd><kbd>L</kbd> <kbd>S</kbd></dd></div>
       <div><dt>Jump to Hook / B&amp;W Dip / Turn (Planned clips)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
+      <div><dt>Toggle Original / 10M Rewrite script</dt><dd><kbd>W</kbd></dd></div>
       <div><dt>Hide or restore current video</dt><dd><kbd>H</kbd></dd></div>
       <div><dt>Practice / Focus mode (pinned video + big script)</dt><dd><kbd>F</kbd></dd></div>
       <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>

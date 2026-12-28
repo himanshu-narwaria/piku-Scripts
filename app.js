@@ -62,9 +62,11 @@
   const dateFmt = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'short', year:'numeric', timeZone:'UTC' });
   const isIG = item => item.platform === 'instagram';
   const isLocal = item => item.platform === 'local';
+  const isOriginal = item => item.platform === 'original';
   const hasHindi = text => /[\u0900-\u097f]/.test(text || '');
   const hasBilingual = item => item.segments.some(s => s.roman && s.roman !== s.text && hasHindi(s.text));
-  const videoURL = item => item.url || (isLocal(item) ? (item.video_file || '') : ('https://www.youtube.com/shorts/' + item.id));
+  const hasRewriteBilingual = item => !!item?.rewrite?.segments?.some(s => s.roman && s.roman !== s.text && hasHindi(s.text));
+  const videoURL = item => item.url || (isOriginal(item) ? '' : (isLocal(item) ? (item.video_file || '') : ('https://www.youtube.com/shorts/' + item.id)));
   const thumb = item => item.image || ('thumbs/' + item.id + '.jpg');
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
@@ -78,6 +80,9 @@
     return first ? first.n : Math.max(1, library.length - 14);
   })();
   const isLatest = item => item.n >= latestFrom;
+  const todaysFrom = meta.sequence?.todays_from || 109;
+  const todaysTo = meta.sequence?.todays_to || 130;
+  const isTodayReel = item => item.n >= todaysFrom && item.n <= todaysTo;
 
   let progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch { progress = {}; }
@@ -310,14 +315,26 @@
 
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
-    isLocal(item) ? 'local clip video mp4' : (isIG(item) ? 'instagram reel reels local' : 'youtube short shorts'),
+    isOriginal(item) ? 'original 10m heerapadam script' : (isLocal(item) ? 'local clip video mp4' : (isIG(item) ? 'instagram reel reels local' : 'youtube short shorts')),
     isLatest(item) ? 'latest new recent recently added' : '',
+    isTodayReel(item) ? 'today todays 22' : '',
     item.next10 ? ('planned next 10 next10 batch ' + batchOf(item) + ' b' + batchOf(item) + ' ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
+    item.rewrite ? ('10m rewrite rewritten viral ' + item.rewrite.tier + '-tier tier-' + item.rewrite.tier + ' ' + item.rewrite.hook_style + ' ' + item.rewrite.title + ' ' + item.rewrite.roman_title + ' ' + item.rewrite.new_hook + ' ' + item.rewrite.why_10m + ' ' + item.rewrite.segments.flatMap(s => [s.text, s.roman || '']).join(' ')) : '',
     ...item.segments.flatMap(s => [s.text, s.roman || ''])
   ].join(' '))]));
 
+  let rwSub = 'all';
+  const matchRwSub = item => {
+    if (rwSub === 'today') return isTodayReel(item);
+    if (rwSub === 'originals') return isOriginal(item);
+    if (rwSub === 'stier') return item.rewrite?.tier === 'S';
+    return true;
+  };
+
   const groups = [
     ['all', 'All', item => !isHidden(item.id)],
+    ['rewrites', '★ 10M Rewrites', item => !isHidden(item.id) && !!item.rewrite],
+    ['originals', 'Originals 10M', item => !isHidden(item.id) && isOriginal(item)],
     ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'Latest', item => !isHidden(item.id) && isLatest(item)]] : []),
     ['edited', 'Edited', item => !isHidden(item.id) && !!getState(item.id).edited, true],
     ['shot', 'Shot', item => !isHidden(item.id) && !!getState(item.id).shot, true],
@@ -339,21 +356,28 @@
   let savedSort = 'newest';
   try {
     const s = localStorage.getItem(SORT_KEY);
-    if (s && ['newest', 'edited', 'default', 'views', 'likes', 'date', 'short', 'long'].includes(s)) savedSort = s;
+    if (s && ['newest', 'viral', 'edited', 'default', 'views', 'likes', 'date', 'short', 'long'].includes(s)) savedSort = s;
   } catch {}
   const saveSort = val => { try { localStorage.setItem(SORT_KEY, val); } catch {} };
 
   let active = fromHash() || null;
-  let matches = [], category = 'all', times = true, scriptMode = 'both', focused = false, expanded = false, fontStep = 0;
-  let slowMode = false, loopMode = false, pinnedMobile = false, planOrderOverride = false;
+  let matches = [], category = 'all', times = true, scriptMode = 'both', viewMode = 'original', focused = false, expanded = false, fontStep = 0;
+  let slowMode = false, loopMode = false, pinnedMobile = false, planOrderOverride = false, rwOrderOverride = false;
   let ytMountedId = null, ytPaused = false, ytTime = 0, ytReady = false, ytPingTimer = null;
   let toastTimer;
 
   const isPlanTab = tab => tab === 'planned' || tab.startsWith('batch-');
+  const isRewriteTab = tab => tab === 'rewrites' || tab === 'originals';
 
   const sortOrder = mode => {
     if (isPlanTab(category) && !planOrderOverride && (mode === 'newest' || mode === 'default')) {
       return (a, b) => (batchOf(a) - batchOf(b)) || ((a.next10?.n ?? 999) - (b.next10?.n ?? 999)) || (a.n - b.n);
+    }
+    if (category === 'rewrites' && !rwOrderOverride && (mode === 'newest' || mode === 'default' || mode === 'viral')) {
+      return (a, b) => ((b.rewrite?.score ?? 0) - (a.rewrite?.score ?? 0)) || (b.n - a.n);
+    }
+    if (category === 'originals' && !rwOrderOverride && (mode === 'newest' || mode === 'default')) {
+      return (a, b) => a.n - b.n;
     }
     if (category === 'edited' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
       return (a, b) => ((getState(b.id).editedAt || 0) - (getState(a.id).editedAt || 0)) || (b.n - a.n);
@@ -366,6 +390,7 @@
     }
     const map = {
       newest: (a,b) => b.n - a.n,
+      viral: (a,b) => ((b.rewrite?.score ?? 0) - (a.rewrite?.score ?? 0)) || (b.n - a.n),
       edited: (a,b) => {
         const sa = getState(a.id), sb = getState(b.id);
         const ea = sa.edited ? (sa.editedAt || 1) : 0;
@@ -440,19 +465,32 @@
 
   function listItem(item) {
     const st = getState(item.id);
-    const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(item.seconds) + '</span></span>';
-    const stat = item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isLocal(item) ? 'Local clip' : (isIG(item) ? 'Instagram' : '')));
-    const titleLang = hasHindi(item.title) ? ' lang="hi"' : '';
+    const rw = item.rewrite;
+    const inRw = isRewriteTab(category) && !!rw;
+    const dur = inRw ? rw.target_seconds : item.seconds;
+    const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(dur) + '</span></span>';
+    const stat = inRw
+      ? (rw.hook_style || '')
+      : (item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isOriginal(item) ? '10M Original' : (isLocal(item) ? 'Local clip' : (isIG(item) ? 'Instagram' : '')))));
+    const displayTitle = inRw ? rw.title : item.title;
+    const titleLang = hasHindi(displayTitle) ? ' lang="hi"' : '';
     const b = batchOf(item);
-    const n10Badge = item.next10
-      ? '<span class="n10-tag' + (b >= 2 ? ' b2' : '') + '">B' + b + ' #' + item.next10.number + '</span>'
-      : (isLatest(item) ? '<span class="n10-tag new-tag">NEW</span>' : '');
+    let badge = '';
+    if (inRw) {
+      badge = '<span class="n10-tag ' + (rw.tier === 'S' ? 'rw-tier-s' : 'rw-tier-a') + '">' + rw.tier + ' · ' + rw.score + '</span>';
+    } else if (isOriginal(item)) {
+      badge = '<span class="n10-tag orig-tag">10M ORIG</span>';
+    } else if (item.next10) {
+      badge = '<span class="n10-tag' + (b >= 2 ? ' b2' : '') + '">B' + b + ' #' + item.next10.number + '</span>';
+    } else if (isLatest(item)) {
+      badge = '<span class="n10-tag new-tag">NEW</span>';
+    }
     const numDisplay = pad(item.n);
-    const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(item.title) + '</span>' +
+    const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(displayTitle) + '</span>' +
       '<span class="by">' + esc(item.speaker) + '</span><span class="item-meta"><span class="kind">' +
       (item.kind === 'shayari' ? 'Shayari' : 'Talk') + '</span>' +
-      (stat ? '<span class="dot"></span><span>' + stat + '</span>' : '') +
-      n10Badge + '</span></span>';
+      (stat ? '<span class="dot"></span><span>' + esc(stat) + '</span>' : '') +
+      badge + '</span></span>';
     const dots = '<span class="status-dots" aria-hidden="true">' +
       '<span class="sdot' + (st.shot ? ' shot' : '') + '"></span>' +
       '<span class="sdot' + (st.edited ? ' edited' : '') + '"></span></span>';
@@ -464,7 +502,9 @@
     const query = normalize($('query').value).split(' ').filter(Boolean);
     const subset = library.filter(item => query.every(t => terms.get(item.id).includes(t)));
     const group = groups.find(g => g[0] === category) || groups[0];
-    matches = subset.filter(group[2]).sort(sortOrder($('order').value));
+    let filtered = subset.filter(group[2]);
+    if (category === 'rewrites') filtered = filtered.filter(matchRwSub);
+    matches = filtered.sort(sortOrder($('order').value));
     if (!matches.includes(active)) active = matches[0] || null;
     for (const [type, , accept, dynamic] of groups) {
       const tab = document.querySelector('[data-tab="' + type + '"]');
@@ -474,15 +514,36 @@
       tab.setAttribute('aria-pressed', String(type === category));
       tab.querySelector('span').textContent = cnt;
     }
-    $('count').textContent = matches.length + (matches.length === 1 ? ' video' : ' videos');
+    if ($('rewriteTools')) {
+      const showRwTools = category === 'rewrites';
+      $('rewriteTools').hidden = !showRwTools;
+      if (showRwTools) {
+        const rwPool = subset.filter(it => !isHidden(it.id) && !!it.rewrite);
+        const counts = {
+          all: rwPool.length,
+          today: rwPool.filter(isTodayReel).length,
+          originals: rwPool.filter(isOriginal).length,
+          stier: rwPool.filter(x => x.rewrite?.tier === 'S').length
+        };
+        const labels = { all: 'All', today: "Today's 22", originals: 'Originals', stier: 'S-Tier' };
+        $('rewriteTools').querySelectorAll('[data-rwsub]').forEach(btn => {
+          const k = btn.dataset.rwsub;
+          btn.setAttribute('aria-pressed', String(k === rwSub));
+          btn.textContent = labels[k] + ' (' + counts[k] + ')';
+        });
+      }
+    }
+    $('count').textContent = matches.length + (matches.length === 1 ? ' script' : ' scripts');
     $('clear').hidden = !$('query').value;
     document.querySelector('.search kbd').hidden = !$('clear').hidden;
     const ord = $('order').value;
     const usingBatch = isPlanTab(category) && !planOrderOverride && (ord === 'newest' || ord === 'default');
+    const usingRwViral = category === 'rewrites' && !rwOrderOverride && (ord === 'newest' || ord === 'default' || ord === 'viral');
+    const usingOrigSeq = category === 'originals' && !rwOrderOverride && (ord === 'newest' || ord === 'default');
     const usingRecentStatus = (category === 'edited' || category === 'shot' || category === 'hidden') && (ord === 'newest' || ord === 'default' || ord === 'edited');
     $('orderLabel').textContent = usingBatch
       ? 'Batch order'
-      : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent);
+      : (usingRwViral ? '10M Score (Best)' : (usingOrigSeq ? 'Originals #131→140' : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent)));
     const flipBtn = $('flipOrder');
     if (flipBtn) {
       const isDesc = ord === 'newest';
@@ -501,6 +562,12 @@
     $('filtered').hidden = !matches.length || matches.length === visibleCount;
     $('filtered').textContent = 'Current results (' + matches.length + ')';
     $('single').disabled = !active;
+    if ($('expRwSingle')) $('expRwSingle').disabled = !(active && active.rewrite);
+    if ($('expRwFiltered')) {
+      const rwMatches = matches.filter(x => x.rewrite).length;
+      $('expRwFiltered').disabled = !rwMatches;
+      $('expRwFiltered').textContent = 'Current 10M rewrites (' + rwMatches + ') (.txt)';
+    }
     $('briefSingle').disabled = !(active && active.next10);
     const plannedCount = library.filter(x => !isHidden(x.id) && x.next10).length;
     $('briefNext10').textContent = 'All planned briefs (' + plannedCount + ') (.txt)';
@@ -638,7 +705,7 @@
       const playing = !vid.paused && !vid.ended;
       if (playBtn) playBtn.innerHTML = (playing ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
       if (pPlay) pPlay.innerHTML = (playing ? icon('pause') + 'Pause' : icon('play') + 'Play');
-    } else if (active && !isIG(active) && !isLocal(active)) {
+    } else if (active && !isIG(active) && !isLocal(active) && !isOriginal(active)) {
       const mounted = ytMountedId === active.id && !!$('ytFrame');
       if (mounted) ytCommand('setPlaybackRate', [slowMode ? 0.75 : 1]);
       if (playBtn) playBtn.innerHTML = (mounted && !ytPaused ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
@@ -656,7 +723,7 @@
       vid.play().catch(() => {});
       return;
     }
-    if (active && !isIG(active) && !isLocal(active)) {
+    if (active && !isIG(active) && !isLocal(active) && !isOriginal(active)) {
       if (ytMountedId === active.id && $('ytFrame')) {
         const target = Math.max(0, ytTime - 3);
         ytTime = target;
@@ -671,7 +738,7 @@
   }
 
   function togglePlayInline() {
-    if (!active) return;
+    if (!active || isOriginal(active)) return;
     const vid = $('player');
     if (vid) {
       if (vid.paused) vid.play().catch(() => {});
@@ -700,7 +767,7 @@
   }
 
   function seekPlayer(sec) {
-    if (!active) return;
+    if (!active || isOriginal(active)) return;
     const vid = $('player');
     if (vid) {
       const go = () => {
@@ -723,10 +790,11 @@
     if (!active) return;
     const ul = $('lines');
     if (!ul) return;
-    const bilingual = hasBilingual(active);
+    const usingRw = !!(active.rewrite && (viewMode === 'rewrite' || isOriginal(active)));
+    const bilingual = usingRw ? hasRewriteBilingual(active) : hasBilingual(active);
     const mode = bilingual ? scriptMode : 'dev';
     if ($('times')) $('times').checked = times;
-    ul.classList.toggle('plain', !times);
+    ul.classList.toggle('plain', !usingRw && !times);
     ul.classList.toggle('only-rom', bilingual && mode === 'roman');
     ul.querySelectorAll('.line-dev').forEach(el => { el.hidden = bilingual && mode === 'roman'; });
     ul.querySelectorAll('.line-rom').forEach(el => { el.hidden = !bilingual || mode === 'dev'; });
@@ -754,6 +822,50 @@
       ? '<span class="line-rom">' + highlight(line.roman) + '</span>' : '';
     return '<li data-idx="' + idx + '" data-start="' + line.start + '" data-end="' + line.end + '">' +
       stamp + '<span class="line-wrap">' + devSpan + romSpan + '</span></li>';
+  }
+
+  function beatClass(beat) {
+    const b = String(beat || '').toUpperCase();
+    if (b === 'HOOK') return 'b-hook';
+    if (b === 'B&W DIP') return 'b-dip';
+    if (b === 'TURN') return 'b-turn';
+    if (b === 'LOOP') return 'b-loop';
+    return 'b-build';
+  }
+
+  function rewriteLine(seg, idx) {
+    const devLang = hasHindi(seg.text) ? ' lang="hi"' : '';
+    const devSpan = '<span class="line-dev"' + devLang + '>' + highlight(seg.text) + '</span>';
+    const romSpan = (seg.roman && seg.roman !== seg.text && hasHindi(seg.text))
+      ? '<span class="line-rom">' + highlight(seg.roman) + '</span>' : '';
+    return '<li data-idx="' + idx + '">' +
+      '<span class="beat-tag ' + beatClass(seg.beat) + '">' + esc(seg.beat) + '</span>' +
+      '<span class="line-wrap">' + devSpan + romSpan + '</span></li>';
+  }
+
+  function buildRewriteText(items) {
+    const sections = items.filter(x => x.rewrite).map(item => {
+      const rw = item.rewrite;
+      return [
+        '#' + pad(item.n) + '  [' + rw.tier + '-TIER · ' + rw.score + '/100 · ~' + rw.target_seconds + 's · ' + rw.hook_style + ']  ' + rw.title,
+        'Roman: ' + rw.roman_title,
+        (isOriginal(item) ? 'Source: HeeraPadam 10M Original Script' : 'Source Ref: ' + item.title + ' (' + item.speaker + ') · ' + videoURL(item)),
+        'Hook Before: ' + rw.original_hook,
+        'Hook After (10M): ' + rw.new_hook,
+        'Why 10M: ' + rw.why_10m,
+        '',
+        ...rw.segments.map(s => '[' + s.beat + '] ' + s.text + (s.roman && s.roman !== s.text ? '\r\n       ' + s.roman : '')),
+        '',
+        'EDIT CUES · 1.063x Close-Up · 6-word Maku Bold SRT · Solo Piano',
+        '- B&W Dip: ' + rw.cues.bw_dip,
+        '- Piano Turn: ' + rw.cues.turn,
+        '- Accent Words: ' + (rw.cues.accent_words || []).join(', '),
+        '- Loop / Share Trigger: ' + rw.cues.loop_trigger
+      ].join('\r\n');
+    });
+    return '\ufeffHeeraPadam 10M Rewrites  /  ' + sections.length + (sections.length === 1 ? ' script' : ' scripts') +
+      '\r\nEngineered from @heerapadam channel audit · Priyanka solo close-up kit (18–34s, 6-word SRT)\r\n\r\n' +
+      sections.join('\r\n\r\n============================================================\r\n\r\n');
   }
 
   function reveal() {
@@ -841,25 +953,29 @@
     const v = active;
     const ig = isIG(v);
     const localOnly = isLocal(v);
+    const origScript = isOriginal(v);
+    const rw = v.rewrite || null;
+    const usingRw = !!(rw && (viewMode === 'rewrite' || origScript));
     const n10 = v.next10 || null;
-    const platform = localOnly ? 'Local Video' : (ig ? 'Instagram' : 'YouTube');
+    const platform = origScript ? 'HeeraPadam 10M Original' : (localOnly ? 'Local Video' : (ig ? 'Instagram' : 'YouTube'));
     const checked = v.checked || (ig ? '16 December 2026' : '15 December 2026');
     const titleLang = hasHindi(v.title) ? ' lang="hi"' : '';
-    const bilingual = hasBilingual(v);
-    const hasExtUrl = !localOnly || !!v.url;
+    const bilingual = usingRw ? hasRewriteBilingual(v) : hasBilingual(v);
+    const hasExtUrl = !origScript && (!localOnly || !!v.url);
     const link = ' target="_blank" rel="noopener noreferrer" href="' + esc(videoURL(v)) + '"';
     clearInterval(ytPingTimer);
     ytMountedId = null;
     ytPaused = false;
     ytReady = false;
     ytTime = 0;
-    document.title = v.title + ' · HeeraPadam';
+    document.title = (usingRw ? rw.title : v.title) + ' · HeeraPadam';
     $('detail').className = v.kind + (pinnedMobile ? ' pinned' : '');
 
     const eyebrow =
       '<div class="eyebrow">' +
         '<span class="badge">' + (v.kind === 'shayari' ? icon('feather') + 'Shayari' : icon('mic') + 'Talk') + '</span>' +
         '<span class="ref">#' + pad(v.n) + ' · ' + platform + '</span>' +
+        (rw ? '<span class="n10-tag ' + (rw.tier === 'S' ? 'rw-tier-s' : 'rw-tier-a') + '">★ ' + rw.tier + '-Tier · ' + rw.score + '</span>' : '') +
         (n10 ? '<span class="pill n10-pill' + (batchOf(v) >= 2 ? ' b2' : '') + '">Batch ' + batchOf(v) + ' · #' + n10.number + '</span>' : '') +
         (v.language ? '<span class="pill">' + esc(v.language) + '</span>' : '') +
         (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill topup">Reference Top-Up</span>' : '') +
@@ -869,6 +985,7 @@
     const stats =
       (v.views != null ? '<span title="' + v.views.toLocaleString('en-US') + ' views">' + icon('eye') + formatCount(v.views) + ' views</span>' : '') +
       (v.likes != null ? '<span title="' + v.likes.toLocaleString('en-US') + ' likes">' + icon('like') + formatCount(v.likes) + ' likes</span>' : '') +
+      (origScript && rw ? '<span>' + icon('sparkles') + 'Target ~' + rw.target_seconds + 's · ' + esc(rw.hook_style) + '</span>' : '') +
       (v.date ? '<time datetime="' + v.date + '">' + dateFmt.format(new Date(v.date)) + '</time>' : '');
 
     const cuesStrip = n10 ? (
@@ -888,7 +1005,15 @@
       '</div>'
     ) : '';
 
-    const playerHTML = v.video_file
+    const playerHTML = origScript
+      ? '<div class="video-shell portrait">' +
+          '<div class="orig-poster"><img src="' + thumb(v) + '" alt="' + esc(v.title) + '"></div>' +
+        '</div>' +
+        '<div class="codec-bar">' +
+          '<span class="codec-ok orig">HeeraPadam 10M Original · Ready to Shoot</span>' +
+          '<span>~' + (rw ? rw.target_seconds : v.seconds) + 's</span>' +
+        '</div>'
+      : (v.video_file
       ? '<div class="video-shell ' + (v.orientation === '16:9' ? 'landscape' : 'portrait') + '">' +
           '<video id="player" controls playsinline preload="metadata" poster="' + thumb(v) + '" src="' + esc(v.video_file) + '"></video>' +
         '</div>' +
@@ -922,13 +1047,47 @@
         '<div class="codec-bar">' +
           '<span class="codec-ok online">YouTube Inline Player</span>' +
           '<span>' + clock(v.seconds) + '</span>' +
-        '</div>';
+        '</div>');
 
     const linksHTML =
-      '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play inline</span></button>' +
+      (!origScript ? '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play inline</span></button>' : '') +
+      (rw && !origScript ? '<button type="button" class="outline" id="jumpRwBtn">' + icon('sparkles') + '<span>' + (usingRw ? 'View Original' : '10M Rewrite') + '</span></button>' : '') +
+      (origScript ? '<button type="button" class="primary" id="copyRwQuick">' + icon('copy') + '<span>Copy 10M Script</span></button>' : '') +
       (n10 ? '<button type="button" class="outline" id="copyBrief">' + icon('copy') + '<span>Copy Edit Brief</span></button>' : '') +
       (hasExtUrl ? '<button type="button" class="outline" id="link" title="Copy ' + platform + ' link">' + icon('link') + '<span>Copy link</span></button>' : '') +
       (hasExtUrl ? '<a class="outline"' + link + '>' + icon(ig ? 'ig' : 'yt') + '<span>Open on ' + platform + '</span></a>' : '');
+
+    const rwCardHTML = (usingRw && rw) ? (
+      '<div class="rw-card">' +
+        '<div class="rw-top">' +
+          '<div class="rw-badges">' +
+            '<span class="rw-tier' + (rw.tier === 'A' ? ' tier-a' : '') + '">★ ' + (rw.tier === 'S' ? 'S-Tier · 10M Ceiling' : 'A-Tier · 3M+ Ceiling') + '</span>' +
+            '<span class="rw-pill">Score ' + rw.score + '/100</span>' +
+            '<span class="rw-pill">~' + rw.target_seconds + 's target</span>' +
+            '<span class="rw-pill">' + esc(rw.hook_style) + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rw-title-block">' +
+          '<div class="rw-title" lang="hi">' + highlight(rw.title) + '</div>' +
+          '<div class="rw-rom">' + highlight(rw.roman_title) + '</div>' +
+        '</div>' +
+        '<div class="rw-compare">' +
+          '<div class="rw-box"><span>' + (origScript ? 'Channel Blueprint' : 'Original Hook (Before)') + '</span><p lang="hi">' + esc(rw.original_hook) + '</p></div>' +
+          '<div class="rw-box after"><span>10M Hook (0–2.5s After)</span><p lang="hi">' + highlight(rw.new_hook) + '</p></div>' +
+        '</div>' +
+        '<p class="rw-why"><strong>Why it hits 10M:</strong> ' + highlight(rw.why_10m) + '</p>' +
+      '</div>'
+    ) : '';
+
+    const rwCuesHTML = (usingRw && rw && rw.cues) ? (
+      '<div class="rw-cues">' +
+        '<div class="rw-cue"><strong>Shoot &amp; Subtitle Spec</strong><p>1.063× close-up framing · Maku Bold chest subtitles (max 6 words/line) · trim pauses &gt;0.5s · no SFX.</p>' +
+          '<div class="rw-accents">' + (rw.cues.accent_words || []).map(w => '<span class="rw-acc" lang="hi">' + esc(w) + '</span>').join('') + '</div></div>' +
+        '<div class="rw-cue"><strong>B&amp;W Dip Cue</strong><p lang="hi">' + esc(rw.cues.bw_dip) + '</p></div>' +
+        '<div class="rw-cue"><strong>Piano Swell &amp; Turn</strong><p lang="hi">' + esc(rw.cues.turn) + '</p></div>' +
+        '<div class="rw-cue"><strong>Rewatch / Share Trigger</strong><p>' + esc(rw.cues.loop_trigger) + '</p></div>' +
+      '</div>'
+    ) : '';
 
     const breakdownHTML = n10 ? (
       '<section class="breakdown-section">' +
@@ -946,13 +1105,26 @@
       '</section>'
     ) : '';
 
-    const footNote = v.video_file
-      ? 'Video stays pinned beside the script while you practice. Click any timestamp to jump inline. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
-      : 'Video stays pinned beside the script while you practice. Click Play or any timestamp to jump inline without leaving the page. Counts checked ' + checked + '.';
+    const footNote = origScript
+      ? 'Original 10M script engineered for @heerapadam (Priyanka solo close-up kit · 1.063× framing · Maku Bold 6-word SRT · solo piano). Created ' + checked + '.'
+      : (v.video_file
+      ? 'Video stays pinned beside the script while you practice. Press W anytime to flip Original ↔ 10M Rewrite. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
+      : 'Video stays pinned beside the script while you practice. Press W anytime to flip Original ↔ 10M Rewrite. Counts checked ' + checked + '.');
 
     const hiddenBanner = isHidden(v.id)
       ? '<div class="hidden-banner"><strong>' + icon('eyeOff') + 'This video is hidden from the main library</strong><button type="button" class="outline" id="restoreInline">Restore to library</button></div>'
       : '';
+
+    const modeSwitcherHTML = (rw && !origScript)
+      ? '<div class="mode-switch" role="group" aria-label="Script version">' +
+          '<button type="button" data-vmode="original" aria-pressed="' + String(!usingRw) + '">Original</button>' +
+          '<button type="button" data-vmode="rewrite" aria-pressed="' + String(usingRw) + '" title="Switch to 10M Rewrite (W)">★ 10M Rewrite</button>' +
+        '</div>'
+      : '';
+
+    const linesHTML = usingRw
+      ? rw.segments.map((s, idx) => rewriteLine(s, idx)).join('')
+      : v.segments.map((s, idx) => transcriptLine(v, s, idx)).join('');
 
     $('detail').innerHTML =
       hiddenBanner +
@@ -969,18 +1141,20 @@
             '<div class="links">' + linksHTML + '</div>' +
           '</section>' +
           '<section class="transcript-section">' +
-            '<div class="script-tools"><h2>Transcript</h2><div class="adjust">' +
+            '<div class="script-tools"><div class="script-head"><h2>' + (usingRw ? '10M Script' : 'Transcript') + '</h2>' + modeSwitcherHTML + '</div><div class="adjust">' +
               (bilingual ? '<div class="seg" role="group" aria-label="Script display">' +
                 '<button type="button" data-smode="both">Both</button>' +
                 '<button type="button" data-smode="dev">देवनागरी</button>' +
                 '<button type="button" data-smode="roman">Roman</button>' +
               '</div>' : '') +
-              '<label class="toggle" title="Show timestamps (T)"><input id="times" type="checkbox"><span class="switch"></span><span>Timestamps</span></label>' +
+              (!usingRw ? '<label class="toggle" title="Show timestamps (T)"><input id="times" type="checkbox"><span class="switch"></span><span>Timestamps</span></label>' : '') +
               '<div class="font"><button id="smaller" aria-label="Smaller text" title="Smaller text (−)">A−</button><button id="larger" aria-label="Larger text" title="Larger text (+)">A+</button></div>' +
-              '<button class="outline" id="copy" title="Copy transcript without timestamps">' + icon('copy') + '<span>Copy text</span></button></div></div>' +
-            '<ol class="lines" id="lines">' + v.segments.map((s, idx) => transcriptLine(v, s, idx)).join('') + '</ol>' +
-            (v.note ? '<p class="note" lang="hi">' + esc(v.note) + '</p>' : '') +
-            (v.idea ? '<section class="idea">' + icon('bulb') + '<div><h3>Recording idea</h3><p>' + esc(v.idea) + '</p></div></section>' : '') +
+              '<button class="outline" id="copy" title="' + (usingRw ? 'Copy 10M rewritten script' : 'Copy transcript without timestamps') + '">' + icon('copy') + '<span>' + (usingRw ? 'Copy 10M' : 'Copy text') + '</span></button></div></div>' +
+            rwCardHTML +
+            '<ol class="lines" id="lines">' + linesHTML + '</ol>' +
+            rwCuesHTML +
+            (!usingRw && v.note ? '<p class="note" lang="hi">' + esc(v.note) + '</p>' : '') +
+            (!usingRw && v.idea ? '<section class="idea">' + icon('bulb') + '<div><h3>Recording idea</h3><p>' + esc(v.idea) + '</p></div></section>' : '') +
           '</section>' +
         '</div>' +
       '</div>' +
@@ -1049,23 +1223,41 @@
       });
     }
 
-    $('times').onchange = () => { times = $('times').checked; setControls(); };
+    if ($('times')) $('times').onchange = () => { times = $('times').checked; setControls(); };
     $('detail').querySelectorAll('[data-smode]').forEach(b => {
       b.onclick = () => { scriptMode = b.dataset.smode; setControls(); };
     });
+    $('detail').querySelectorAll('[data-vmode]').forEach(b => {
+      b.onclick = () => {
+        const next = b.dataset.vmode;
+        if (viewMode === next) return;
+        viewMode = next;
+        show(false);
+      };
+    });
+    if ($('jumpRwBtn')) {
+      $('jumpRwBtn').onclick = () => {
+        viewMode = usingRw ? 'original' : 'rewrite';
+        show(false);
+        document.querySelector('#detail .transcript-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    }
     $('smaller').onclick = () => changeSize(-1);
     $('larger').onclick = () => changeSize(1);
     if ($('link')) $('link').onclick = () => copy(videoURL(v), 'Video link copied');
     if ($('copyBrief')) $('copyBrief').onclick = () => copy(buildBriefText(v), 'Edit brief copied');
-    $('copy').onclick = () => {
+    const copyCurrentScript = () => {
       const mode = bilingual ? scriptMode : 'dev';
-      const txt = v.segments.map(s => {
+      const segs = usingRw ? rw.segments : v.segments;
+      const txt = segs.map(s => {
         if (!bilingual || mode === 'dev') return s.text;
         if (mode === 'roman') return s.roman || s.text;
         return s.roman && s.roman !== s.text ? s.text + '\n' + s.roman : s.text;
       }).join(mode === 'both' && bilingual ? '\n\n' : '\n');
-      copy(txt, 'Transcript copied');
+      copy(txt, usingRw ? '10M script copied' : 'Transcript copied');
     };
+    $('copy').onclick = copyCurrentScript;
+    if ($('copyRwQuick')) $('copyRwQuick').onclick = copyCurrentScript;
   }
 
   function changeSize(n) {
@@ -1168,14 +1360,22 @@
     if (au) {
       const c = au.counts || {};
       $('auditStats').innerHTML = [
-        [library.length, 'Total library'],
-        [c.total || library.filter(x => x.next10).length, 'Planned clips'],
-        [(c.shayari || 0) + ' / ' + (c.talk || 0), 'Planned S/T'],
+        [library.length, 'Total scripts'],
+        [library.filter(x => x.rewrite).length, '10M Rewrites'],
+        [library.filter(isOriginal).length, '10M Originals'],
         [library.filter(x => isIG(x) || isLocal(x)).length, 'Local Videos']
       ].map(([v, lbl]) => '<div class="astat"><strong>' + v + '</strong><span>' + lbl + '</span></div>').join('');
       $('auditLead').textContent = au.summary || '';
       $('exclList').innerHTML = (au.excluded_local_clips || []).map(e =>
         '<li>' + (e.batch ? '<b>[Batch ' + e.batch + ']</b> ' : '') + '<code>' + esc(e.file) + '</code> (' + Number(e.duration).toFixed(1) + 's) — ' + esc(e.reason) + '</li>'
+      ).join('');
+    }
+    const ca = meta.channel_audit;
+    if (ca && $('channelAuditWrap')) {
+      $('channelAuditWrap').hidden = false;
+      $('channelAuditRule').textContent = 'Winning formula: ' + (ca.winning_sweet_spot || '');
+      $('channelWinnersList').innerHTML = (ca.top_winners || []).map(w =>
+        '<li><b>' + esc(w.title) + '</b> (' + formatCount(w.views) + ' views · ' + w.seconds + 's) — ' + esc(w.driver) + '</li>'
       ).join('');
     }
     document.querySelectorAll('dialog').forEach(dlg => {
@@ -1195,7 +1395,10 @@
 
   function clearFilters() {
     category = 'all';
+    rwSub = 'all';
+    viewMode = 'original';
     planOrderOverride = false;
+    rwOrderOverride = false;
     $('query').value = '';
     $('order').value = savedSort;
   }
@@ -1257,8 +1460,18 @@
     if (!button || category === button.dataset.tab) return;
     category = button.dataset.tab;
     planOrderOverride = false;
+    rwOrderOverride = false;
+    viewMode = isRewriteTab(category) ? 'rewrite' : 'original';
     updateResults();
   };
+  if ($('rewriteTools')) {
+    $('rewriteTools').onclick = event => {
+      const btn = event.target.closest('[data-rwsub]');
+      if (!btn || rwSub === btn.dataset.rwsub) return;
+      rwSub = btn.dataset.rwsub;
+      updateResults();
+    };
+  }
   $('shotStat').onclick = () => {
     const count = library.filter(it => !isHidden(it.id) && getState(it.id).shot).length;
     if (!count && category !== 'shot') { notify('No videos marked Shot yet'); return; }
@@ -1346,6 +1559,7 @@
     savedSort = next;
     saveSort(next);
     planOrderOverride = isPlanTab(category);
+    rwOrderOverride = isRewriteTab(category);
     updateResults();
   };
   $('list').onclick = event => {
@@ -1361,6 +1575,7 @@
     savedSort = $('order').value;
     saveSort(savedSort);
     planOrderOverride = isPlanTab(category);
+    rwOrderOverride = isRewriteTab(category);
     updateResults();
   };
   $('clear').onclick = () => { $('query').value = ''; updateResults(); $('query').focus(); };
@@ -1404,6 +1619,26 @@
   }
 
   $('download').onclick = () => setMenu($('options').hidden);
+  if ($('expRwSingle')) {
+    $('expRwSingle').onclick = () => {
+      if (!active || !active.rewrite) return;
+      saveFile('HeeraPadam 10M - #' + pad(active.n) + ' ' + active.rewrite.roman_title.replace(/[?<>:"/\\|*]/g,'').slice(0, 60) + '.txt', buildRewriteText([active]));
+    };
+  }
+  if ($('expRwFiltered')) {
+    $('expRwFiltered').onclick = () => {
+      const items = matches.filter(x => x.rewrite);
+      if (!items.length) return;
+      saveFile('HeeraPadam - 10M Rewrites (' + items.length + ').txt', buildRewriteText(items));
+    };
+  }
+  if ($('expRwOriginals')) {
+    $('expRwOriginals').onclick = () => {
+      const items = library.filter(x => !isHidden(x.id) && isOriginal(x)).sort((a, b) => a.n - b.n);
+      if (!items.length) return;
+      saveFile('HeeraPadam - 10M Original Scripts (#131-#140).txt', buildRewriteText(items));
+    };
+  }
   $('single').onclick = () => { if (active) download([active]); };
   $('filtered').onclick = () => download(matches);
   $('all').onclick = () => download(library.filter(it => !isHidden(it.id)));
@@ -1461,25 +1696,29 @@
       event.preventDefault();
       navigate(key === 'ArrowLeft' ? -1 : 1);
       if (event.target.matches('.result')) $('list').querySelector('[aria-current]')?.focus({preventScroll:true});
-    } else if (key === ' ' && !event.target.matches('button,a')) {
+    } else if (key === ' ' && !event.target.matches('button,a') && !isOriginal(active)) {
       event.preventDefault();
       togglePlayInline();
-    } else if (key.toLowerCase() === 'j' && ($('player') || (!isIG(active) && !isLocal(active)))) {
+    } else if (key.toLowerCase() === 'j' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
       event.preventDefault();
       rewind3s();
-    } else if (key.toLowerCase() === 's' && ($('player') || (!isIG(active) && !isLocal(active)))) {
+    } else if (key.toLowerCase() === 's' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
       slowMode = !slowMode; syncPracticeButtons();
       notify(slowMode ? 'Practice speed: 0.75×' : 'Normal speed: 1×');
-    } else if (key.toLowerCase() === 'l' && ($('player') || (!isIG(active) && !isLocal(active)))) {
+    } else if (key.toLowerCase() === 'l' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
       loopMode = !loopMode; syncPracticeButtons();
       notify(loopMode ? 'Loop enabled' : 'Loop off');
     } else if (key === '1' && active.next10) seekPlayer(active.next10.cues.hook.start);
     else if (key === '2' && active.next10) seekPlayer(active.next10.cues.dip.start);
     else if (key === '3' && active.next10) seekPlayer(active.next10.cues.turn.start);
-    else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
+    else if (key.toLowerCase() === 'w' && active.rewrite && !isOriginal(active)) {
+      viewMode = viewMode === 'rewrite' ? 'original' : 'rewrite';
+      show(false);
+      notify(viewMode === 'rewrite' ? '10M Rewrite view' : 'Original transcript view');
+    } else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
     else if (key.toLowerCase() === 'f') setFocus(!focused);
     else if (key.toLowerCase() === 't') { times = !times; setControls(); }
-    else if (key.toLowerCase() === 'r' && hasBilingual(active)) {
+    else if (key.toLowerCase() === 'r' && (viewMode === 'rewrite' || isOriginal(active) ? hasRewriteBilingual(active) : hasBilingual(active))) {
       const modes = ['both', 'dev', 'roman'];
       scriptMode = modes[(modes.indexOf(scriptMode) + 1) % modes.length];
       setControls();
@@ -1493,6 +1732,14 @@
   initModals();
   clearFilters();
   applyUrlSync();
+  const initParams = new URLSearchParams(location.search);
+  const initTab = initParams.get('tab');
+  if (initTab && groups.some(g => g[0] === initTab)) {
+    category = initTab;
+    if (isRewriteTab(category)) viewMode = 'rewrite';
+  }
+  const initSub = initParams.get('sub');
+  if (initSub && ['all', 'today', 'originals', 'stier'].includes(initSub)) rwSub = initSub;
   if (active && isHidden(active.id)) category = 'hidden';
   refresh(true);
   updateSyncUI();
