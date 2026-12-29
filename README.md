@@ -1,18 +1,18 @@
 # HeeraPadam Content Plan & Script Library
 
-Unified sequential catalog of **170** Hindi, Hinglish, and English scripts — **#01–#30** YouTube Shorts, **#31–#130** local H.264 + AAC Reels & clips, and **#131–#170** (**40** brand-new **HeeraPadam 10M Original Scripts**) — where EVERY entry (`#01`–`#170`) includes BOTH its untouched **Original** transcript AND a bespoke **10M Rewrite** engineered from `@heerapadam`'s 119-Short channel audit, plus **20 full production briefs** across **Batch 1** and **Batch 2**.
+Unified sequential catalog of **220** Hindi, Hinglish, and English scripts — **#01–#30** YouTube Shorts, **#31–#130** local H.264 + AAC Reels & clips, and **#131–#220** (**90** brand-new **HeeraPadam 10M Original Scripts**) — where EVERY entry (`#01`–`#220`) includes BOTH its untouched **Original** transcript AND a bespoke **10M Rewrite** engineered from `@heerapadam`'s 119-Short channel audit, plus **20 full production briefs** across **Batch 1** and **Batch 2**.
 
 ## Sequential numbering rule
 
-- Every video/script has one permanent sequence number (`#01`–`#170`) that never changes.
+- Every video/script has one permanent sequence number (`#01`–`#220`) that never changes.
 - All local video files live together inside one `videos/` folder named `<NN>_<id>.mp4` (`31_DcV1OHTNfOT.mp4` through `130_De9vTwLPk2-.mp4`).
-- **#131–#170** (`HP10M_01`–`HP10M_40`) are 40 brand-new HeeraPadam 10M Original solo-mic scripts with editorial covers (`thumbs/HP10M_*.jpg`).
-- Newly added videos/scripts always append at the next sequence number (`#171`, `#172`, …).
+- **#131–#220** (`HP10M_01`–`HP10M_90`) are 90 brand-new HeeraPadam 10M Original solo-mic scripts with editorial covers (`thumbs/HP10M_*.jpg`).
+- Newly added videos/scripts always append at the next sequence number (`#221`, `#222`, …).
 
 ## ★ 10M Rewrites Segment & Dual-Mode Reader
 
-- **★ 10M Rewrites tab:** Dedicated segment ranked by **10M Score (Best first)** with 1-click sub-filters for **All (170)**, **Today's 22 (#109–#130)**, **Originals (#131–#170)**, and **S-Tier**.
-- **Originals 10M tab:** Isolates all 40 brand-new superior scripts (`#131`–`#170`) modeled directly on `@heerapadam`'s top-performing Shorts (`Prem tha`, `Uska kya`, `Last time`, `Bo tumhara`, `Vairagya`).
+- **★ 10M Rewrites tab:** Dedicated segment ranked by **10M Score (Best first)** with 1-click sub-filters for **All (220)**, **Today's 22 (#109–#130)**, **Originals (#131–#220)**, and **S-Tier**.
+- **Originals 10M tab:** Isolates all 90 brand-new superior scripts (`#131`–`#220`) modeled directly on `@heerapadam`'s top-performing Shorts (`Prem tha`, `Uska kya`, `Last time`, `Bo tumhara`, `Vairagya`).
 - **Original | ★ 10M Rewrite toggle (`W`):** Available inside every single reel — compares **Hook Before → 10M Hook After**, **Why it hits 10M**, beat-tagged bilingual lines (`[HOOK]`, `[BUILD]`, `[B&W DIP]`, `[TURN]`, `[LOOP]`), and `1.063×` close-up / B&W Dip / Piano Turn / Accent highlight edit cues.
 - **Export 10M Rewrites:** One-click copy (`Copy 10M`) and `.txt` export for a single script, current results, or all 10M Originals.
 
