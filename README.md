@@ -11,8 +11,8 @@ Unified sequential catalog of **220** Hindi, Hinglish, and English scripts — *
 
 ## ★ 10M Rewrites Segment & Dual-Mode Reader
 
-- **★ 10M Rewrites tab:** Dedicated segment ranked by **10M Score (Best first)** with 1-click sub-filters for **All (220)**, **Today's 22 (#109–#130)**, **Originals (#131–#220)**, and **S-Tier**.
-- **Originals 10M tab:** Isolates all 90 brand-new superior scripts (`#131`–`#220`) modeled directly on `@heerapadam`'s top-performing Shorts (`Prem tha`, `Uska kya`, `Last time`, `Bo tumhara`, `Vairagya`).
+- **Originals | 10M Rewrites View Switch:** Top segmented toggle cleanly separates **Original transcripts** from **10M Rewrites** (ranked best-first), eliminating duplicate `All` / `10M Rewrites` tabs.
+- **Combinable Facet Filters (`AND`):** Combine any **Scope chip** (`All`, `New 50` `#171–#220`, `10M Originals 90`, `Ref Reels 100`, `Shorts 30`, plus dynamic `Edited` / `Shot` / `Hidden`) with **Format** (`All` | `Shayari` | `Talks & Stories`) and **`Batches ▾`** (`Planned`, `Batch 1`, `Batch 2`, `Today's 22`, `S-Tier`). Active filters appear in a compact summary strip with 1-click **Clear**.
 - **Original | ★ 10M Rewrite toggle (`W`):** Available inside every single reel — compares **Hook Before → 10M Hook After**, **Why it hits 10M**, beat-tagged bilingual lines (`[HOOK]`, `[BUILD]`, `[B&W DIP]`, `[TURN]`, `[LOOP]`), and `1.063×` close-up / B&W Dip / Piano Turn / Accent highlight edit cues.
 - **Export 10M Rewrites:** One-click copy (`Copy 10M`) and `.txt` export for a single script, current results, or all 10M Originals.
 

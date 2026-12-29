@@ -313,9 +313,10 @@
     }
   }
 
+  const isShort = item => !isIG(item) && !isLocal(item) && !isOriginal(item);
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
-    isOriginal(item) ? 'original 10m heerapadam script' : (isLocal(item) ? 'local clip video mp4' : (isIG(item) ? 'instagram reel reels local' : 'youtube short shorts')),
+    isOriginal(item) ? 'original 10m heerapadam script' : (isLocal(item) ? 'local clip video mp4 ref reel reels' : (isIG(item) ? 'instagram reel reels ref local' : 'youtube short shorts')),
     isLatest(item) ? 'latest new recent recently added' : '',
     isTodayReel(item) ? 'today todays 22' : '',
     item.next10 ? ('planned next 10 next10 batch ' + batchOf(item) + ' b' + batchOf(item) + ' ' + item.next10.number + ' ' + item.next10.role + ' ' + item.next10.why_it_works + ' ' + Object.values(item.next10.breakdown || {}).map(v => typeof v === 'string' ? v : '').join(' ')) : '',
@@ -323,27 +324,28 @@
     ...item.segments.flatMap(s => [s.text, s.roman || ''])
   ].join(' '))]));
 
-  let rwSub = 'all';
-  const matchRwSub = item => {
-    if (rwSub === 'today') return isTodayReel(item);
-    if (rwSub === 'originals') return isOriginal(item);
-    if (rwSub === 'stier') return item.rewrite?.tier === 'S';
+  let formatFilter = 'all'; // all | shayari | talk
+  let collectionFilter = 'all'; // all | planned | batch-1 | batch-2 | today | stier
+
+  const matchFormat = item => formatFilter === 'all' || item.kind === formatFilter;
+  const matchCollection = item => {
+    if (collectionFilter === 'all') return true;
+    if (collectionFilter === 'planned') return !!item.next10;
+    if (collectionFilter.startsWith('batch-')) return batchOf(item) === Number(collectionFilter.slice(6));
+    if (collectionFilter === 'today') return isTodayReel(item);
+    if (collectionFilter === 'stier') return item.rewrite?.tier === 'S';
     return true;
   };
 
   const groups = [
     ['all', 'All', item => !isHidden(item.id)],
-    ['rewrites', '★ 10M Rewrites', item => !isHidden(item.id) && !!item.rewrite],
-    ['originals', 'Originals 10M', item => !isHidden(item.id) && isOriginal(item)],
-    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'Latest', item => !isHidden(item.id) && isLatest(item)]] : []),
+    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'New', item => !isHidden(item.id) && isLatest(item)]] : []),
+    ['originals', '10M Originals', item => !isHidden(item.id) && isOriginal(item)],
+    ['reels', 'Ref Reels', item => !isHidden(item.id) && (isIG(item) || isLocal(item))],
+    ['shorts', 'Shorts', item => !isHidden(item.id) && isShort(item)],
     ['edited', 'Edited', item => !isHidden(item.id) && !!getState(item.id).edited, true],
     ['shot', 'Shot', item => !isHidden(item.id) && !!getState(item.id).shot, true],
-    ['hidden', 'Hidden', item => isHidden(item.id), true],
-    ...(batches.length > 1 ? [['planned', 'Planned', item => !isHidden(item.id) && !!item.next10]] : []),
-    ...batches.map(b => ['batch-' + b, batches.length > 1 ? 'Batch ' + b : 'Next 10', item => !isHidden(item.id) && batchOf(item) === b]),
-    ['reels', 'Reels', item => !isHidden(item.id) && (isIG(item) || isLocal(item))],
-    ['shayari', 'Shayari', item => !isHidden(item.id) && item.kind === 'shayari'],
-    ['talk', 'Talks', item => !isHidden(item.id) && item.kind === 'talk']
+    ['hidden', 'Hidden', item => isHidden(item.id), true]
   ].filter(group => group[3] || library.some(group[2]));
 
   const small = matchMedia('(max-width: 860px)');
@@ -366,14 +368,14 @@
   let ytMountedId = null, ytPaused = false, ytTime = 0, ytReady = false, ytPingTimer = null;
   let toastTimer;
 
-  const isPlanTab = tab => tab === 'planned' || tab.startsWith('batch-');
-  const isRewriteTab = tab => tab === 'rewrites' || tab === 'originals';
+  const isPlanCollection = () => collectionFilter === 'planned' || collectionFilter.startsWith('batch-');
+  const isRewriteMode = () => viewMode === 'rewrite';
 
   const sortOrder = mode => {
-    if (isPlanTab(category) && !planOrderOverride && (mode === 'newest' || mode === 'default')) {
+    if (isPlanCollection() && !planOrderOverride && (mode === 'newest' || mode === 'default')) {
       return (a, b) => (batchOf(a) - batchOf(b)) || ((a.next10?.n ?? 999) - (b.next10?.n ?? 999)) || (a.n - b.n);
     }
-    if (category === 'rewrites' && !rwOrderOverride && (mode === 'newest' || mode === 'default' || mode === 'viral')) {
+    if (isRewriteMode() && !rwOrderOverride && (mode === 'newest' || mode === 'default' || mode === 'viral')) {
       return (a, b) => ((b.rewrite?.score ?? 0) - (a.rewrite?.score ?? 0)) || (b.n - a.n);
     }
     if (category === 'originals' && !rwOrderOverride && (mode === 'newest' || mode === 'default')) {
@@ -431,13 +433,13 @@
   }
 
   function updateProgressUI() {
-    const grp = groups.find(g => g[0] === category);
     const visibleLib = library.filter(it => !isHidden(it.id));
-    const pool = isPlanTab(category) && grp ? library.filter(grp[2]) : visibleLib;
+    const pool = isPlanCollection() ? visibleLib.filter(matchCollection) : visibleLib;
     const shot = pool.filter(it => getState(it.id).shot).length;
     const edited = pool.filter(it => getState(it.id).edited).length;
     const hiddenCount = library.length - visibleLib.length;
-    const suffix = isPlanTab(category) && grp ? ' (' + grp[1] + ')' : '';
+    const colLabel = collectionFilter === 'planned' ? 'Planned' : (collectionFilter.startsWith('batch-') ? 'Batch ' + collectionFilter.slice(6) : '');
+    const suffix = colLabel ? ' (' + colLabel + ')' : '';
     $('shotStat').innerHTML = '<b>' + shot + '</b>/' + pool.length + ' shot' + suffix;
     $('editStat').innerHTML = '<b>' + edited + '</b>/' + pool.length + ' edited';
     $('shotStat').setAttribute('aria-pressed', String(category === 'shot'));
@@ -466,12 +468,12 @@
   function listItem(item) {
     const st = getState(item.id);
     const rw = item.rewrite;
-    const inRw = isRewriteTab(category) && !!rw;
+    const inRw = (isRewriteMode() || isOriginal(item)) && !!rw;
     const dur = inRw ? rw.target_seconds : item.seconds;
     const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(dur) + '</span></span>';
     const stat = inRw
       ? (rw.hook_style || '')
-      : (item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isOriginal(item) ? '10M Original' : (isLocal(item) ? 'Local clip' : (isIG(item) ? 'Instagram' : '')))));
+      : (item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isOriginal(item) ? '10M Original' : (isLocal(item) ? 'Ref Reel' : 'YouTube Short'))));
     const displayTitle = inRw ? rw.title : item.title;
     const titleLang = hasHindi(displayTitle) ? ' lang="hi"' : '';
     const b = batchOf(item);
@@ -488,8 +490,8 @@
     const numDisplay = pad(item.n);
     const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(displayTitle) + '</span>' +
       '<span class="by">' + esc(item.speaker) + '</span><span class="item-meta"><span class="kind">' +
-      (item.kind === 'shayari' ? 'Shayari' : 'Talk') + '</span>' +
-      (stat ? '<span class="dot"></span><span>' + esc(stat) + '</span>' : '') +
+      (item.kind === 'shayari' ? 'Shayari' : 'Story / Talk') + '</span>' +
+      (stat ? '<span class="dot"></span><span class="meta-stat">' + esc(stat) + '</span>' : '') +
       badge + '</span></span>';
     const dots = '<span class="status-dots" aria-hidden="true">' +
       '<span class="sdot' + (st.shot ? ' shot' : '') + '"></span>' +
@@ -498,47 +500,87 @@
       image + info + '<span class="number">' + numDisplay + dots + '</span></button>';
   }
 
+  function renderBatchPick(pool) {
+    const sel = $('batchPick'), lbl = $('batchPickLabel'), wrap = $('batchPickWrap');
+    if (!sel || !lbl || !wrap) return;
+    const opts = [
+      ['all', 'All batches', pool.length],
+      ['planned', 'Planned', pool.filter(x => !!x.next10).length],
+      ...batches.map(b => ['batch-' + b, 'Batch ' + b, pool.filter(x => batchOf(x) === b).length]),
+      ['today', "Today's Reels", pool.filter(isTodayReel).length],
+      ['stier', 'S-Tier 10M', pool.filter(x => x.rewrite?.tier === 'S').length]
+    ];
+    sel.innerHTML = opts.map(([val, name, cnt]) =>
+      '<option value="' + val + '"' + (val === collectionFilter ? ' selected' : '') + '>' + esc(name) + ' (' + cnt + ')</option>'
+    ).join('');
+    sel.value = collectionFilter;
+    const activeOpt = opts.find(o => o[0] === collectionFilter) || opts[0];
+    lbl.textContent = collectionFilter === 'all' ? 'Batches' : activeOpt[1];
+    wrap.classList.toggle('active', collectionFilter !== 'all');
+  }
+
   function refresh(remember = false) {
-    const query = normalize($('query').value).split(' ').filter(Boolean);
-    const subset = library.filter(item => query.every(t => terms.get(item.id).includes(t)));
+    const queryRaw = $('query').value.trim();
+    const query = normalize(queryRaw).split(' ').filter(Boolean);
+    const searched = library.filter(item => query.every(t => terms.get(item.id).includes(t)));
     const group = groups.find(g => g[0] === category) || groups[0];
-    let filtered = subset.filter(group[2]);
-    if (category === 'rewrites') filtered = filtered.filter(matchRwSub);
-    matches = filtered.sort(sortOrder($('order').value));
-    if (!matches.includes(active)) active = matches[0] || null;
-    for (const [type, , accept, dynamic] of groups) {
+
+    // Primary View Mode segmented switch sync
+    document.querySelectorAll('[data-libmode]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.libmode === viewMode));
+    });
+
+    // Scope chip counts reflect active query + format + collection (combinable AND facets)
+    const scopePool = searched.filter(item => matchFormat(item) && matchCollection(item));
+    const tabButtons = [];
+    for (const [type, label, accept, dynamic] of groups) {
       const tab = document.querySelector('[data-tab="' + type + '"]');
       if (!tab) continue;
-      const cnt = subset.filter(accept).length;
+      const cnt = scopePool.filter(accept).length;
       if (dynamic) tab.hidden = (cnt === 0 && category !== type);
       tab.setAttribute('aria-pressed', String(type === category));
-      tab.querySelector('span').textContent = cnt;
+      tab.setAttribute('aria-label', label + ', ' + cnt + (cnt === 1 ? ' item' : ' items'));
+      tab.querySelector('.cnt').textContent = cnt;
+      if (!tab.hidden) tabButtons.push(tab);
     }
-    if ($('rewriteTools')) {
-      const showRwTools = category === 'rewrites';
-      $('rewriteTools').hidden = !showRwTools;
-      if (showRwTools) {
-        const rwPool = subset.filter(it => !isHidden(it.id) && !!it.rewrite);
-        const counts = {
-          all: rwPool.length,
-          today: rwPool.filter(isTodayReel).length,
-          originals: rwPool.filter(isOriginal).length,
-          stier: rwPool.filter(x => x.rewrite?.tier === 'S').length
-        };
-        const labels = { all: 'All', today: "Today's 22", originals: 'Originals', stier: 'S-Tier' };
-        $('rewriteTools').querySelectorAll('[data-rwsub]').forEach(btn => {
-          const k = btn.dataset.rwsub;
-          btn.setAttribute('aria-pressed', String(k === rwSub));
-          btn.textContent = labels[k] + ' (' + counts[k] + ')';
-        });
+    // Keep roving tabindex: active tab (or first visible) gets tabindex="0", others "-1"
+    const focusTab = tabButtons.find(t => t.dataset.tab === category) || tabButtons[0];
+    tabButtons.forEach(t => { t.tabIndex = (t === focusTab) ? 0 : -1; });
+
+    // Format segmented control sync
+    document.querySelectorAll('[data-fmt]').forEach(btn => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.fmt === formatFilter));
+    });
+
+    // Batch / collection dropdown sync
+    const batchPool = searched.filter(item => group[2](item) && matchFormat(item));
+    renderBatchPick(batchPool);
+
+    // Final matched set (Scope AND Format AND Collection)
+    const filtered = searched.filter(item => group[2](item) && matchFormat(item) && matchCollection(item));
+    matches = filtered.sort(sortOrder($('order').value));
+    if (!matches.includes(active)) active = matches[0] || null;
+
+    // Active Filter Summary Bar (only shown when non-default filter/search active)
+    if ($('activeBar') && $('activeSummary')) {
+      const parts = [];
+      if (category !== 'all') parts.push(group[1]);
+      if (formatFilter !== 'all') parts.push(formatFilter === 'shayari' ? 'Shayari' : 'Talks & Stories');
+      if (collectionFilter !== 'all') {
+        const colName = collectionFilter === 'planned' ? 'Planned' : (collectionFilter === 'today' ? "Today's Reels" : (collectionFilter === 'stier' ? 'S-Tier 10M' : 'Batch ' + collectionFilter.slice(6)));
+        parts.push(colName);
       }
+      if (queryRaw) parts.push('“' + queryRaw + '”');
+      $('activeBar').hidden = parts.length === 0;
+      $('activeSummary').textContent = 'Filtered: ' + parts.join(' · ');
     }
+
     $('count').textContent = matches.length + (matches.length === 1 ? ' script' : ' scripts');
     $('clear').hidden = !$('query').value;
     document.querySelector('.search kbd').hidden = !$('clear').hidden;
     const ord = $('order').value;
-    const usingBatch = isPlanTab(category) && !planOrderOverride && (ord === 'newest' || ord === 'default');
-    const usingRwViral = category === 'rewrites' && !rwOrderOverride && (ord === 'newest' || ord === 'default' || ord === 'viral');
+    const usingBatch = isPlanCollection() && !planOrderOverride && (ord === 'newest' || ord === 'default');
+    const usingRwViral = isRewriteMode() && !rwOrderOverride && (ord === 'newest' || ord === 'default' || ord === 'viral');
     const usingOrigSeq = category === 'originals' && !rwOrderOverride && (ord === 'newest' || ord === 'default');
     const usingRecentStatus = (category === 'edited' || category === 'shot' || category === 'hidden') && (ord === 'newest' || ord === 'default' || ord === 'edited');
     $('orderLabel').textContent = usingBatch
@@ -1232,13 +1274,13 @@
         const next = b.dataset.vmode;
         if (viewMode === next) return;
         viewMode = next;
-        show(false);
+        refresh(true);
       };
     });
     if ($('jumpRwBtn')) {
       $('jumpRwBtn').onclick = () => {
         viewMode = usingRw ? 'original' : 'rewrite';
-        show(false);
+        refresh(true);
         document.querySelector('#detail .transcript-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     }
@@ -1395,7 +1437,8 @@
 
   function clearFilters() {
     category = 'all';
-    rwSub = 'all';
+    formatFilter = 'all';
+    collectionFilter = 'all';
     viewMode = 'original';
     planOrderOverride = false;
     rwOrderOverride = false;
@@ -1454,21 +1497,67 @@
     }
   }
 
-  $('tabs').innerHTML = groups.map(([key, label, , dynamic]) => '<button type="button" data-tab="' + key + '"' + (dynamic ? ' hidden' : '') + '>' + label + ' <span></span></button>').join('');
+  $('tabs').innerHTML = groups.map(([key, label, , dynamic]) =>
+    '<button type="button" data-tab="' + key + '"' + (dynamic ? ' hidden' : '') + '>' +
+      esc(label) + '<span class="cnt" aria-hidden="true">0</span>' +
+    '</button>'
+  ).join('');
   $('tabs').onclick = event => {
     const button = event.target.closest('[data-tab]');
     if (!button || category === button.dataset.tab) return;
     category = button.dataset.tab;
     planOrderOverride = false;
     rwOrderOverride = false;
-    viewMode = isRewriteTab(category) ? 'rewrite' : 'original';
     updateResults();
+    button.scrollIntoView({ inline: 'nearest', block: 'nearest' });
   };
-  if ($('rewriteTools')) {
-    $('rewriteTools').onclick = event => {
-      const btn = event.target.closest('[data-rwsub]');
-      if (!btn || rwSub === btn.dataset.rwsub) return;
-      rwSub = btn.dataset.rwsub;
+  // Roving ArrowLeft/ArrowRight inside scope chip group so Tab crosses in 1 stop
+  $('tabs').addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight' && event.key !== 'Home' && event.key !== 'End') return;
+    const vis = [...$('tabs').querySelectorAll('button:not([hidden])')];
+    const idx = vis.indexOf(event.target.closest('button'));
+    if (idx < 0 || !vis.length) return;
+    event.preventDefault();
+    event.stopPropagation();
+    let nextIdx = idx;
+    if (event.key === 'ArrowRight') nextIdx = (idx + 1) % vis.length;
+    else if (event.key === 'ArrowLeft') nextIdx = (idx - 1 + vis.length) % vis.length;
+    else if (event.key === 'Home') nextIdx = 0;
+    else if (event.key === 'End') nextIdx = vis.length - 1;
+    const target = vis[nextIdx];
+    target.focus();
+    target.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+    target.click();
+  });
+  if ($('viewSwitch')) {
+    $('viewSwitch').onclick = event => {
+      const btn = event.target.closest('[data-libmode]');
+      if (!btn || viewMode === btn.dataset.libmode) return;
+      viewMode = btn.dataset.libmode;
+      rwOrderOverride = false;
+      refresh(true);
+    };
+  }
+  if ($('formatSeg')) {
+    $('formatSeg').onclick = event => {
+      const btn = event.target.closest('[data-fmt]');
+      if (!btn || formatFilter === btn.dataset.fmt) return;
+      formatFilter = btn.dataset.fmt;
+      updateResults();
+    };
+  }
+  if ($('batchPick')) {
+    $('batchPick').onchange = () => {
+      collectionFilter = $('batchPick').value || 'all';
+      planOrderOverride = false;
+      updateResults();
+    };
+  }
+  if ($('clearFiltersBtn')) {
+    $('clearFiltersBtn').onclick = () => {
+      const prevMode = viewMode;
+      clearFilters();
+      viewMode = prevMode;
       updateResults();
     };
   }
@@ -1558,8 +1647,8 @@
     $('order').value = next;
     savedSort = next;
     saveSort(next);
-    planOrderOverride = isPlanTab(category);
-    rwOrderOverride = isRewriteTab(category);
+    planOrderOverride = isPlanCollection();
+    rwOrderOverride = isRewriteMode() || category === 'originals';
     updateResults();
   };
   $('list').onclick = event => {
@@ -1574,8 +1663,8 @@
   $('order').onchange = () => {
     savedSort = $('order').value;
     saveSort(savedSort);
-    planOrderOverride = isPlanTab(category);
-    rwOrderOverride = isRewriteTab(category);
+    planOrderOverride = isPlanCollection();
+    rwOrderOverride = isRewriteMode() || category === 'originals';
     updateResults();
   };
   $('clear').onclick = () => { $('query').value = ''; updateResults(); $('query').focus(); };
@@ -1713,7 +1802,7 @@
     else if (key === '3' && active.next10) seekPlayer(active.next10.cues.turn.start);
     else if (key.toLowerCase() === 'w' && active.rewrite && !isOriginal(active)) {
       viewMode = viewMode === 'rewrite' ? 'original' : 'rewrite';
-      show(false);
+      refresh(true);
       notify(viewMode === 'rewrite' ? '10M Rewrite view' : 'Original transcript view');
     } else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
     else if (key.toLowerCase() === 'f') setFocus(!focused);
@@ -1734,12 +1823,25 @@
   applyUrlSync();
   const initParams = new URLSearchParams(location.search);
   const initTab = initParams.get('tab');
-  if (initTab && groups.some(g => g[0] === initTab)) {
-    category = initTab;
-    if (isRewriteTab(category)) viewMode = 'rewrite';
-  }
   const initSub = initParams.get('sub');
-  if (initSub && ['all', 'today', 'originals', 'stier'].includes(initSub)) rwSub = initSub;
+  if (initTab === 'rewrites') {
+    viewMode = 'rewrite';
+    category = 'all';
+  } else if (initTab === 'originals') {
+    viewMode = 'rewrite';
+    category = 'originals';
+  } else if (initTab === 'planned' || (initTab && initTab.startsWith('batch-'))) {
+    collectionFilter = initTab;
+    category = 'all';
+  } else if (initTab === 'shayari' || initTab === 'talk') {
+    formatFilter = initTab;
+  } else if (initTab && groups.some(g => g[0] === initTab)) {
+    category = initTab;
+  }
+  if (initSub === 'originals') category = 'originals';
+  else if (initSub === 'today' || initSub === 'stier') collectionFilter = initSub;
+  const initFmt = initParams.get('fmt');
+  if (initFmt === 'shayari' || initFmt === 'talk') formatFilter = initFmt;
   if (active && isHidden(active.id)) category = 'hidden';
   refresh(true);
   updateSyncUI();

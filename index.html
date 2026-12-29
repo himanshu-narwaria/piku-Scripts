@@ -62,16 +62,35 @@
       <div class="browse-tools">
         <div class="search">
           <i data-icon="search"></i>
-          <input type="search" id="query" aria-label="Search titles, speakers, transcripts, cues or breakdowns" placeholder="Search title, speaker, script or cue…" autocomplete="off" spellcheck="false">
-          <kbd aria-hidden="true">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
+          <input type="search" id="query" aria-label="Search by number, title, theme, speaker or line" placeholder="Search #num, title, theme or line…" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true" title="Press / to jump to search">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
         </div>
-        <div class="tabs" id="tabs" role="group" aria-label="Show videos by category"></div>
+        <div class="view-switch" id="viewSwitch" role="group" aria-label="Script reading mode">
+          <button type="button" data-libmode="original" aria-pressed="true">Originals</button>
+          <button type="button" data-libmode="rewrite" aria-pressed="false"><i data-icon="sparkles"></i><span>10M Rewrites</span></button>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Filter scripts and videos"></div>
+        <div class="facet-row">
+          <div class="format-seg" id="formatSeg" role="group" aria-label="Filter by format">
+            <button type="button" data-fmt="all" aria-pressed="true">All</button>
+            <button type="button" data-fmt="shayari" aria-pressed="false">Shayari</button>
+            <button type="button" data-fmt="talk" aria-pressed="false">Talks &amp; Stories</button>
+          </div>
+          <label class="batch-pick" id="batchPickWrap" title="Filter by curated batch or tier">
+            <span id="batchPickLabel">Batches</span><i data-icon="down"></i>
+            <select id="batchPick" aria-label="Filter by batch or collection"></select>
+          </label>
+        </div>
+        <div class="active-bar" id="activeBar" hidden>
+          <span id="activeSummary"></span>
+          <button type="button" id="clearFiltersBtn" class="clear-filters-btn">Clear</button>
+        </div>
         <div class="browse-info">
           <span id="count" role="status"></span>
           <div class="sort-wrap">
             <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">220→1</button>
             <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Newest added</span><i data-icon="down"></i>
-              <select id="order" aria-label="Sort videos">
+              <select id="order" aria-label="Sort scripts and videos">
                 <option value="newest" selected>Newest added</option>
                 <option value="viral">10M Score (Best first)</option>
                 <option value="edited">Recently edited</option>
@@ -85,12 +104,6 @@
             </label>
           </div>
         </div>
-      </div>
-      <div id="rewriteTools" class="rewrite-tools" hidden>
-        <button type="button" class="rw-sub" data-rwsub="all" aria-pressed="true">All 10M</button>
-        <button type="button" class="rw-sub" data-rwsub="today" aria-pressed="false">Today's 22</button>
-        <button type="button" class="rw-sub" data-rwsub="originals" aria-pressed="false">Originals 90</button>
-        <button type="button" class="rw-sub" data-rwsub="stier" aria-pressed="false">S-Tier</button>
       </div>
       <div id="hiddenTools" class="hidden-tools" hidden>
         <span id="hiddenNote">Hidden from main library</span>
