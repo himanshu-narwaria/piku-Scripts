@@ -2,10 +2,13 @@
   'use strict';
 
   const $ = id => document.getElementById(id);
-  const library = window.HEERA_LIBRARY || [];
+  const kanha = window.HEERA_KANHA || null;
+  const kanhaAudio = window.HEERA_KANHA_AUDIO || null; // local file only: licensed music is never published
+  const library = [...(window.HEERA_LIBRARY || []), ...(kanha?.items || [])];
   const meta = window.HEERA_META || {};
   const STORE_KEY = 'heerapadam_next10_progress_v1';
   const SORT_KEY = 'heerapadam_sort_v1';
+  const THEME_KEY = 'heerapadam_theme_v1';
   const CLOUD_ORIGIN = 'https://piku-scripts.vercel.app';
   const SYNC_ENDPOINT = (location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname))
     ? '/api/state'
@@ -45,6 +48,10 @@
     camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
     type:'<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
     scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>',
+    more:'<path d="M4 7h16M4 12h16M4 17h16"/>',
+    moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+    pencil:'<path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17Z"/>',
     sparkles:'<path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/>',
     contrast:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z" fill="currentColor" stroke="none"/>',
     music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
@@ -63,10 +70,13 @@
   const isIG = item => item.platform === 'instagram';
   const isLocal = item => item.platform === 'local';
   const isOriginal = item => item.platform === 'original';
+  const isKanha = item => item.platform === 'kanha';
+  const noVideo = item => isOriginal(item) || isKanha(item);
+  const sectionOf = item => isKanha(item) ? 'kanha' : (isOriginal(item) ? 'ours' : 'refs');
   const hasHindi = text => /[\u0900-\u097f]/.test(text || '');
   const hasBilingual = item => item.segments.some(s => s.roman && s.roman !== s.text && hasHindi(s.text));
   const hasRewriteBilingual = item => !!item?.rewrite?.segments?.some(s => s.roman && s.roman !== s.text && hasHindi(s.text));
-  const videoURL = item => item.url || (isOriginal(item) ? '' : (isLocal(item) ? (item.video_file || '') : ('https://www.youtube.com/shorts/' + item.id)));
+  const videoURL = item => item.url || (noVideo(item) ? '' : (isLocal(item) ? (item.video_file || '') : ('https://www.youtube.com/shorts/' + item.id)));
   const thumb = item => item.image || ('thumbs/' + item.id + '.jpg');
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim();
 
@@ -90,6 +100,26 @@
   const getState = id => progress[id] || { shot: false, edited: false, hidden: false };
   const isHidden = id => !!getState(id).hidden;
 
+  // Every saved mark: field, its timestamp, and how to clean a value that came from outside. Keep in step with api/state.js.
+  const NOTE_MAX = 600;
+  const FIELDS = [
+    ['shot', 'shotAt', v => !!v],
+    ['edited', 'editedAt', v => !!v],
+    ['hidden', 'hiddenAt', v => !!v],
+    ['verify', 'verifyAt', v => (v === 'ok' || v === 'change') ? v : ''],
+    ['note', 'noteAt', v => typeof v === 'string' ? v.slice(0, NOTE_MAX) : ''],
+    ['hook', 'hookAt', v => v === 'B' ? 'B' : 'A'],
+    ['theme', 'themeAt', v => [1, 2, 3].includes(Number(v)) ? Number(v) : 0]
+  ];
+  function saveField(id, field, value) {
+    const [, tsKey, clean] = FIELDS.find(f => f[0] === field);
+    const st = { ...getState(id), [field]: clean(value), [tsKey]: Date.now() };
+    progress[id] = st;
+    saveProgress();
+    pushCloud({ [id]: st }, true);
+    return st;
+  }
+
   function mergeProgressItems(incoming) {
     let changed = false;
     let localAhead = false;
@@ -98,11 +128,11 @@
       const loc = progress[id] || {};
       const rem = (incoming && incoming[id]) || null;
       if (!rem) {
-        if (loc.shot || loc.edited || loc.hidden || loc.shotAt || loc.editedAt || loc.hiddenAt) localAhead = true;
+        if (FIELDS.some(([flag, tsKey]) => loc[flag] || loc[tsKey])) localAhead = true;
         continue;
       }
       const next = { ...loc };
-      for (const [flag, tsKey] of [['shot', 'shotAt'], ['edited', 'editedAt'], ['hidden', 'hiddenAt']]) {
+      for (const [flag, tsKey, clean] of FIELDS) {
         const hasLoc = flag in loc || tsKey in loc;
         const hasRem = flag in rem || tsKey in rem;
         if (!hasRem) {
@@ -112,8 +142,8 @@
         const tLoc = Number(loc[tsKey]) || (loc[flag] ? 1 : 0);
         const tRem = Number(rem[tsKey]) || (rem[flag] ? 1 : 0);
         if (!hasLoc || tRem > tLoc) {
-          if (!!next[flag] !== !!rem[flag] || (Number(next[tsKey]) || 0) !== tRem) changed = true;
-          next[flag] = !!rem[flag];
+          if (clean(next[flag]) !== clean(rem[flag]) || (Number(next[tsKey]) || 0) !== tRem) changed = true;
+          next[flag] = clean(rem[flag]);
           next[tsKey] = tRem;
         } else if (tLoc > tRem) {
           localAhead = true;
@@ -135,23 +165,23 @@
     const cls = 'sync-dot' + (cloudStatus === 'live' ? ' live' : cloudStatus === 'busy' ? ' busy' : cloudStatus === 'err' ? ' err' : '');
     if (dot) dot.className = cls;
     if (mdot) mdot.className = cls;
-    if (lbl) lbl.textContent = cloudStatus === 'live' ? 'Synced' : (cloudStatus === 'busy' ? 'Syncing…' : 'Share');
+    if (lbl) lbl.textContent = cloudStatus === 'live' ? 'Share (synced)' : 'Share and sync';
     if (head && desc) {
       if (cloudStatus === 'live') {
         const t = lastSyncAt ? new Date(lastSyncAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'just now';
-        head.textContent = 'Live Cloud Sync active (' + (cloudDriver || 'cloud') + ')';
-        desc.textContent = 'Hidden, Shot, and Edited changes sync automatically across all devices. Last synced ' + t + '.';
+        head.textContent = 'Synced (' + (cloudDriver || 'cloud') + ')';
+        desc.textContent = 'Your marks and notes sync across devices by themselves. Last synced ' + t + '.';
       } else if (cloudStatus === 'busy') {
-        head.textContent = 'Syncing with cloud…';
-        desc.textContent = 'Merging your latest Hidden, Shot, and Edited updates.';
+        head.textContent = 'Syncing…';
+        desc.textContent = 'Merging your latest marks.';
       } else if (cloudStatus === 'err') {
-        head.textContent = 'Offline — saved locally';
-        desc.textContent = 'Changes are safely stored in this browser and will sync next time you are online. You can also send a WhatsApp share link below.';
+        head.textContent = 'Offline. Your marks are saved in this browser';
+        desc.textContent = 'They will sync the next time you are online. You can also send them with the link below.';
       } else if (cloudStatus === 'local') {
-        head.textContent = 'Local mode · Share Link ready';
-        desc.textContent = 'Live cloud storage is not configured on Vercel yet (connect Upstash Redis in Vercel Storage for automatic sync). Meanwhile, use Copy WhatsApp summary & link below to send updates instantly.';
+        head.textContent = 'Your marks are saved in this browser only';
+        desc.textContent = 'Automatic sync is not switched on yet (it needs Upstash Redis connected in Vercel Storage). Until then, use the link below to carry your marks to another device.';
       } else {
-        head.textContent = 'Checking live sync…';
+        head.textContent = 'Checking…';
         desc.textContent = 'Connecting to ' + SYNC_ENDPOINT;
       }
     }
@@ -237,16 +267,21 @@
     }
   }
 
-  function encodeSharePayload() {
-    const h = [], s = [], e = [];
+  function encodeSharePayload(withNotes = true) {
+    const h = [], s = [], e = [], k = [];
     for (const v of library) {
       const st = getState(v.id);
       if (st.hidden) h.push(v.n);
       if (st.shot) s.push(v.n);
       if (st.edited) e.push(v.n);
+      if (isKanha(v) && !v.old) { const r = reviewOf(v); if (r.verify || r.note) k.push([v.n, r.verify, hookKey(v), withNotes ? r.note : '']); }
     }
-    const json = JSON.stringify({ v: 2, t: Math.floor(Date.now() / 1000), h, s, e });
-    return btoa(unescape(encodeURIComponent(json))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const data = { v: 3, t: Math.floor(Date.now() / 1000), h, s, e };
+    if (k.length) data.k = k;
+    if (kanha && getState(kanha.state_id).theme) data.m = getState(kanha.state_id).theme;
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(data)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    // A very long link breaks in chat apps. The notes are always in the copied summary, so drop them from the link first.
+    return withNotes && b64.length > 3500 ? encodeSharePayload(false) : b64;
   }
 
   function buildShareLink() {
@@ -261,8 +296,9 @@
     const shot = library.filter(v => !isHidden(v.id) && getState(v.id).shot);
     const edited = library.filter(v => !isHidden(v.id) && getState(v.id).edited);
     const lines = [
-      'HeeraPadam Library Updates (' + hidden.length + ' hidden, ' + shot.length + ' shot, ' + edited.length + ' edited)'
+      'HeeraPadam scripts (' + hidden.length + ' hidden, ' + shot.length + ' shot, ' + edited.length + ' edited)'
     ];
+    if (kanha && kanhaTouched()) lines.push('', buildReviewText());
     if (hidden.length) {
       lines.push('');
       lines.push('Hidden (' + hidden.length + '):');
@@ -299,13 +335,22 @@
       mark(data.h, 'hidden', 'hiddenAt');
       mark(data.s, 'shot', 'shotAt');
       mark(data.e, 'edited', 'editedAt');
+      for (const row of Array.isArray(data.k) ? data.k : []) {
+        const id = Array.isArray(row) && byN.get(Number(row[0]));
+        if (!id) continue;
+        const p = patch[id] || (patch[id] = {});
+        p.verify = row[1]; p.verifyAt = ts; p.hook = row[2]; p.hookAt = ts;
+        if (row[3]) { p.note = row[3]; p.noteAt = ts; }
+      }
+      if (kanha && data.m) patch[kanha.state_id] = { theme: data.m, themeAt: ts };
       const { changed } = mergeProgressItems(patch);
       params.delete('sync');
       const cleanUrl = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
       try { history.replaceState(null, '', cleanUrl); } catch {}
       const hc = (data.h || []).length, sc = (data.s || []).length, ec = (data.e || []).length;
-      if (changed || hc || sc || ec) {
-        notify('Applied shared updates: ' + hc + ' hidden, ' + sc + ' shot, ' + ec + ' edited');
+      const kc = (data.k || []).length;
+      if (changed || hc || sc || ec || kc) {
+        notify('Marks added from the link: ' + (kc ? kc + ' episodes checked, ' : '') + hc + ' hidden, ' + sc + ' shot, ' + ec + ' edited');
       }
       return changed;
     } catch {
@@ -313,9 +358,10 @@
     }
   }
 
-  const isShort = item => !isIG(item) && !isLocal(item) && !isOriginal(item);
+  const isShort = item => !isIG(item) && !isLocal(item) && !noVideo(item);
   const terms = new Map(library.map(item => [item.id, normalize([
     pad(item.n), item.n, '#' + pad(item.n), item.title, item.roman, item.speaker, item.channel, item.keywords, item.language,
+    isKanha(item) ? 'ep ' + pad(item.ep) + ' ep' + pad(item.ep) + ' ' + item.mood + ' ' + item.who + ' ' + (item.hooks.B?.text || '') + ' ' + Object.values(item.publish).join(' ') :
     isOriginal(item) ? 'original 10m heerapadam script' : (isLocal(item) ? 'local clip video mp4 ref reel reels' : (isIG(item) ? 'instagram reel reels ref local' : 'youtube short shorts')),
     isLatest(item) ? 'latest new recent recently added' : '',
     isTodayReel(item) ? 'today todays 22' : '',
@@ -337,20 +383,39 @@
     return true;
   };
 
+  // Three places to be. Filters only ever narrow the section you are in.
+  const SECTIONS = { kanha: 'Kanha ki Duniya', ours: 'Our scripts', refs: 'Reference reels' };
+  let section = kanha ? 'kanha' : 'ours';
+  const lastActive = {};
+  const inSection = item => sectionOf(item) === section;
+  // A rewritten episode starts fresh: marks made on its earlier version no longer count. An old draft can't be verified.
+  const reviewOf = item => {
+    const st = getState(item.id), fresh = at => !item.revised || (at || 0) >= item.revised;
+    return { verify: !item.old && fresh(st.verifyAt) && st.verify || '', note: fresh(st.noteAt) && st.note || '' };
+  };
+  const verifyOf = item => reviewOf(item).verify;
+  const kanhaItems = () => library.filter(item => isKanha(item) && !isHidden(item.id));
+  const has = (sec, accept) => library.some(item => sectionOf(item) === sec && accept(item));
+
+  // key, label, test, "hide when empty", sections it belongs to
   const groups = [
-    ['all', 'All', item => !isHidden(item.id)],
-    ...(latestFrom > 1 && library.some(isLatest) ? [['latest', 'New', item => !isHidden(item.id) && isLatest(item)]] : []),
-    ['originals', '10M Originals', item => !isHidden(item.id) && isOriginal(item)],
-    ['reels', 'Ref Reels', item => !isHidden(item.id) && (isIG(item) || isLocal(item))],
-    ['shorts', 'Shorts', item => !isHidden(item.id) && isShort(item)],
-    ['edited', 'Edited', item => !isHidden(item.id) && !!getState(item.id).edited, true],
-    ['shot', 'Shot', item => !isHidden(item.id) && !!getState(item.id).shot, true],
-    ['hidden', 'Hidden', item => isHidden(item.id), true]
-  ].filter(group => group[3] || library.some(group[2]));
+    ['all', 'All', item => !isHidden(item.id), false, ['kanha', 'ours', 'refs']],
+    ['toread', 'To read', item => !isHidden(item.id) && !item.old && !verifyOf(item), false, ['kanha']],
+    ['verified', 'Verified', item => !isHidden(item.id) && verifyOf(item) === 'ok', false, ['kanha']],
+    ['change', 'To change', item => !isHidden(item.id) && verifyOf(item) === 'change', true, ['kanha']],
+    ['old', 'Old drafts', item => !isHidden(item.id) && !!item.old, true, ['kanha']],
+    ['latest', 'New', item => !isHidden(item.id) && isLatest(item), false, ['ours', 'refs'].filter(s => has(s, isLatest))],
+    ['reels', 'Reels', item => !isHidden(item.id) && (isIG(item) || isLocal(item)), false, ['refs']],
+    ['shorts', 'Shorts', item => !isHidden(item.id) && isShort(item), false, ['refs']],
+    ['shot', 'Shot', item => !isHidden(item.id) && !!getState(item.id).shot, true, ['kanha', 'ours', 'refs']],
+    ['edited', 'Edited', item => !isHidden(item.id) && !!getState(item.id).edited, true, ['kanha', 'ours', 'refs']],
+    ['hidden', 'Hidden', item => isHidden(item.id), true, ['kanha', 'ours', 'refs']]
+  ];
 
   const small = matchMedia('(max-width: 860px)');
   const fromHash = () => {
-    const h = location.hash.slice(1);
+    let h = '';
+    try { h = decodeURIComponent(location.hash.slice(1)); } catch {}
     if (!h) return null;
     return library.find(v => v.id === h || pad(v.n) === h || String(v.n) === h);
   };
@@ -369,16 +434,17 @@
   let toastTimer;
 
   const isPlanCollection = () => collectionFilter === 'planned' || collectionFilter.startsWith('batch-');
-  const isRewriteMode = () => viewMode === 'rewrite';
+  const isRewriteMode = () => section === 'refs' && viewMode === 'rewrite';
 
   const sortOrder = mode => {
+    if (section === 'kanha') return (a, b) => a.n - b.n;
     if (isPlanCollection() && !planOrderOverride && (mode === 'newest' || mode === 'default')) {
       return (a, b) => (batchOf(a) - batchOf(b)) || ((a.next10?.n ?? 999) - (b.next10?.n ?? 999)) || (a.n - b.n);
     }
     if (isRewriteMode() && !rwOrderOverride && (mode === 'newest' || mode === 'default' || mode === 'viral')) {
       return (a, b) => ((b.rewrite?.score ?? 0) - (a.rewrite?.score ?? 0)) || (b.n - a.n);
     }
-    if (category === 'originals' && !rwOrderOverride && (mode === 'newest' || mode === 'default')) {
+    if (section === 'ours' && category === 'all' && !rwOrderOverride && (mode === 'newest' || mode === 'default')) {
       return (a, b) => a.n - b.n;
     }
     if (category === 'edited' && (mode === 'newest' || mode === 'default' || mode === 'edited')) {
@@ -433,71 +499,48 @@
   }
 
   function updateProgressUI() {
-    const visibleLib = library.filter(it => !isHidden(it.id));
-    const pool = isPlanCollection() ? visibleLib.filter(matchCollection) : visibleLib;
-    const shot = pool.filter(it => getState(it.id).shot).length;
-    const edited = pool.filter(it => getState(it.id).edited).length;
-    const hiddenCount = library.length - visibleLib.length;
-    const colLabel = collectionFilter === 'planned' ? 'Planned' : (collectionFilter.startsWith('batch-') ? 'Batch ' + collectionFilter.slice(6) : '');
-    const suffix = colLabel ? ' (' + colLabel + ')' : '';
-    $('shotStat').innerHTML = '<b>' + shot + '</b>/' + pool.length + ' shot' + suffix;
-    $('editStat').innerHTML = '<b>' + edited + '</b>/' + pool.length + ' edited';
-    $('shotStat').setAttribute('aria-pressed', String(category === 'shot'));
-    $('editStat').setAttribute('aria-pressed', String(category === 'edited'));
-    if ($('hidStat') && $('hidSep')) {
-      const showHid = hiddenCount > 0 || category === 'hidden';
-      $('hidSep').hidden = !showHid;
-      $('hidStat').hidden = !showHid;
-      $('hidStat').innerHTML = '<b>' + hiddenCount + '</b>&nbsp;hidden';
-      $('hidStat').setAttribute('aria-pressed', String(category === 'hidden'));
-    }
+    const pool = library.filter(it => inSection(it) && !isHidden(it.id));
+    const stat = (el, key, label, n) => {
+      el.innerHTML = '<b>' + n + '</b> ' + label;
+      el.setAttribute('aria-pressed', String(category === key));
+      el.disabled = !n && category !== key;
+    };
+    stat($('shotStat'), 'shot', 'shot', pool.filter(it => getState(it.id).shot).length);
+    stat($('editStat'), 'edited', 'edited', pool.filter(it => getState(it.id).edited).length);
+    stat($('hidStat'), 'hidden', 'hidden', library.filter(it => inSection(it) && isHidden(it.id)).length);
     if (active) {
       const st = getState(active.id);
-      $('toggleShot').setAttribute('aria-pressed', String(!!st.shot));
-      $('toggleShot').querySelector('.chk-box').textContent = st.shot ? '✓' : '';
-      $('toggleEdited').setAttribute('aria-pressed', String(!!st.edited));
-      $('toggleEdited').querySelector('.chk-box').textContent = st.edited ? '✓' : '';
-      if ($('toggleHidden')) {
-        $('toggleHidden').setAttribute('aria-pressed', String(!!st.hidden));
-        $('toggleHidden').querySelector('span').textContent = st.hidden ? 'Restore' : 'Hide';
-        $('toggleHidden').title = st.hidden ? 'Restore video to library (H)' : 'Hide video from library (H)';
+      for (const [id, on] of [['toggleShot', st.shot], ['toggleEdited', st.edited]]) {
+        $(id).setAttribute('aria-pressed', String(!!on));
+        $(id).querySelector('.chk-box').textContent = on ? '✓' : '';
       }
+      $('toggleHidden').setAttribute('aria-pressed', String(!!st.hidden));
+      $('toggleHidden').querySelector('span').textContent = st.hidden ? 'Put back in the list' : 'Hide from the list';
     }
   }
 
   function listItem(item) {
+    if (isKanha(item)) return episodeRow(item);
     const st = getState(item.id);
     const rw = item.rewrite;
     const inRw = (isRewriteMode() || isOriginal(item)) && !!rw;
     const dur = inRw ? rw.target_seconds : item.seconds;
-    const image = '<span class="mini"><img src="' + thumb(item) + '" alt=""><span>' + clock(dur) + '</span></span>';
+    const image = isOriginal(item) ? '<span class="ep-no small">' + pad(item.n) + '</span>' : '<span class="mini"><img loading="lazy" src="' + thumb(item) + '" alt=""><span>' + clock(dur) + '</span></span>';
     const stat = inRw
       ? (rw.hook_style || '')
       : (item.views != null ? formatCount(item.views) + ' views' : (item.likes != null ? formatCount(item.likes) + ' likes' : (isOriginal(item) ? '10M Original' : (isLocal(item) ? 'Ref Reel' : 'YouTube Short'))));
     const displayTitle = inRw ? rw.title : item.title;
     const titleLang = hasHindi(displayTitle) ? ' lang="hi"' : '';
     const b = batchOf(item);
-    let badge = '';
-    if (inRw) {
-      badge = '<span class="n10-tag ' + (rw.tier === 'S' ? 'rw-tier-s' : 'rw-tier-a') + '">' + rw.tier + ' · ' + rw.score + '</span>';
-    } else if (isOriginal(item)) {
-      badge = '<span class="n10-tag orig-tag">10M ORIG</span>';
-    } else if (item.next10) {
-      badge = '<span class="n10-tag' + (b >= 2 ? ' b2' : '') + '">B' + b + ' #' + item.next10.number + '</span>';
-    } else if (isLatest(item)) {
-      badge = '<span class="n10-tag new-tag">NEW</span>';
-    }
+    const tag = inRw ? rw.tier + ' ' + rw.score : (item.next10 ? 'Batch ' + b : '');
     const numDisplay = pad(item.n);
     const info = '<span class="item-info"><span class="item-title"' + titleLang + '>' + esc(displayTitle) + '</span>' +
-      '<span class="by">' + esc(item.speaker) + '</span><span class="item-meta"><span class="kind">' +
-      (item.kind === 'shayari' ? 'Shayari' : 'Story / Talk') + '</span>' +
-      (stat ? '<span class="dot"></span><span class="meta-stat">' + esc(stat) + '</span>' : '') +
-      badge + '</span></span>';
-    const dots = '<span class="status-dots" aria-hidden="true">' +
-      '<span class="sdot' + (st.shot ? ' shot' : '') + '"></span>' +
-      '<span class="sdot' + (st.edited ? ' edited' : '') + '"></span></span>';
+      (isOriginal(item) ? '' : '<span class="by">' + esc(item.speaker) + '</span>') + '<span class="item-meta">' +
+      [item.kind === 'shayari' ? 'Shayari' : 'Talk', isOriginal(item) ? stat : (inRw ? '' : stat), tag].filter(Boolean).map(x => '<span>' + esc(x) + '</span>').join('') +
+      '</span></span>';
+    const dots = (st.shot || st.edited) ? '<span class="status-dots">' + (st.shot ? '<span class="sdot shot" title="Shot"></span>' : '') + (st.edited ? '<span class="sdot edited" title="Edited"></span>' : '') + '</span>' : '';
     return '<button class="result ' + item.kind + (st.hidden ? ' is-hidden' : '') + '" type="button" data-id="' + item.id + '">' +
-      image + info + '<span class="number">' + numDisplay + dots + '</span></button>';
+      image + info + '<span class="number">' + (isOriginal(item) ? '' : numDisplay) + dots + '</span></button>';
   }
 
   function renderBatchPick(pool) {
@@ -507,23 +550,37 @@
       ['all', 'All batches', pool.length],
       ['planned', 'Planned', pool.filter(x => !!x.next10).length],
       ...batches.map(b => ['batch-' + b, 'Batch ' + b, pool.filter(x => batchOf(x) === b).length]),
-      ['today', "Today's Reels", pool.filter(isTodayReel).length],
-      ['stier', 'S-Tier 10M', pool.filter(x => x.rewrite?.tier === 'S').length]
-    ];
+      ['today', 'Added 28 December', pool.filter(isTodayReel).length],
+      ['stier', 'S tier only', pool.filter(x => x.rewrite?.tier === 'S').length]
+    ].filter(o => o[0] === 'all' || o[2] || o[0] === collectionFilter);
     sel.innerHTML = opts.map(([val, name, cnt]) =>
       '<option value="' + val + '"' + (val === collectionFilter ? ' selected' : '') + '>' + esc(name) + ' (' + cnt + ')</option>'
     ).join('');
     sel.value = collectionFilter;
     const activeOpt = opts.find(o => o[0] === collectionFilter) || opts[0];
-    lbl.textContent = collectionFilter === 'all' ? 'Batches' : activeOpt[1];
+    lbl.textContent = activeOpt[1];
     wrap.classList.toggle('active', collectionFilter !== 'all');
   }
 
   function refresh(remember = false) {
     const queryRaw = $('query').value.trim();
     const query = normalize(queryRaw).split(' ').filter(Boolean);
-    const searched = library.filter(item => query.every(t => terms.get(item.id).includes(t)));
-    const group = groups.find(g => g[0] === category) || groups[0];
+    const found = query.length ? library.filter(item => query.every(t => terms.get(item.id).includes(t))) : library;
+    const searched = found.filter(inSection);
+    if (!groups.some(g => g[0] === category && g[4].includes(section))) category = 'all';
+    const group = groups.find(g => g[0] === category);
+    document.body.dataset.section = section;
+    $('drawerName').textContent = SECTIONS[section];
+    document.querySelectorAll('#sections [data-section]').forEach(btn => {
+      if (btn.dataset.section === section) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
+      btn.querySelector('.cnt').textContent = library.filter(v => sectionOf(v) === btn.dataset.section && !isHidden(v.id)).length;
+    });
+    const others = query.length ? Object.keys(SECTIONS).filter(s => s !== section).map(s => [s, found.filter(v => sectionOf(v) === s && !isHidden(v.id)).length]).filter(x => x[1]) : [];
+    $('elsewhere').hidden = !others.length;
+    $('elsewhere').innerHTML = others.length ? '<span>Also in</span>' + others.map(([s, n]) => '<button type="button" class="quiet" data-goto="' + s + '">' + SECTIONS[s] + ' (' + n + ')</button>').join('') : '';
+    $('viewSwitch').hidden = section !== 'refs';
+    $('browseInfo').hidden = section === 'kanha';
+    $('kanhaHome').hidden = section !== 'kanha';
 
     // Primary View Mode segmented switch sync
     document.querySelectorAll('[data-libmode]').forEach(btn => {
@@ -533,16 +590,18 @@
     // Scope chip counts reflect active query + format + collection (combinable AND facets)
     const scopePool = searched.filter(item => matchFormat(item) && matchCollection(item));
     const tabButtons = [];
-    for (const [type, label, accept, dynamic] of groups) {
+    for (const [type, label, accept, dynamic, secs] of groups) {
       const tab = document.querySelector('[data-tab="' + type + '"]');
       if (!tab) continue;
+      if (!secs.includes(section)) { tab.hidden = true; continue; }
       const cnt = scopePool.filter(accept).length;
-      if (dynamic) tab.hidden = (cnt === 0 && category !== type);
+      tab.hidden = dynamic && cnt === 0 && category !== type;
       tab.setAttribute('aria-pressed', String(type === category));
       tab.setAttribute('aria-label', label + ', ' + cnt + (cnt === 1 ? ' item' : ' items'));
       tab.querySelector('.cnt').textContent = cnt;
       if (!tab.hidden) tabButtons.push(tab);
     }
+    $('tabs').hidden = tabButtons.length < 2;
     // Keep roving tabindex: active tab (or first visible) gets tabindex="0", others "-1"
     const focusTab = tabButtons.find(t => t.dataset.tab === category) || tabButtons[0];
     tabButtons.forEach(t => { t.tabIndex = (t === focusTab) ? 0 : -1; });
@@ -559,20 +618,20 @@
     // Final matched set (Scope AND Format AND Collection)
     const filtered = searched.filter(item => group[2](item) && matchFormat(item) && matchCollection(item));
     matches = filtered.sort(sortOrder($('order').value));
-    if (!matches.includes(active)) active = matches[0] || null;
+    if (section === 'kanha') { if (active && !isKanha(active)) active = null; } // the open episode stays open whatever the filter
+    else if (!matches.includes(active)) active = matches[0] || null;
 
     // Active Filter Summary Bar (only shown when non-default filter/search active)
     if ($('activeBar') && $('activeSummary')) {
       const parts = [];
-      if (category !== 'all') parts.push(group[1]);
-      if (formatFilter !== 'all') parts.push(formatFilter === 'shayari' ? 'Shayari' : 'Talks & Stories');
+      if (formatFilter !== 'all') parts.push(formatFilter === 'shayari' ? 'Shayari' : 'Talks and stories');
       if (collectionFilter !== 'all') {
-        const colName = collectionFilter === 'planned' ? 'Planned' : (collectionFilter === 'today' ? "Today's Reels" : (collectionFilter === 'stier' ? 'S-Tier 10M' : 'Batch ' + collectionFilter.slice(6)));
+        const colName = collectionFilter === 'planned' ? 'Planned' : (collectionFilter === 'today' ? 'Added 28 December' : (collectionFilter === 'stier' ? 'S tier only' : 'Batch ' + collectionFilter.slice(6)));
         parts.push(colName);
       }
-      if (queryRaw) parts.push('“' + queryRaw + '”');
-      $('activeBar').hidden = parts.length === 0;
-      $('activeSummary').textContent = 'Filtered: ' + parts.join(' · ');
+      $('filtersLabel').textContent = parts.length ? 'Filters (' + parts.length + ')' : 'Filters';
+      $('activeBar').hidden = parts.length === 0 || !$('filterPanel').hidden;
+      $('activeSummary').textContent = parts.join(' · ');
     }
 
     $('count').textContent = matches.length + (matches.length === 1 ? ' script' : ' scripts');
@@ -581,39 +640,33 @@
     const ord = $('order').value;
     const usingBatch = isPlanCollection() && !planOrderOverride && (ord === 'newest' || ord === 'default');
     const usingRwViral = isRewriteMode() && !rwOrderOverride && (ord === 'newest' || ord === 'default' || ord === 'viral');
-    const usingOrigSeq = category === 'originals' && !rwOrderOverride && (ord === 'newest' || ord === 'default');
+    const usingOrigSeq = section === 'ours' && category === 'all' && !rwOrderOverride && (ord === 'newest' || ord === 'default');
     const usingRecentStatus = (category === 'edited' || category === 'shot' || category === 'hidden') && (ord === 'newest' || ord === 'default' || ord === 'edited');
     $('orderLabel').textContent = usingBatch
       ? 'Batch order'
-      : (usingRwViral ? '10M Score (Best)' : (usingOrigSeq ? 'Originals #' + (meta.sequence?.originals_from || 131) + '→' + (meta.sequence?.originals_to || library.length) : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent)));
-    const flipBtn = $('flipOrder');
-    if (flipBtn) {
-      const isDesc = ord === 'newest';
-      flipBtn.textContent = isDesc ? (library.length + '→1') : ('1→' + library.length);
-      flipBtn.setAttribute('aria-pressed', String(isDesc));
-      flipBtn.title = isDesc ? 'Showing newest first — click for 01 → ' + library.length : 'Showing oldest first — click for newest first (' + library.length + ' → 01)';
-    }
+      : (usingRwViral ? '10M score, best first' : (usingOrigSeq ? 'In number order' : (usingRecentStatus ? (category === 'edited' ? 'Recently edited' : category === 'hidden' ? 'Recently hidden' : 'Recently shot') : $('order').selectedOptions[0].textContent)));
     if ($('hiddenTools')) {
       $('hiddenTools').hidden = !(category === 'hidden' && matches.length > 0);
-      if ($('hiddenNote')) $('hiddenNote').textContent = matches.length + ' hidden from main library';
+      if ($('hiddenNote')) $('hiddenNote').textContent = matches.length + ' hidden';
     }
+    if (category === 'hidden' && !matches.length) $('hiddenTools').hidden = true;
     $('list').innerHTML = matches.map(listItem).join('');
     $('list').hidden = !matches.length;
     $('noMatch').hidden = !!matches.length;
     const visibleCount = library.filter(it => !isHidden(it.id)).length;
     $('filtered').hidden = !matches.length || matches.length === visibleCount;
-    $('filtered').textContent = 'Current results (' + matches.length + ')';
+    $('filtered').textContent = 'This list (' + matches.length + ')';
     $('single').disabled = !active;
     if ($('expRwSingle')) $('expRwSingle').disabled = !(active && active.rewrite);
     if ($('expRwFiltered')) {
       const rwMatches = matches.filter(x => x.rewrite).length;
       $('expRwFiltered').disabled = !rwMatches;
-      $('expRwFiltered').textContent = 'Current 10M rewrites (' + rwMatches + ') (.txt)';
+      $('expRwFiltered').textContent = '10M rewrites in this list (' + rwMatches + ')';
     }
     $('briefSingle').disabled = !(active && active.next10);
     const plannedCount = library.filter(x => !isHidden(x.id) && x.next10).length;
-    $('briefNext10').textContent = 'All planned briefs (' + plannedCount + ') (.txt)';
-    $('all').textContent = 'All visible videos (' + visibleCount + ')';
+    $('briefNext10').textContent = 'All planned briefs (' + plannedCount + ')';
+    $('all').textContent = 'Everything (' + visibleCount + ')';
     if (!remember) $('list').scrollTop = 0;
     show(remember);
     if ($('syncDialog')?.open) renderSyncModal();
@@ -623,13 +676,37 @@
     if (!item) return;
     if (active !== item) $('toast').hidden = true;
     active = item;
+    lastActive[section] = item;
     if (save && location.hash.slice(1) !== item.id) location.hash = item.id;
     show(true);
     if (expanded) setDrawer(false);
   }
 
+  // Episodes are read in release order, whatever the list is filtered to.
+  const walkList = () => section === 'kanha' ? kanhaItems() : matches;
   function navigate(offset) {
-    selectItem(matches[matches.indexOf(active) + offset]);
+    const list = walkList();
+    selectItem(list[(active ? list.indexOf(active) : -1) + offset]);
+  }
+
+  function openSection(name, keepQuery = false) {
+    if (active) lastActive[section] = active;
+    const q = $('query').value;
+    section = name;
+    clearFilters();
+    if (keepQuery) $('query').value = q;
+    active = (name !== 'kanha' && lastActive[name]) || null;
+    refresh();
+    const hash = active ? active.id : 'kanha';
+    if (location.hash.slice(1) !== hash) location.hash = hash;
+  }
+
+  function openHome() {
+    if (section !== 'kanha') { openSection('kanha'); return; }
+    active = null;
+    if (location.hash.slice(1) !== 'kanha') location.hash = 'kanha';
+    show(true);
+    if (expanded) setDrawer(false);
   }
 
   function highlightLineAt(t) {
@@ -745,12 +822,12 @@
       vid.playbackRate = slowMode ? 0.75 : 1;
       vid.loop = loopMode;
       const playing = !vid.paused && !vid.ended;
-      if (playBtn) playBtn.innerHTML = (playing ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
+      if (playBtn) playBtn.innerHTML = (playing ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play here</span>');
       if (pPlay) pPlay.innerHTML = (playing ? icon('pause') + 'Pause' : icon('play') + 'Play');
-    } else if (active && !isIG(active) && !isLocal(active) && !isOriginal(active)) {
+    } else if (active && !isIG(active) && !isLocal(active) && !noVideo(active)) {
       const mounted = ytMountedId === active.id && !!$('ytFrame');
       if (mounted) ytCommand('setPlaybackRate', [slowMode ? 0.75 : 1]);
-      if (playBtn) playBtn.innerHTML = (mounted && !ytPaused ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play inline</span>');
+      if (playBtn) playBtn.innerHTML = (mounted && !ytPaused ? icon('pause') + '<span>Pause video</span>' : icon('play') + '<span>Play here</span>');
       if (pPlay) pPlay.innerHTML = (mounted && !ytPaused ? icon('pause') + 'Pause' : icon('play') + 'Play');
     }
     if ($('pSlow')) $('pSlow').setAttribute('aria-pressed', String(slowMode));
@@ -765,7 +842,7 @@
       vid.play().catch(() => {});
       return;
     }
-    if (active && !isIG(active) && !isLocal(active) && !isOriginal(active)) {
+    if (active && !isIG(active) && !isLocal(active) && !noVideo(active)) {
       if (ytMountedId === active.id && $('ytFrame')) {
         const target = Math.max(0, ytTime - 3);
         ytTime = target;
@@ -780,7 +857,7 @@
   }
 
   function togglePlayInline() {
-    if (!active || isOriginal(active)) return;
+    if (!active || noVideo(active)) return;
     const vid = $('player');
     if (vid) {
       if (vid.paused) vid.play().catch(() => {});
@@ -809,7 +886,7 @@
   }
 
   function seekPlayer(sec) {
-    if (!active || isOriginal(active)) return;
+    if (!active || noVideo(active)) return;
     const vid = $('player');
     if (vid) {
       const go = () => {
@@ -842,6 +919,7 @@
     ul.querySelectorAll('.line-rom').forEach(el => { el.hidden = !bilingual || mode === 'dev'; });
     document.querySelectorAll('[data-smode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.smode === mode)));
     $('detail').style.setProperty('--delta', (fontStep * 2) + 'px');
+    document.body.dataset.smode = mode;
     if ($('smaller')) $('smaller').disabled = fontStep <= -2;
     if ($('larger')) $('larger').disabled = fontStep >= 5;
   }
@@ -875,13 +953,13 @@
     return 'b-build';
   }
 
-  function rewriteLine(seg, idx) {
+  function rewriteLine(seg, idx, prevBeat) {
     const devLang = hasHindi(seg.text) ? ' lang="hi"' : '';
     const devSpan = '<span class="line-dev"' + devLang + '>' + highlight(seg.text) + '</span>';
     const romSpan = (seg.roman && seg.roman !== seg.text && hasHindi(seg.text))
       ? '<span class="line-rom">' + highlight(seg.roman) + '</span>' : '';
     return '<li data-idx="' + idx + '">' +
-      '<span class="beat-tag ' + beatClass(seg.beat) + '">' + esc(seg.beat) + '</span>' +
+      '<span class="beat-tag ' + beatClass(seg.beat) + '">' + (seg.beat === prevBeat ? '' : esc(seg.beat === 'B&W DIP' ? 'Hush' : seg.beat)) + '</span>' +
       '<span class="line-wrap">' + devSpan + romSpan + '</span></li>';
   }
 
@@ -898,15 +976,15 @@
         '',
         ...rw.segments.map(s => '[' + s.beat + '] ' + s.text + (s.roman && s.roman !== s.text ? '\r\n       ' + s.roman : '')),
         '',
-        'EDIT CUES · 1.063x Close-Up · 6-word Maku Bold SRT · Solo Piano',
-        '- B&W Dip: ' + rw.cues.bw_dip,
-        '- Piano Turn: ' + rw.cues.turn,
+        'EDIT CUES · whole picture at full width, no zoomed-in crop · one subtitle line, 6 words at most',
+        '- Hush: ' + rw.cues.bw_dip,
+        '- Music change, on the turn: ' + rw.cues.turn,
         '- Accent Words: ' + (rw.cues.accent_words || []).join(', '),
         '- Loop / Share Trigger: ' + rw.cues.loop_trigger
       ].join('\r\n');
     });
     return '\ufeffHeeraPadam 10M Rewrites  /  ' + sections.length + (sections.length === 1 ? ' script' : ' scripts') +
-      '\r\nEngineered from @heerapadam channel audit · Priyanka solo close-up kit (18–34s, 6-word SRT)\r\n\r\n' +
+      '\r\nEngineered from @heerapadam channel audit · 18–34 s, 6-word subtitles\r\n\r\n' +
       sections.join('\r\n\r\n============================================================\r\n\r\n');
   }
 
@@ -935,7 +1013,7 @@
       '',
       'KEY CUES',
       '- Hook (' + n10.cues.hook.label + '): ' + n10.cues.hook.note,
-      '- Silence / B&W Dip (' + n10.cues.dip.label + '): ' + n10.cues.dip.note,
+      '- Hush (' + n10.cues.dip.label + '): ' + n10.cues.dip.note,
       '- Turn / Payoff (' + n10.cues.turn.label + '): ' + n10.cues.turn.note,
       '',
       'TRANSCRIPT',
@@ -946,7 +1024,7 @@
       '- Frame-0 Hook & Hairline: ' + n10.breakdown.frame0_hook,
       '- 0–5 s Hook Framing Cuts: ' + n10.breakdown.hook_cuts,
       '- Captions & Accents: ' + n10.breakdown.caption_style,
-      '- B&W Dip & Turn Hit: ' + n10.breakdown.bw_and_turn,
+      '- Hush and turn: ' + n10.breakdown.bw_and_turn,
       '- Epidemic Piano Cue: ' + n10.breakdown.music_cue,
       '- Remotion / Premiere: ' + n10.breakdown.pipeline_notes
     ].filter(x => x !== undefined);
@@ -954,7 +1032,7 @@
   }
 
   function buildTranscriptText(items) {
-    const sections = items.map(item => [
+    const sections = items.map(item => isKanha(item) ? buildEpisodeText(item) : [
       pad(item.n) + '   ' + item.title + (item.title !== item.roman ? ' (' + item.roman + ')' : ''),
       item.speaker + (item.speaker === item.channel ? '' : ' · ' + item.channel),
       videoURL(item),
@@ -965,32 +1043,333 @@
       '\r\nApproximate timestamps. Background music omitted.\r\n\r\n' + sections.join('\r\n\r\n——————————————\r\n\r\n');
   }
 
-  function show(scrollList) {
-    const pos = matches.indexOf(active);
-    $('prev').disabled = pos <= 0;
-    $('next').disabled = pos < 0 || pos >= matches.length - 1;
-    $('position').textContent = (active ? pad(pos + 1) : '00') + ' / ' + pad(matches.length);
-    $('emptyReader').hidden = !!active;
-    $('detail').hidden = !active;
-    $('focus').disabled = !active;
-    $('toggleShot').disabled = !active;
-    $('toggleEdited').disabled = !active;
-    if ($('toggleHidden')) $('toggleHidden').disabled = !active;
-    $('briefSingle').disabled = !(active && active.next10);
-    $('scroll').scrollTop = 0;
+  /* ---------- Kanha ki Duniya ---------- */
+  const VERIFY_LABEL = { ok: 'Verified', change: 'To change', '': 'To read' };
+  const BEAT_LABEL = { HOOK: 'Hook', WELCOME: 'Welcome', WOUND: 'Wound', SCENE: 'Scene', VERSE: 'Verse', TURN: 'Turn', LAND: 'Landing', OUTRO: 'Follow line' };
+  const SOURCE_LABEL = { text: 'From scripture', poet: 'From a poet', tradition: 'From tradition', folk: 'A folk story', ours: 'Our own verse' };
+  const stateIcon = v => v === 'ok' ? icon('check') : (v === 'change' ? icon('pencil') : '');
+  const hookKey = item => item.hooks.B && getState(item.id).hook === 'B' ? 'B' : 'A';
+  const hookNote = item => item.hooks.B ? ', hook ' + hookKey(item) : '';
+  const tuneOf = () => kanha?.themes.find(x => x.n === getState(kanha.state_id).theme) || null;
+  const kanhaTouched = () => !!kanha && (!!tuneOf() || kanha.items.some(v => { const r = reviewOf(v); return !v.old && (r.verify || r.note); }));
+  const tally = () => {
+    const eps = kanhaItems(), ready = eps.filter(v => !v.old);
+    const ok = ready.filter(v => verifyOf(v) === 'ok').length, change = ready.filter(v => verifyOf(v) === 'change').length;
+    return { eps, ready, ok, change, left: ready.length - ok - change, old: eps.length - ready.length };
+  };
 
+  function episodeRow(item) {
+    const state = verifyOf(item);
+    return '<button class="result ep-row' + (item.old ? ' is-old' : '') + (isHidden(item.id) ? ' is-hidden' : '') + '" type="button" data-id="' + item.id + '">' +
+      '<span class="ep-no">' + pad(item.ep) + '</span>' +
+      '<span class="item-info"><span class="item-title">' + esc(item.title) + '</span><span class="by">' + (item.old ? 'Old draft, to be rewritten' : esc(item.hooks[hookKey(item)].text)) + '</span></span>' +
+      (item.old ? '</button>' : '<span class="ep-state s-' + (state || 'none') + '" title="' + VERIFY_LABEL[state] + '">' + stateIcon(state) + '<span class="visually-hidden">' + VERIFY_LABEL[state] + '</span></span></button>');
+  }
+
+  function buildReviewText() {
+    const { ready, ok, change, left, old } = tally();
+    const tune = tuneOf();
+    return [
+      'KANHA KI DUNIYA: MY REVIEW',
+      ok + ' verified, ' + change + ' to change, ' + left + ' not read yet',
+      'Opening tune: ' + (tune ? 'option ' + tune.n + ' (' + tune.title + ')' : 'not chosen yet'),
+      '',
+      ...ready.map(v => {
+        const st = reviewOf(v);
+        const state = (st.verify === 'ok' ? 'verified' : (st.verify === 'change' ? 'CHANGE' : 'not read yet')) + hookNote(v);
+        return 'EP ' + pad(v.ep) + ' ' + v.title + ': ' + state + (st.note ? '\n   Note: ' + st.note.trim().replace(/\s*\n\s*/g, ' / ') : '');
+      }),
+      ...(old ? ['', old + ' old drafts are waiting to be rewritten.'] : [])
+    ].join('\n');
+  }
+
+  // The script with the chosen hook in place of the first line.
+  const beatsOf = item => item.beats.map(b => b.beat === 'HOOK' && hookKey(item) === 'B'
+    ? { ...b, lines: [...item.hooks.B.lines, ...b.lines.filter(l => l.pause)] } : b);
+
+  // A poem is read in couplets. Two lines belong together; a pause only ever falls between couplets.
+  const coupletsOf = beat => {
+    const out = [];
+    for (const l of beat.lines) {
+      const last = out[out.length - 1];
+      if (l.pause) out.push({ pause: l.pause });
+      else if (last && !last.pause && last.lines.length < 2) last.lines.push(l);
+      else out.push({ lines: [l] });
+    }
+    return out;
+  };
+  const poemText = (v, mode) => v.beats.flatMap(b => coupletsOf(b)).filter(c => c.lines)
+    .flatMap((c, i) => [...(i ? [''] : []), ...c.lines.map(l => mode === 'dev' ? l.d : l.r)]);
+
+  function buildEpisodeText(v) {
+    const h = v.hooks[hookKey(v)];
+    const strip = html => { const el = document.createElement('div'); el.innerHTML = html; return el.textContent; };
+    return [
+      'KANHA KI DUNIYA · EPISODE ' + pad(v.ep) + ' · ' + v.title + '  (#' + v.n + ')',
+      v.speaker + ' · ' + v.mood + ' · ' + h.seconds + ' s · ' + v.who,
+      'Status: ' + (v.old ? 'Old draft, to be rewritten' : VERIFY_LABEL[verifyOf(v)]) + hookNote(v) + (reviewOf(v).note ? ' · Note: ' + reviewOf(v).note : ''),
+      '',
+      ...v.poem ? poemText(v, 'dev').concat('', poemText(v, 'roman')) : beatsOf(v).flatMap(b => ['— ' + BEAT_LABEL[b.beat].toUpperCase(), ...b.lines.map(l => l.pause ? '(' + l.pause + ')' : l.d + '\r\n    ' + l.r)]),
+      '',
+      'Source: ' + strip([v.source.lead, ...v.source.notes].filter(Boolean).join(' ')),
+      'Turn: ' + strip(v.turn),
+      ...(v.onScreen ? ['On screen: ' + strip(v.onScreen)] : []),
+      'Music: ' + strip(v.music),
+      'Voice: ' + strip(v.performance) + (v.phonetics ? ' Say it: ' + strip(v.phonetics) : ''),
+      '',
+      'Cover: ' + v.publish.cover, 'Caption: ' + v.publish.caption, 'Source line: ' + v.publish.source,
+      'Pinned comment: ' + v.publish.pinned, 'YouTube title: ' + v.publish.youtube, 'Hashtags: ' + v.publish.tags
+    ].join('\r\n');
+  }
+
+  // Tunes: loaded once so they start at once; starting one stops the other.
+  const tunePlayers = kanhaAudio ? Object.fromEntries(kanha.themes.map(x => [x.n, new Audio(kanhaAudio[x.n])])) : null;
+  let tunePlaying = 0;
+  function syncTunes() {
+    const picked = getState(kanha.state_id).theme || 0;
+    const now = tunePlaying ? tunePlayers[tunePlaying] : null;
+    const at = now?.duration ? now.currentTime / now.duration : 0;
+    $('detail').querySelectorAll('[data-tune]').forEach(card => {
+      const n = Number(card.dataset.tune), on = n === tunePlaying;
+      card.classList.toggle('picked', n === picked);
+      card.classList.toggle('playing', on);
+      const play = card.querySelector('.tune-play'), pick = card.querySelector('.tune-pick');
+      if (play.dataset.on !== String(on)) {
+        play.dataset.on = String(on);
+        play.innerHTML = icon(on ? 'pause' : 'play');
+        play.setAttribute('aria-label', (on ? 'Stop' : 'Play') + ' option ' + n);
+      }
+      pick.setAttribute('aria-pressed', String(n === picked));
+      pick.innerHTML = n === picked ? icon('check') + 'Your tune' : 'Use this tune';
+      const bars = card.querySelectorAll('.wave i');
+      bars.forEach((b, i) => b.classList.toggle('on', on && i / bars.length < at));
+    });
+    if (tunePlaying) requestAnimationFrame(syncTunes);
+  }
+  function stopTune() {
+    if (!tunePlaying) return;
+    tunePlayers[tunePlaying].pause();
+    tunePlaying = 0;
+    syncTunes();
+  }
+  if (tunePlayers) for (const a of Object.values(tunePlayers)) { a.preload = 'auto'; a.addEventListener('ended', () => { tunePlaying = 0; syncTunes(); }); }
+
+  function renderHome() {
+    const { eps, ready, ok, change, left, old } = tally();
+    const next = ready.find(v => !verifyOf(v));
+    const quote = lines => '<p class="fixed-dev" lang="hi">' + lines.map(l => esc(l.d)).join('<br>') + '</p><p class="fixed-rom">' + lines.map(l => esc(l.r)).join('<br>') + '</p>';
+    $('detail').className = 'home';
+    $('detail').innerHTML =
+      '<header class="home-head">' +
+        '<h1>Kanha ki Duniya</h1>' +
+        '<p class="home-lead">' + (old ? 'The scripts are being rewritten as poems, one at a time. Read the one that is ready, then mark it verified or say what should change.' : left ? 'Read an episode, then mark it verified or say what should change.' : 'You have checked every episode. Copy your review and paste it into the chat.') + '</p>' +
+        '<ol class="ep-strip" aria-label="Episodes">' + eps.map(v => {
+          const s = verifyOf(v);
+          return '<li><button type="button" class="' + (v.old ? 's-old' : 's-' + (s || 'none')) + '" data-open="' + v.id + '" title="' + esc(v.title) + '" aria-label="Episode ' + v.ep + ', ' + esc(v.title) + ', ' + (v.old ? 'old draft' : VERIFY_LABEL[s]) + '">' + pad(v.ep) + '</button></li>';
+        }).join('') + '</ol>' +
+        '<p class="home-count"><b>' + ok + '</b> verified <span>·</span> <b>' + change + '</b> to change <span>·</span> <b>' + left + '</b> to read' + (old ? ' <span>·</span> <b>' + old + '</b> waiting for a rewrite' : '') + '</p>' +
+        '<div class="links">' +
+          (next ? '<button type="button" class="primary" data-open="' + next.id + '">' + (ok + change ? 'Continue with episode ' : old ? 'Read episode ' : 'Start with episode ') + pad(next.ep) + icon('right') + '</button>' : '') +
+          '<button type="button" class="' + (next ? 'outline' : 'primary') + '" id="copyReview">' + icon('copy') + 'Copy my review</button>' +
+        '</div>' +
+      '</header>' +
+      '<section class="home-part"><h2>Choose the opening tune</h2>' +
+        '<p class="part-lead">It plays under the welcome and comes back at the end, the same in every episode.' + (tunePlayers ? '' : ' The music is licensed, so it only plays in the file on your computer: HeeraPadam - Video References.html.') + '</p>' +
+        '<div class="tunes">' + kanha.themes.map(x =>
+          '<article class="tune" data-tune="' + x.n + '">' +
+            '<div class="tune-top"><button type="button" class="tune-play"' + (tunePlayers ? '' : ' disabled') + ' aria-label="Play option ' + x.n + '">' + icon('play') + '</button>' +
+              '<div><h3>Option ' + x.n + '</h3><p>' + esc(x.shape) + '</p></div></div>' +
+            '<div class="wave" aria-hidden="true">' + x.peaks.map(k => '<i style="height:' + Math.max(6, Math.round(Math.sqrt(k) * 100)) + '%"></i>').join('') + '</div>' +
+            '<p class="tune-why">' + esc(x.why) + '</p>' +
+            '<p class="tune-src">' + x.seconds.toFixed(1) + ' s, flute from “' + esc(x.title) + '” by ' + esc(x.artist) + '</p>' +
+            '<button type="button" class="outline tune-pick" aria-pressed="false">Use this tune</button>' +
+          '</article>').join('') + '</div></section>' +
+      '<section class="home-part"><h2>The same in every episode</h2>' +
+        '<div class="fixed"><div><h3>After the hook</h3>' + quote(kanha.welcome) + '</div><div><h3>At the end</h3>' + quote(kanha.outro) + '</div></div></section>';
+    $('detail').querySelectorAll('[data-open]').forEach(b => { b.onclick = () => selectItem(library.find(v => v.id === b.dataset.open)); });
+    $('copyReview').onclick = () => copy(buildReviewText(), 'Review copied. Paste it into the chat.');
+    $('detail').querySelectorAll('[data-tune]').forEach(card => {
+      const n = Number(card.dataset.tune);
+      card.querySelector('.tune-play').onclick = () => {
+        if (tunePlaying === n) { stopTune(); return; }
+        stopTune();
+        tunePlaying = n;
+        tunePlayers[n].currentTime = 0;
+        tunePlayers[n].play().then(syncTunes, () => { if (tunePlaying !== n) return; tunePlaying = 0; syncTunes(); notify('The tune could not play in this browser'); });
+      };
+      card.querySelector('.tune-pick').onclick = () => {
+        const off = getState(kanha.state_id).theme === n;
+        saveField(kanha.state_id, 'theme', off ? 0 : n);
+        syncTunes();
+        notify(off ? 'Tune choice cleared' : 'Option ' + n + ' chosen');
+      };
+    });
+    syncTunes();
+  }
+
+  function renderEpisode(v) {
+    const pick = hookKey(v), h = v.hooks[pick];
+    const line = l => l.pause
+      ? '<p class="pause">' + esc(l.pause) + '</p>'
+      : '<div class="line-wrap' + (l.turn ? ' is-turn' : '') + '"><span class="line-dev" lang="hi">' + highlight(l.d) + '</span><span class="line-rom">' + highlight(l.r) + '</span></div>';
+    const couplet = c => c.pause
+      ? '<p class="pause">' + esc(c.pause) + '</p>'
+      : '<div class="couplet"><p class="line-dev" lang="hi">' + c.lines.map(l => highlight(l.d)).join('<br>') + '</p><p class="line-rom">' + c.lines.map(l => highlight(l.r)).join('<br>') + '</p></div>';
+    const choice = L => '<label class="hook-card"><input type="radio" name="hook" value="' + L + '"' + (L === pick ? ' checked' : '') + '>' +
+      '<span class="hook-body"><span class="hook-name">Hook ' + L + ' <small>' + esc(v.hooks[L].type) + '</small></span><span class="hook-text">' + esc(v.hooks[L].text) + '</span></span></label>';
+    const pub = [['Cover', 'cover'], ['Caption', 'caption'], ['Source line', 'source'], ['Pinned comment', 'pinned'], ['YouTube title', 'youtube'], ['Hashtags', 'tags']];
+    $('detail').className = 'episode' + (v.poem ? ' poem' : '');
+    $('detail').innerHTML =
+      (isHidden(v.id) ? hiddenBannerHTML : '') +
+      '<header class="ep-head">' +
+        '<p class="ep-kicker">Episode ' + pad(v.ep) + '<span>' + esc(v.speaker) + '</span></p>' +
+        '<h1>' + highlight(v.title) + '</h1>' +
+        '<p class="ep-for">' + esc(v.who) + '</p>' +
+        '<p class="ep-facts"><span>' + esc(v.mood) + '</span><span>' + h.seconds.toFixed(1) + ' s in all</span><span>' + (v.poem ? v.beats.filter(b => !b.wrap).flatMap(coupletsOf).filter(c => c.lines).length + ' couplets' : h.words + ' words in the story') + '</span></p>' +
+      '</header>' +
+      (v.old ? '<p class="ask"><strong>Old draft.</strong> It will be rewritten as a poem, so there is nothing to verify here yet.</p>' : v.review ? '<p class="ask"><strong>Ask your devotee reviewer.</strong> ' + esc(v.review.charAt(0).toUpperCase() + v.review.slice(1)) + '</p>' : '') +
+      '<div class="ep-grid">' +
+        '<section class="ep-script" aria-label="Script">' +
+          (v.hooks.B ? '<fieldset class="hooks"><legend>Opening line</legend>' + choice('A') + choice('B') + '</fieldset>' : '') +
+          '<div class="script-tools"><div class="seg" role="group" aria-label="Script display">' +
+              '<button type="button" data-smode="both">Both</button><button type="button" data-smode="dev">देवनागरी</button><button type="button" data-smode="roman">Roman</button></div>' +
+            '<div class="adjust"><div class="font"><button type="button" id="smaller" aria-label="Smaller text" title="Smaller text (−)">A−</button><button type="button" id="larger" aria-label="Larger text" title="Larger text (+)">A+</button></div>' +
+            '<button type="button" class="outline" id="copy" aria-label="Copy the script">' + icon('copy') + '<span>Copy</span></button></div></div>' +
+          '<ol class="lines beats" id="lines">' + beatsOf(v).map(b =>
+            '<li class="beat b-' + b.beat.toLowerCase() + (b.wrap ? ' wrap' : '') + '"><span class="beat-name">' + BEAT_LABEL[b.beat] + '</span><div class="beat-lines">' + (v.poem ? coupletsOf(b).map(couplet) : b.lines.map(line)).join('') + '</div></li>').join('') + '</ol>' +
+        '</section>' +
+        '<aside class="ep-side" aria-label="Notes on this script">' +
+          '<section class="note-card"><h2>' + (SOURCE_LABEL[v.source.kind.split(',')[0]] || 'Source') + '</h2>' +
+            (v.source.lead ? '<p>' + v.source.lead + '</p>' : '') + (v.source.notes.length ? '<ul>' + v.source.notes.map(x => '<li>' + x + '</li>').join('') + '</ul>' : '') + '</section>' +
+          '<section class="note-card"><h2>Voice and music</h2><dl class="facts">' +
+            [['Turn', v.turn], ['Voice', v.performance], ['Say it', v.phonetics], ['Music', v.music], ['On screen', v.onScreen]].filter(x => x[1]).map(([a, b]) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>').join('') + '</dl></section>' +
+          panel('publish', 'Cover, caption and title', '<dl class="facts">' + pub.map(([a, k]) =>
+            '<div><dt>' + a + '</dt><dd>' + esc(v.publish[k]) + '</dd><button type="button" class="quiet" data-copy="' + k + '" aria-label="Copy ' + a.toLowerCase() + '">' + icon('copy') + '</button></div>').join('') + '</dl>') +
+        '</aside>' +
+      '</div>';
+    setControls();
+    $('smaller').onclick = () => changeSize(-1);
+    $('larger').onclick = () => changeSize(1);
+    $('detail').querySelectorAll('[data-smode]').forEach(b => { b.onclick = () => { scriptMode = b.dataset.smode; setControls(); }; });
+    $('detail').querySelectorAll('[name=hook]').forEach(b => { b.onchange = () => {
+      saveField(v.id, 'hook', b.value);
+      refresh(true);
+      $('detail').querySelector('[name=hook]:checked')?.focus({ preventScroll: true });
+      notify('Hook ' + b.value + ' is in the script');
+    }; });
+    $('detail').querySelectorAll('[data-copy]').forEach(b => { b.onclick = () => copy(v.publish[b.dataset.copy], 'Copied'); });
+    $('copy').onclick = () => copy(v.poem ? (scriptMode === 'both' ? [...poemText(v, 'dev'), '', '', ...poemText(v, 'roman')] : poemText(v, scriptMode)).join('\n') : beatsOf(v).flatMap(b => b.lines).filter(l => l.r)
+      .map(l => scriptMode === 'dev' ? l.d : (scriptMode === 'roman' ? l.r : l.d + '\n' + l.r)).join(scriptMode === 'both' ? '\n\n' : '\n'), 'Script copied');
+    if ($('restoreInline')) $('restoreInline').onclick = () => setHidden(v, false);
+  }
+
+  let noteTimer, notePending = null;
+  function flushNote() {
+    clearTimeout(noteTimer);
+    if (!notePending) return;
+    const { id, text } = notePending;
+    notePending = null;
+    if ((getState(id).note || '') !== text) saveField(id, 'note', text);
+    if ($('vSaved')) $('vSaved').textContent = 'Saved';
+  }
+  function setVerify(value) {
+    if (!active || !isKanha(active) || active.old) return;
+    flushNote();
+    const v = active, same = verifyOf(v) === value;
+    saveField(v.id, 'verify', same ? '' : value);
+    refresh(true);
+    if (same) notify('Mark removed');
+    else if (value === 'ok') notify(tally().left || tally().old ? 'Episode ' + pad(v.ep) + ' verified' : 'Every episode is checked. Copy your review from the overview.');
+    if (!same && value === 'change') $('vNote').focus();
+  }
+  function renderVerifyBar() {
+    const bar = $('verifyBar');
+    const show = !!active && isKanha(active) && !active.old && !focused;
+    bar.hidden = !show;
+    if (!show) { bar.dataset.for = ''; return; }
+    const st = reviewOf(active), state = st.verify;
+    const eps = kanhaItems().filter(v => !v.old), after = eps[eps.indexOf(active) + 1];
+    if (bar.dataset.for !== active.id) {
+      bar.dataset.for = active.id;
+      bar.innerHTML =
+        '<div class="vb-note" id="vbNote"><label for="vNote"></label><textarea id="vNote" rows="2" maxlength="' + NOTE_MAX + '" placeholder="For example: line 3 sounds too formal"></textarea><span id="vSaved" role="status"></span></div>' +
+        '<div class="vb-main"><button type="button" class="vbtn ok" id="vOk">' + icon('check') + '<span>Verified</span></button>' +
+        '<button type="button" class="vbtn change" id="vChange">' + icon('pencil') + '<span>Needs a change</span></button>' +
+        '<button type="button" class="outline vb-next" id="vNext"></button></div>';
+      $('vNote').value = st.note || '';
+      $('vOk').onclick = () => setVerify('ok');
+      $('vChange').onclick = () => setVerify('change');
+      const id = active.id;
+      $('vNote').oninput = () => {
+        notePending = { id, text: $('vNote').value };
+        $('vSaved').textContent = '';
+        clearTimeout(noteTimer);
+        noteTimer = setTimeout(flushNote, 500);
+      };
+      $('vNote').onblur = flushNote;
+    } else if (document.activeElement !== $('vNote') && !notePending) $('vNote').value = st.note || '';
+    $('vOk').setAttribute('aria-pressed', String(state === 'ok'));
+    $('vChange').setAttribute('aria-pressed', String(state === 'change'));
+    $('vbNote').hidden = state !== 'change' && !st.note;
+    $('vbNote').querySelector('label').textContent = state === 'change' ? 'What should change?' : 'Your note';
+    $('vNext').innerHTML = after ? '<span>Next<span class="vb-title">: ' + esc(after.title) + '</span></span>' + icon('right') : '<span>Overview</span>' + icon('right');
+    $('vNext').onclick = () => after ? selectItem(after) : openHome();
+  }
+  window.addEventListener('pagehide', flushNote);
+
+  // Details that stay as you left them while you move from script to script.
+  const openPanels = new Set();
+  const panel = (key, title, html) => html
+    ? '<details class="more" data-panel="' + key + '"' + (openPanels.has(key) ? ' open' : '') + '><summary><span>' + title + '</span>' + icon('down') + '</summary><div class="more-body">' + html + '</div></details>' : '';
+  const hiddenBannerHTML = '<div class="hidden-banner"><strong>' + icon('eyeOff') + 'Hidden from the list</strong><button type="button" class="outline" id="restoreInline">Put it back</button></div>';
+  let renderedKey = '', renderedId = '';
+
+  function show(scrollList) {
+    const list = walkList();
+    const pos = list.indexOf(active);
+    const home = section === 'kanha' && !active;
+    document.body.dataset.view = home ? 'home' : 'script';
+    if (!home) stopTune();
+    flushNote();
+    $('prev').disabled = pos <= 0;
+    $('next').disabled = pos >= list.length - 1;
+    $('position').innerHTML = home ? 'Overview' : (section === 'kanha' && active ? '<span class="wide">Episode </span>' + active.ep + ' of ' + kanha.items.length : (active ? pos + 1 : 0) + ' of ' + list.length);
+    $('emptyReader').hidden = !!active || home;
+    $('detail').hidden = !active && !home;
+    for (const id of ['focus', 'toggleShot', 'toggleEdited']) { $(id).disabled = !active; $(id).hidden = home; }
+    $('toggleHidden').disabled = !active;
+    $('single').disabled = !active;
+    $('briefSingle').disabled = !(active && active.next10);
     for (const row of $('list').children) {
       if (row.dataset.id === active?.id) row.setAttribute('aria-current', 'true');
       else row.removeAttribute('aria-current');
     }
+    if (home) $('kanhaHome').setAttribute('aria-current', 'true'); else $('kanhaHome').removeAttribute('aria-current');
     if (scrollList) reveal();
     updateProgressUI();
+    renderVerifyBar();
 
-    if (!active) {
-      $('detail').replaceChildren();
-      document.title = 'HeeraPadam · Content Plan & Script Library';
+    // Marking a script must not reload it: the page keeps its place and a playing video keeps playing.
+    const key = home
+      ? 'home|' + kanhaItems().map(v => v.id + verifyOf(v)).join()
+      : [active?.id, viewMode, active && isHidden(active.id), active && isKanha(active) ? hookKey(active) : '', $('query').value.trim()].join('|');
+    if (key === renderedKey) return;
+    const sameScript = renderedId === (active?.id || 'home');
+    const keepScroll = sameScript ? $('scroll').scrollTop : 0;
+    renderedKey = key;
+    renderedId = active?.id || 'home';
+
+    if (home || !active || isKanha(active)) {
+      clearInterval(ytPingTimer);
+      ytMountedId = null;
+      document.title = (active ? active.title : (home ? 'Kanha ki Duniya' : 'Scripts')) + ' · HeeraPadam';
+      if (home) renderHome();
+      else if (active) renderEpisode(active);
+      else $('detail').replaceChildren();
+      $('scroll').scrollTop = keepScroll;
       return;
     }
+    $('scroll').scrollTop = 0;
 
     const v = active;
     const ig = isIG(v);
@@ -999,7 +1378,7 @@
     const rw = v.rewrite || null;
     const usingRw = !!(rw && (viewMode === 'rewrite' || origScript));
     const n10 = v.next10 || null;
-    const platform = origScript ? 'HeeraPadam 10M Original' : (localOnly ? 'Local Video' : (ig ? 'Instagram' : 'YouTube'));
+    const platform = origScript ? 'HeeraPadam original' : (localOnly ? 'Local Video' : (ig ? 'Instagram' : 'YouTube'));
     const checked = v.checked || (ig ? '16 December 2026' : '15 December 2026');
     const titleLang = hasHindi(v.title) ? ' lang="hi"' : '';
     const bilingual = usingRw ? hasRewriteBilingual(v) : hasBilingual(v);
@@ -1017,23 +1396,22 @@
       '<div class="eyebrow">' +
         '<span class="badge">' + (v.kind === 'shayari' ? icon('feather') + 'Shayari' : icon('mic') + 'Talk') + '</span>' +
         '<span class="ref">#' + pad(v.n) + ' · ' + platform + '</span>' +
-        (rw ? '<span class="n10-tag ' + (rw.tier === 'S' ? 'rw-tier-s' : 'rw-tier-a') + '">★ ' + rw.tier + '-Tier · ' + rw.score + '</span>' : '') +
-        (n10 ? '<span class="pill n10-pill' + (batchOf(v) >= 2 ? ' b2' : '') + '">Batch ' + batchOf(v) + ' · #' + n10.number + '</span>' : '') +
+        (n10 ? '<span class="pill">Batch ' + batchOf(v) + ', #' + n10.number + '</span>' : '') +
         (v.language ? '<span class="pill">' + esc(v.language) + '</span>' : '') +
-        (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill topup">Reference Top-Up</span>' : '') +
+        (n10 && n10.source_origin === 'reference_videos' ? '<span class="pill">Reference top-up</span>' : '') +
       '</div>';
 
     const credit = v.speaker.toLowerCase() === v.channel.toLowerCase() ? '' : '<span class="channel">via ' + esc(v.channel) + '</span>';
     const stats =
       (v.views != null ? '<span title="' + v.views.toLocaleString('en-US') + ' views">' + icon('eye') + formatCount(v.views) + ' views</span>' : '') +
       (v.likes != null ? '<span title="' + v.likes.toLocaleString('en-US') + ' likes">' + icon('like') + formatCount(v.likes) + ' likes</span>' : '') +
-      (origScript && rw ? '<span>' + icon('sparkles') + 'Target ~' + rw.target_seconds + 's · ' + esc(rw.hook_style) + '</span>' : '') +
+      (origScript && rw ? '<span>' + 'About ' + rw.target_seconds + ' s, ' + esc(rw.hook_style) + '</span>' : '') +
       (v.date ? '<time datetime="' + v.date + '">' + dateFmt.format(new Date(v.date)) + '</time>' : '');
 
     const cuesStrip = n10 ? (
       '<div class="cue-strip">' +
         '<button type="button" class="cue-btn c-hook" data-seek="' + n10.cues.hook.start + '" title="Jump to Hook (1)"><span class="cue-k">1 · Hook</span><span class="cue-t">' + esc(n10.cues.hook.label) + '</span></button>' +
-        '<button type="button" class="cue-btn c-dip" data-seek="' + n10.cues.dip.start + '" title="Jump to B&amp;W Dip (2)"><span class="cue-k">2 · B&amp;W Dip</span><span class="cue-t">' + esc(n10.cues.dip.label) + '</span></button>' +
+        '<button type="button" class="cue-btn c-dip" data-seek="' + n10.cues.dip.start + '" title="Jump to the hush (2)"><span class="cue-k">2 · Hush</span><span class="cue-t">' + esc(n10.cues.dip.label) + '</span></button>' +
         '<button type="button" class="cue-btn c-turn" data-seek="' + n10.cues.turn.start + '" title="Jump to Turn / Payoff (3)"><span class="cue-k">3 · Turn</span><span class="cue-t">' + esc(n10.cues.turn.label) + '</span></button>' +
       '</div>'
     ) : '';
@@ -1042,7 +1420,7 @@
       '<div class="role-why"><span class="role-tag">Role · ' + esc(n10.role) + '</span><p class="why-text">' + highlight(n10.why_it_works) + '</p></div>' +
       '<div class="cue-notes">' +
         '<div class="cue-note"><strong>Hook (' + esc(n10.cues.hook.label) + ')</strong>' + esc(n10.cues.hook.note) + '</div>' +
-        '<div class="cue-note"><strong>Silence / B&amp;W Dip (' + esc(n10.cues.dip.label) + ')</strong>' + esc(n10.cues.dip.note) + '</div>' +
+        '<div class="cue-note"><strong>Hush (' + esc(n10.cues.dip.label) + ')</strong>' + esc(n10.cues.dip.note) + '</div>' +
         '<div class="cue-note"><strong>Turn / Payoff (' + esc(n10.cues.turn.label) + ')</strong>' + esc(n10.cues.turn.note) + '</div>' +
       '</div>'
     ) : '';
@@ -1052,8 +1430,8 @@
           '<div class="orig-poster"><img src="' + thumb(v) + '" alt="' + esc(v.title) + '"></div>' +
         '</div>' +
         '<div class="codec-bar">' +
-          '<span class="codec-ok orig">HeeraPadam 10M Original · Ready to Shoot</span>' +
-          '<span>~' + (rw ? rw.target_seconds : v.seconds) + 's</span>' +
+          '<span class="codec-ok">Ready to shoot</span>' +
+          '<span>about ' + (rw ? rw.target_seconds : v.seconds) + ' s</span>' +
         '</div>'
       : (v.video_file
       ? '<div class="video-shell ' + (v.orientation === '16:9' ? 'landscape' : 'portrait') + '">' +
@@ -1074,7 +1452,7 @@
           '<button type="button" class="poster-btn" id="ytStart" aria-label="Play ' + esc(v.title) + ' inline">' +
             '<img src="' + thumb(v) + '" alt="">' +
             '<span class="poster-play">' + icon('play') + '</span>' +
-            '<span class="poster-hint">Play inline</span>' +
+            '<span class="poster-hint">Play here</span>' +
             '<span class="duration">' + clock(v.seconds) + '</span>' +
           '</button>' +
         '</div>' +
@@ -1087,90 +1465,66 @@
         '</div>' +
         '<div class="file-tip" id="fileTip" hidden>YouTube blocks embeds opened directly via <code>file://</code> (Error 153). Run <b>Open HeeraPadam Library.bat</b> (or use the hosted web link) to play YouTube Shorts inline, or <a' + link + '>open on YouTube</a>.</div>' +
         '<div class="codec-bar">' +
-          '<span class="codec-ok online">YouTube Inline Player</span>' +
+          '<span class="codec-ok">Plays here, from YouTube</span>' +
           '<span>' + clock(v.seconds) + '</span>' +
         '</div>');
 
     const linksHTML =
-      (!origScript ? '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play inline</span></button>' : '') +
-      (rw && !origScript ? '<button type="button" class="outline" id="jumpRwBtn">' + icon('sparkles') + '<span>' + (usingRw ? 'View Original' : '10M Rewrite') + '</span></button>' : '') +
-      (origScript ? '<button type="button" class="primary" id="copyRwQuick">' + icon('copy') + '<span>Copy 10M Script</span></button>' : '') +
-      (n10 ? '<button type="button" class="outline" id="copyBrief">' + icon('copy') + '<span>Copy Edit Brief</span></button>' : '') +
+      (!origScript ? '<button type="button" class="primary" id="playInline">' + icon('play') + '<span>Play here</span></button>' : '') +
+      (n10 ? '<button type="button" class="outline" id="copyBrief">' + icon('copy') + '<span>Copy edit brief</span></button>' : '') +
       (hasExtUrl ? '<button type="button" class="outline" id="link" title="Copy ' + platform + ' link">' + icon('link') + '<span>Copy link</span></button>' : '') +
       (hasExtUrl ? '<a class="outline"' + link + '>' + icon(ig ? 'ig' : 'yt') + '<span>Open on ' + platform + '</span></a>' : '');
 
     const rwCardHTML = (usingRw && rw) ? (
-      '<div class="rw-card">' +
-        '<div class="rw-top">' +
-          '<div class="rw-badges">' +
-            '<span class="rw-tier' + (rw.tier === 'A' ? ' tier-a' : '') + '">★ ' + (rw.tier === 'S' ? 'S-Tier · 10M Ceiling' : 'A-Tier · 3M+ Ceiling') + '</span>' +
-            '<span class="rw-pill">Score ' + rw.score + '/100</span>' +
-            '<span class="rw-pill">~' + rw.target_seconds + 's target</span>' +
-            '<span class="rw-pill">' + esc(rw.hook_style) + '</span>' +
-          '</div>' +
-        '</div>' +
-        '<div class="rw-title-block">' +
-          '<div class="rw-title" lang="hi">' + highlight(rw.title) + '</div>' +
-          '<div class="rw-rom">' + highlight(rw.roman_title) + '</div>' +
-        '</div>' +
-        '<div class="rw-compare">' +
-          '<div class="rw-box"><span>' + (origScript ? 'Channel Blueprint' : 'Original Hook (Before)') + '</span><p lang="hi">' + esc(rw.original_hook) + '</p></div>' +
-          '<div class="rw-box after"><span>10M Hook (0–2.5s After)</span><p lang="hi">' + highlight(rw.new_hook) + '</p></div>' +
-        '</div>' +
-        '<p class="rw-why"><strong>Why it hits 10M:</strong> ' + highlight(rw.why_10m) + '</p>' +
-      '</div>'
+      '<p class="rw-line"><span>Rated ' + rw.tier + ', ' + rw.score + ' of 100</span><span>about ' + rw.target_seconds + ' s</span><span>' + esc(rw.hook_style) + '</span></p>' +
+      '<div class="rw-compare">' +
+        '<div class="rw-box"><span>' + (origScript ? 'Built on' : 'Hook before') + '</span><p lang="hi">' + esc(rw.original_hook) + '</p></div>' +
+        '<div class="rw-box after"><span>Hook now</span><p lang="hi">' + highlight(rw.new_hook) + '</p></div>' +
+      '</div>' +
+      '<p class="rw-why">' + highlight(rw.why_10m) + '</p>'
     ) : '';
 
     const rwCuesHTML = (usingRw && rw && rw.cues) ? (
       '<div class="rw-cues">' +
-        '<div class="rw-cue"><strong>Shoot &amp; Subtitle Spec</strong><p>1.063× close-up framing · Maku Bold chest subtitles (max 6 words/line) · trim pauses &gt;0.5s · no SFX.</p>' +
+        '<div class="rw-cue"><strong>Picture and subtitles</strong><p>The whole picture at full width, no zoomed-in crop. One centred line of up to 6 words, right under it.</p>' +
           '<div class="rw-accents">' + (rw.cues.accent_words || []).map(w => '<span class="rw-acc" lang="hi">' + esc(w) + '</span>').join('') + '</div></div>' +
-        '<div class="rw-cue"><strong>B&amp;W Dip Cue</strong><p lang="hi">' + esc(rw.cues.bw_dip) + '</p></div>' +
-        '<div class="rw-cue"><strong>Piano Swell &amp; Turn</strong><p lang="hi">' + esc(rw.cues.turn) + '</p></div>' +
-        '<div class="rw-cue"><strong>Rewatch / Share Trigger</strong><p>' + esc(rw.cues.loop_trigger) + '</p></div>' +
+        '<div class="rw-cue"><strong>Hush</strong><p lang="hi">' + esc(rw.cues.bw_dip) + '</p></div>' +
+        '<div class="rw-cue"><strong>Music change, on the turn</strong><p lang="hi">' + esc(rw.cues.turn) + '</p></div>' +
+        '<div class="rw-cue"><strong>Why they replay or share</strong><p>' + esc(rw.cues.loop_trigger) + '</p></div>' +
       '</div>'
     ) : '';
 
     const breakdownHTML = n10 ? (
-      '<section class="breakdown-section">' +
-        '<div class="section-head"><h2>HeeraPadam Shoot &amp; Edit Breakdown</h2><span class="section-sub">1080×1920 · 16:9 window (y 656–1264) · 30 fps CFR</span></div>' +
         '<div class="breakdown-grid">' +
-          '<div class="bcard"><h3>' + icon('camera') + 'Shoot &amp; Mic Framing</h3><p>' + highlight(n10.breakdown.shoot_framing) + '</p></div>' +
-          '<div class="bcard"><h3>' + icon('type') + 'Frame-0 Text Hook &amp; Hairline</h3><p>' + highlight(n10.breakdown.frame0_hook) + '</p></div>' +
-          '<div class="bcard"><h3>' + icon('scissors') + '0–5 s Hook Framing Cuts</h3><p>' + highlight(n10.breakdown.hook_cuts) + '</p></div>' +
-          '<div class="bcard"><h3>' + icon('sparkles') + 'Captions &amp; Colour Accents</h3><p>' + highlight(n10.breakdown.caption_style) + '</p>' +
+          '<div class="bcard"><h3>' + icon('camera') + 'Framing and mic</h3><p>' + highlight(n10.breakdown.shoot_framing) + '</p></div>' +
+          '<div class="bcard"><h3>' + icon('type') + 'First frame and text hook</h3><p>' + highlight(n10.breakdown.frame0_hook) + '</p></div>' +
+          '<div class="bcard"><h3>' + icon('scissors') + 'First 5 seconds</h3><p>' + highlight(n10.breakdown.hook_cuts) + '</p></div>' +
+          '<div class="bcard"><h3>' + icon('sparkles') + 'Subtitles and colour</h3><p>' + highlight(n10.breakdown.caption_style) + '</p>' +
             '<div class="swatches">' + (n10.breakdown.accent_words || []).map(a => '<span class="swatch ' + esc(a.color) + '">' + esc(a.word) + '</span>').join('') + '</div></div>' +
-          '<div class="bcard"><h3>' + icon('contrast') + 'B&amp;W Dip &amp; Emotional Turn</h3><p>' + highlight(n10.breakdown.bw_and_turn) + '</p></div>' +
-          '<div class="bcard"><h3>' + icon('music') + 'Epidemic Sound Piano Cue</h3><p>' + highlight(n10.breakdown.music_cue) + '</p></div>' +
-          '<div class="bcard full"><h3>' + icon('film') + 'Remotion 4 &amp; Light Premiere Notes</h3><p>' + highlight(n10.breakdown.pipeline_notes) + '</p></div>' +
-        '</div>' +
-      '</section>'
+          '<div class="bcard"><h3>' + icon('contrast') + 'Hush and turn</h3><p>' + highlight(n10.breakdown.bw_and_turn) + '</p></div>' +
+          '<div class="bcard"><h3>' + icon('music') + 'Music</h3><p>' + highlight(n10.breakdown.music_cue) + '</p></div>' +
+          '<div class="bcard full"><h3>' + icon('film') + 'Build notes</h3><p>' + highlight(n10.breakdown.pipeline_notes) + '</p></div>' +
+        '</div>'
     ) : '';
 
-    const footNote = origScript
-      ? 'Original 10M script engineered for @heerapadam (Priyanka solo close-up kit · 1.063× framing · Maku Bold 6-word SRT · solo piano). Created ' + checked + '.'
-      : (v.video_file
-      ? 'Video stays pinned beside the script while you practice. Press W anytime to flip Original ↔ 10M Rewrite. Local file: <code>' + esc(v.video_file) + '</code> · Counts checked ' + checked + '.'
-      : 'Video stays pinned beside the script while you practice. Press W anytime to flip Original ↔ 10M Rewrite. Counts checked ' + checked + '.');
+    const footNote = (v.video_file ? 'File: <code>' + esc(v.video_file) + '</code>. ' : '') + (origScript ? 'Written ' : 'Counts checked ') + checked + '.';
 
-    const hiddenBanner = isHidden(v.id)
-      ? '<div class="hidden-banner"><strong>' + icon('eyeOff') + 'This video is hidden from the main library</strong><button type="button" class="outline" id="restoreInline">Restore to library</button></div>'
-      : '';
+    const hiddenBanner = isHidden(v.id) ? hiddenBannerHTML : '';
 
     const modeSwitcherHTML = (rw && !origScript)
       ? '<div class="mode-switch" role="group" aria-label="Script version">' +
-          '<button type="button" data-vmode="original" aria-pressed="' + String(!usingRw) + '">Original</button>' +
-          '<button type="button" data-vmode="rewrite" aria-pressed="' + String(usingRw) + '" title="Switch to 10M Rewrite (W)">★ 10M Rewrite</button>' +
+          '<button type="button" data-vmode="original" aria-pressed="' + String(!usingRw) + '">Original words</button>' +
+          '<button type="button" data-vmode="rewrite" aria-pressed="' + String(usingRw) + '" title="Switch to 10M Rewrite (W)">10M rewrite</button>' +
         '</div>'
       : '';
 
     const linesHTML = usingRw
-      ? rw.segments.map((s, idx) => rewriteLine(s, idx)).join('')
+      ? rw.segments.map((s, idx) => rewriteLine(s, idx, rw.segments[idx - 1]?.beat)).join('')
       : v.segments.map((s, idx) => transcriptLine(v, s, idx)).join('');
 
     $('detail').innerHTML =
       hiddenBanner +
-      '<div class="practice-layout">' +
+      '<div class="practice-layout' + (origScript ? ' ours' : '') + '">' +
         '<aside class="player-col">' + playerHTML + cuesStrip + '</aside>' +
         '<div class="content-col">' +
           '<section class="dossier">' +
@@ -1179,11 +1533,10 @@
             (v.title !== v.roman ? '<p class="roman-sub">' + highlight(v.roman) + '</p>' : '') +
             '<p class="speaker">' + esc(v.speaker) + credit + '</p>' +
             '<div class="stats" title="' + platform + ' counts checked ' + checked + '">' + stats + '</div>' +
-            roleWhy +
             '<div class="links">' + linksHTML + '</div>' +
           '</section>' +
           '<section class="transcript-section">' +
-            '<div class="script-tools"><div class="script-head"><h2>' + (usingRw ? '10M Script' : 'Transcript') + '</h2>' + modeSwitcherHTML + '</div><div class="adjust">' +
+            '<div class="script-tools"><div class="script-head">' + (modeSwitcherHTML || '<h2>Script</h2>') + '</div><div class="adjust">' +
               (bilingual ? '<div class="seg" role="group" aria-label="Script display">' +
                 '<button type="button" data-smode="both">Both</button>' +
                 '<button type="button" data-smode="dev">देवनागरी</button>' +
@@ -1191,16 +1544,19 @@
               '</div>' : '') +
               (!usingRw ? '<label class="toggle" title="Show timestamps (T)"><input id="times" type="checkbox"><span class="switch"></span><span>Timestamps</span></label>' : '') +
               '<div class="font"><button id="smaller" aria-label="Smaller text" title="Smaller text (−)">A−</button><button id="larger" aria-label="Larger text" title="Larger text (+)">A+</button></div>' +
-              '<button class="outline" id="copy" title="' + (usingRw ? 'Copy 10M rewritten script' : 'Copy transcript without timestamps') + '">' + icon('copy') + '<span>' + (usingRw ? 'Copy 10M' : 'Copy text') + '</span></button></div></div>' +
-            rwCardHTML +
+              '<button class="outline" id="copy" aria-label="Copy the script" title="' + (usingRw ? 'Copy 10M rewritten script' : 'Copy transcript without timestamps') + '">' + icon('copy') + '<span>' + (usingRw ? 'Copy' : 'Copy') + '</span></button></div></div>' +
             '<ol class="lines" id="lines">' + linesHTML + '</ol>' +
-            rwCuesHTML +
             (!usingRw && v.note ? '<p class="note" lang="hi">' + esc(v.note) + '</p>' : '') +
             (!usingRw && v.idea ? '<section class="idea">' + icon('bulb') + '<div><h3>Recording idea</h3><p>' + esc(v.idea) + '</p></div></section>' : '') +
           '</section>' +
+          '<div class="panels">' +
+            panel('why', 'Why this version should work', rwCardHTML) +
+            panel('cues', 'Edit cues', rwCuesHTML) +
+            panel('role', 'Why it is in the plan', roleWhy) +
+            panel('breakdown', 'Shoot and edit plan', breakdownHTML) +
+          '</div>' +
         '</div>' +
       '</div>' +
-      breakdownHTML +
       '<p class="foot">' + footNote + '</p>';
 
     setControls();
@@ -1277,13 +1633,7 @@
         refresh(true);
       };
     });
-    if ($('jumpRwBtn')) {
-      $('jumpRwBtn').onclick = () => {
-        viewMode = usingRw ? 'original' : 'rewrite';
-        refresh(true);
-        document.querySelector('#detail .transcript-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      };
-    }
+    if (keepScroll) $('scroll').scrollTop = keepScroll;
     $('smaller').onclick = () => changeSize(-1);
     $('larger').onclick = () => changeSize(1);
     if ($('link')) $('link').onclick = () => copy(videoURL(v), 'Video link copied');
@@ -1299,7 +1649,6 @@
       copy(txt, usingRw ? '10M script copied' : 'Transcript copied');
     };
     $('copy').onclick = copyCurrentScript;
-    if ($('copyRwQuick')) $('copyRwQuick').onclick = copyCurrentScript;
   }
 
   function changeSize(n) {
@@ -1380,6 +1729,7 @@
     $('focus').innerHTML = on ? icon('shrink') + '<span>Exit practice</span>' : icon('focus') + '<span>Practice</span>';
     $('focus').setAttribute('aria-label', on ? 'Exit practice mode' : 'Practice mode');
     $('scroll').scrollTop = 0;
+    renderVerifyBar();
     if (!on) reveal();
   }
 
@@ -1387,12 +1737,12 @@
     const tk = meta.series_tokens;
     if (tk) {
       $('tokenGrid').innerHTML = [
-        ['Stage & Frame Rate', tk.stage],
-        ['16:9 Window Spec', tk.window_16_9],
-        ['Hook Title Anchor', tk.title_y],
-        ['Subtitle Anchor', tk.caption_y],
-        ['Series Fonts', (tk.fonts || []).join(' · ')],
-        ['Music & Loudness', tk.audio_target]
+        ['Frame', tk.stage],
+        ['Picture', tk.window_16_9],
+        ['Title', tk.title_y],
+        ['Subtitles', tk.caption_y],
+        ['Fonts', (tk.fonts || []).join(' · ')],
+        ['Sound', tk.audio_target]
       ].map(([k, val]) => '<div class="tbox"><strong>' + esc(k) + '</strong>' + esc(val) + '</div>').join('');
       $('colorRow').innerHTML = [
         ['Ink', tk.ink], ['Ember', tk.ember], ['Blood Hairline', tk.blood], ['Amber', tk.amber]
@@ -1402,10 +1752,10 @@
     if (au) {
       const c = au.counts || {};
       $('auditStats').innerHTML = [
-        [library.length, 'Total scripts'],
-        [library.filter(x => x.rewrite).length, '10M Rewrites'],
-        [library.filter(isOriginal).length, '10M Originals'],
-        [library.filter(x => isIG(x) || isLocal(x)).length, 'Local Videos']
+        [library.length, 'Scripts in all'],
+        [library.filter(isKanha).length, 'Kanha episodes'],
+        [library.filter(isOriginal).length, 'Our 10M scripts'],
+        [library.filter(x => sectionOf(x) === 'refs').length, 'Reference reels']
       ].map(([v, lbl]) => '<div class="astat"><strong>' + v + '</strong><span>' + lbl + '</span></div>').join('');
       $('auditLead').textContent = au.summary || '';
       $('exclList').innerHTML = (au.excluded_local_clips || []).map(e =>
@@ -1428,6 +1778,7 @@
 
   function updateResults() {
     $('toast').hidden = true;
+    if (section === 'kanha') { refresh(true); return; }
     active = null;
     refresh();
     if (active && location.hash.slice(1) !== active.id) {
@@ -1439,11 +1790,16 @@
     category = 'all';
     formatFilter = 'all';
     collectionFilter = 'all';
-    viewMode = 'original';
     planOrderOverride = false;
     rwOrderOverride = false;
     $('query').value = '';
     $('order').value = savedSort;
+    setFilterPanel(false);
+  }
+
+  function setFilterPanel(open) {
+    $('filterPanel').hidden = !open;
+    $('filtersBtn').setAttribute('aria-expanded', String(open));
   }
 
   function setHidden(item, hide) {
@@ -1454,11 +1810,12 @@
     progress[item.id] = st;
     saveProgress();
     if (hide && category !== 'hidden' && active === item) {
-      active = nextCandidate;
+      active = isKanha(item) ? null : nextCandidate;
     } else if (!hide && category === 'hidden' && active === item) {
-      active = nextCandidate;
+      active = isKanha(item) ? item : nextCandidate;
     }
     refresh(true);
+    if (section === 'kanha' && !active) { try { history.replaceState(null, '', '#kanha'); } catch {} }
     if (active && location.hash.slice(1) !== active.id) {
       try { history.replaceState(null, '', '#' + active.id); } catch {}
     }
@@ -1466,7 +1823,7 @@
     if (hide) {
       notify('#' + pad(item.n) + ' hidden', { undoLabel: 'Undo', onUndo: () => setHidden(item, false) });
     } else {
-      notify('#' + pad(item.n) + ' restored to library');
+      notify('#' + pad(item.n) + ' is back in the list');
     }
   }
 
@@ -1476,9 +1833,10 @@
     const edited = library.filter(v => !isHidden(v.id) && getState(v.id).edited).length;
     if ($('syncStats')) {
       $('syncStats').innerHTML = [
-        [hidden.length, 'Hidden'],
+        [kanha ? tally().ok : 0, 'Verified'],
         [shot, 'Shot'],
-        [edited, 'Edited']
+        [edited, 'Edited'],
+        [hidden.length, 'Hidden']
       ].map(([val, lbl]) => '<div class="astat"><strong>' + val + '</strong><span>' + lbl + '</span></div>').join('');
     }
     if ($('syncHiddenWrap') && $('syncHiddenList') && $('syncHiddenCount')) {
@@ -1555,35 +1913,54 @@
   }
   if ($('clearFiltersBtn')) {
     $('clearFiltersBtn').onclick = () => {
-      const prevMode = viewMode;
       clearFilters();
-      viewMode = prevMode;
       updateResults();
     };
   }
-  $('shotStat').onclick = () => {
-    const count = library.filter(it => !isHidden(it.id) && getState(it.id).shot).length;
-    if (!count && category !== 'shot') { notify('No videos marked Shot yet'); return; }
-    category = category === 'shot' ? 'all' : 'shot';
-    planOrderOverride = false;
-    updateResults();
-  };
-  $('editStat').onclick = () => {
-    const count = library.filter(it => !isHidden(it.id) && getState(it.id).edited).length;
-    if (!count && category !== 'edited') { notify('No videos marked Edited yet'); return; }
-    category = category === 'edited' ? 'all' : 'edited';
-    planOrderOverride = false;
-    updateResults();
-  };
-  if ($('hidStat')) {
-    $('hidStat').onclick = () => {
-      const count = library.filter(it => isHidden(it.id)).length;
-      if (!count && category !== 'hidden') { notify('No hidden videos'); return; }
-      category = category === 'hidden' ? 'all' : 'hidden';
+  for (const [id, key] of [['shotStat', 'shot'], ['editStat', 'edited'], ['hidStat', 'hidden']]) {
+    $(id).onclick = () => {
+      category = category === key ? 'all' : key;
       planOrderOverride = false;
+      setMenu(false);
       updateResults();
+      if (small.matches) setDrawer(true);
     };
   }
+  $('sections').onclick = event => {
+    const button = event.target.closest('[data-section]');
+    if (!button) return;
+    if (button.dataset.section === 'kanha') openHome();
+    else if (button.dataset.section !== section) openSection(button.dataset.section);
+  };
+  $('elsewhere').onclick = event => {
+    const button = event.target.closest('[data-goto]');
+    if (button) openSection(button.dataset.goto, true);
+  };
+  document.querySelector('.brand').onclick = event => { event.preventDefault(); if (kanha) openHome(); };
+  $('kanhaHome').onclick = openHome;
+  $('filtersBtn').onclick = () => { setFilterPanel($('filterPanel').hidden); refresh(true); };
+  $('detail').addEventListener('toggle', event => {
+    const key = event.target.dataset?.panel;
+    if (key) openPanels[event.target.open ? 'add' : 'delete'](key);
+  }, true);
+
+  const nightNow = () => (document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')) === 'dark';
+  function syncTheme() {
+    const night = nightNow();
+    $('themeBtn').innerHTML = icon(night ? 'sun' : 'moon');
+    $('themeBtn').setAttribute('aria-label', night ? 'Switch to day colours' : 'Switch to night colours');
+    document.querySelector('meta[name=theme-color]').content = night ? '#131c1e' : '#f3f7f5';
+  }
+  const flipTheme = () => {
+    const next = nightNow() ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem(THEME_KEY, next); } catch {}
+    syncTheme();
+  };
+  $('themeBtn').onclick = flipTheme;
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncTheme);
+  syncTheme();
+
   if ($('copyHiddenList')) {
     $('copyHiddenList').onclick = () => copy(buildWhatsAppSummary(), 'Hidden list & sync link copied');
   }
@@ -1642,15 +2019,6 @@
       }
     };
   }
-  $('flipOrder').onclick = () => {
-    const next = $('order').value === 'newest' ? 'default' : 'newest';
-    $('order').value = next;
-    savedSort = next;
-    saveSort(next);
-    planOrderOverride = isPlanCollection();
-    rwOrderOverride = isRewriteMode() || category === 'originals';
-    updateResults();
-  };
   $('list').onclick = event => {
     const button = event.target.closest('[data-id]');
     if (button) selectItem(matches.find(v => v.id === button.dataset.id));
@@ -1664,7 +2032,7 @@
     savedSort = $('order').value;
     saveSort(savedSort);
     planOrderOverride = isPlanCollection();
-    rwOrderOverride = isRewriteMode() || category === 'originals';
+    rwOrderOverride = isRewriteMode() || section === 'ours';
     updateResults();
   };
   $('clear').onclick = () => { $('query').value = ''; updateResults(); $('query').focus(); };
@@ -1703,6 +2071,7 @@
   if ($('toggleHidden')) {
     $('toggleHidden').onclick = () => {
       if (!active) return;
+      setMenu(false);
       setHidden(active, !isHidden(active.id));
     };
   }
@@ -1725,7 +2094,7 @@
     $('expRwOriginals').onclick = () => {
       const items = library.filter(x => !isHidden(x.id) && isOriginal(x)).sort((a, b) => a.n - b.n);
       if (!items.length) return;
-      saveFile('HeeraPadam - 10M Original Scripts (#' + items[0].n + '-#' + items[items.length - 1].n + ').txt', buildRewriteText(items));
+      saveFile('HeeraPadam - Our 10M Scripts (#' + items[0].n + '-#' + items[items.length - 1].n + ').txt', buildRewriteText(items));
     };
   }
   $('single').onclick = () => { if (active) download([active]); };
@@ -1748,10 +2117,12 @@
   document.addEventListener('focusin', event => { if (!event.target.closest('.export')) setMenu(false); });
 
   window.addEventListener('hashchange', () => {
-    const next = fromHash() || matches[0] || library[0];
+    const next = fromHash();
+    if (!next) { if (kanha && (section !== 'kanha' || active)) openHome(); return; }
     if (next === active) return;
-    if (next && isHidden(next.id)) { category = 'hidden'; refresh(); }
-    else if (!matches.includes(next)) { clearFilters(); refresh(); }
+    if (sectionOf(next) !== section) { if (active) lastActive[section] = active; section = sectionOf(next); clearFilters(); refresh(true); }
+    if (isHidden(next.id)) { category = 'hidden'; refresh(true); }
+    else if (section !== 'kanha' && !matches.includes(next)) { clearFilters(); refresh(true); }
     selectItem(next, false);
   });
   document.addEventListener('keydown', event => {
@@ -1774,7 +2145,9 @@
       return;
     }
     if (key === '?') { setMenu(false); $('help').showModal(); return; }
-    if (!active) return;
+    if (key.toLowerCase() === 'd') { flipTheme(); return; }
+    if (event.target.matches('input[type=radio]') && key.startsWith('Arrow')) return;
+    if (!active && !(section === 'kanha' && key === 'ArrowRight')) return;
     if (event.target.matches('.result') && (key === 'ArrowUp' || key === 'ArrowDown')) {
       event.preventDefault();
       event.target[key === 'ArrowUp' ? 'previousElementSibling' : 'nextElementSibling']?.focus();
@@ -1785,16 +2158,16 @@
       event.preventDefault();
       navigate(key === 'ArrowLeft' ? -1 : 1);
       if (event.target.matches('.result')) $('list').querySelector('[aria-current]')?.focus({preventScroll:true});
-    } else if (key === ' ' && !event.target.matches('button,a') && !isOriginal(active)) {
+    } else if (key === ' ' && !event.target.matches('button,a,summary,input') && !noVideo(active)) {
       event.preventDefault();
       togglePlayInline();
-    } else if (key.toLowerCase() === 'j' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
+    } else if (key.toLowerCase() === 'j' && ($('player') || (!isIG(active) && !isLocal(active) && !noVideo(active)))) {
       event.preventDefault();
       rewind3s();
-    } else if (key.toLowerCase() === 's' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
+    } else if (key.toLowerCase() === 's' && ($('player') || (!isIG(active) && !isLocal(active) && !noVideo(active)))) {
       slowMode = !slowMode; syncPracticeButtons();
       notify(slowMode ? 'Practice speed: 0.75×' : 'Normal speed: 1×');
-    } else if (key.toLowerCase() === 'l' && ($('player') || (!isIG(active) && !isLocal(active) && !isOriginal(active)))) {
+    } else if (key.toLowerCase() === 'l' && ($('player') || (!isIG(active) && !isLocal(active) && !noVideo(active)))) {
       loopMode = !loopMode; syncPracticeButtons();
       notify(loopMode ? 'Loop enabled' : 'Loop off');
     } else if (key === '1' && active.next10) seekPlayer(active.next10.cues.hook.start);
@@ -1803,11 +2176,12 @@
     else if (key.toLowerCase() === 'w' && active.rewrite && !isOriginal(active)) {
       viewMode = viewMode === 'rewrite' ? 'original' : 'rewrite';
       refresh(true);
-      notify(viewMode === 'rewrite' ? '10M Rewrite view' : 'Original transcript view');
-    } else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
+      notify(viewMode === 'rewrite' ? '10M rewrite' : 'Original words');
+    } else if (key.toLowerCase() === 'v' && isKanha(active)) setVerify('ok');
+    else if (key.toLowerCase() === 'h') setHidden(active, !isHidden(active.id));
     else if (key.toLowerCase() === 'f') setFocus(!focused);
     else if (key.toLowerCase() === 't') { times = !times; setControls(); }
-    else if (key.toLowerCase() === 'r' && (viewMode === 'rewrite' || isOriginal(active) ? hasRewriteBilingual(active) : hasBilingual(active))) {
+    else if (key.toLowerCase() === 'r' && (!isKanha(active) && (viewMode === 'rewrite' || isOriginal(active)) ? hasRewriteBilingual(active) : hasBilingual(active))) {
       const modes = ['both', 'dev', 'roman'];
       scriptMode = modes[(modes.indexOf(scriptMode) + 1) % modes.length];
       setControls();
@@ -1824,24 +2198,16 @@
   const initParams = new URLSearchParams(location.search);
   const initTab = initParams.get('tab');
   const initSub = initParams.get('sub');
-  if (initTab === 'rewrites') {
-    viewMode = 'rewrite';
-    category = 'all';
-  } else if (initTab === 'originals') {
-    viewMode = 'rewrite';
-    category = 'originals';
-  } else if (initTab === 'planned' || (initTab && initTab.startsWith('batch-'))) {
-    collectionFilter = initTab;
-    category = 'all';
-  } else if (initTab === 'shayari' || initTab === 'talk') {
-    formatFilter = initTab;
-  } else if (initTab && groups.some(g => g[0] === initTab)) {
-    category = initTab;
-  }
-  if (initSub === 'originals') category = 'originals';
-  else if (initSub === 'today' || initSub === 'stier') collectionFilter = initSub;
   const initFmt = initParams.get('fmt');
-  if (initFmt === 'shayari' || initFmt === 'talk') formatFilter = initFmt;
+  const oldLink = initTab || initSub || initFmt; // links made before the three sections still open the right place
+  if (active) section = sectionOf(active);
+  else if (initTab === 'originals' || initSub === 'originals' || initTab === 'latest') section = 'ours';
+  else if (oldLink) section = 'refs';
+  if (initTab === 'rewrites') viewMode = 'rewrite';
+  if (initTab === 'planned' || initTab?.startsWith('batch-')) collectionFilter = initTab;
+  else if (initSub === 'today' || initSub === 'stier') collectionFilter = initSub;
+  for (const f of [initTab, initFmt]) if (f === 'shayari' || f === 'talk') formatFilter = f;
+  if (initTab && groups.some(g => g[0] === initTab && g[4].includes(section))) category = initTab;
   if (active && isHidden(active.id)) category = 'hidden';
   refresh(true);
   updateSyncUI();

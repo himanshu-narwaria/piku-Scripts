@@ -1,4 +1,4 @@
-// Vercel Serverless Function: shared live sync for Hidden / Shot / Edited video state.
+// Vercel Serverless Function: shared live sync for the marks people make: hidden, shot, edited, verify, note, hook and tune choice.
 // Zero npm dependencies (uses Node 18+ global fetch).
 // Supports either:
 //   1) Upstash Redis / Vercel KV (UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN, or KV_REST_API_URL + KV_REST_API_TOKEN)
@@ -11,20 +11,24 @@ function emptyState() {
   return { version: 2, updatedAt: 0, items: {} };
 }
 
+// Field, its timestamp, and how to clean a value from outside. Keep in step with FIELDS in app.js.
+const FIELDS = [
+  ['shot', 'shotAt', v => !!v],
+  ['edited', 'editedAt', v => !!v],
+  ['hidden', 'hiddenAt', v => !!v],
+  ['verify', 'verifyAt', v => (v === 'ok' || v === 'change') ? v : ''],
+  ['note', 'noteAt', v => typeof v === 'string' ? v.slice(0, 600) : ''],
+  ['hook', 'hookAt', v => v === 'B' ? 'B' : 'A'],
+  ['theme', 'themeAt', v => [1, 2, 3].includes(Number(v)) ? Number(v) : 0]
+];
+
 function cleanEntry(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const out = {};
-  if ('shot' in raw || 'shotAt' in raw) {
-    out.shot = !!raw.shot;
-    out.shotAt = Number(raw.shotAt) || (out.shot ? 1 : 0);
-  }
-  if ('edited' in raw || 'editedAt' in raw) {
-    out.edited = !!raw.edited;
-    out.editedAt = Number(raw.editedAt) || (out.edited ? 1 : 0);
-  }
-  if ('hidden' in raw || 'hiddenAt' in raw) {
-    out.hidden = !!raw.hidden;
-    out.hiddenAt = Number(raw.hiddenAt) || (out.hidden ? 1 : 0);
+  for (const [flag, tsKey, clean] of FIELDS) {
+    if (!(flag in raw) && !(tsKey in raw)) continue;
+    out[flag] = clean(raw[flag]);
+    out[tsKey] = Number(raw[tsKey]) || (raw[flag] ? 1 : 0);
   }
   return Object.keys(out).length ? out : null;
 }
@@ -45,17 +49,17 @@ function mergeStates(base, incoming) {
     const b = cleanEntry(iItems[id]) || {};
     const merged = {};
 
-    for (const [flag, tsKey] of [['shot', 'shotAt'], ['edited', 'editedAt'], ['hidden', 'hiddenAt']]) {
+    for (const [flag, tsKey] of FIELDS) {
       const hasA = flag in a;
       const hasB = flag in b;
       if (!hasA && !hasB) continue;
       const ta = Number(a[tsKey]) || 0;
       const tb = Number(b[tsKey]) || 0;
       if (hasB && (!hasA || tb >= ta)) {
-        merged[flag] = !!b[flag];
+        merged[flag] = b[flag];
         merged[tsKey] = tb;
       } else {
-        merged[flag] = !!a[flag];
+        merged[flag] = a[flag];
         merged[tsKey] = ta;
       }
       if (merged[tsKey] > result.updatedAt) result.updatedAt = merged[tsKey];

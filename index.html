@@ -3,98 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#fffdf9">
+  <meta name="theme-color" content="#f3f7f5">
+  <meta name="color-scheme" content="light dark">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>HeeraPadam · Content Plan &amp; Script Library</title>
+  <title>HeeraPadam · Scripts</title>
+  <script>try{var t=localStorage.getItem('heerapadam_theme_v1');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="mast">
-    <div class="brand">
+    <a class="brand" href="#kanha" aria-label="HeeraPadam, go to Kanha ki Duniya">
       <svg aria-hidden="true" class="lotus" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-        <path fill="#f7e1df" d="M24 38C23 29 4 28 6 8q12 2 18 13Q30 10 42 8c2 20-17 21-18 30Z"/>
+        <path class="petal" d="M24 38C23 29 4 28 6 8q12 2 18 13Q30 10 42 8c2 20-17 21-18 30Z"/>
         <path d="M16 12Q18 7 24 2q6 5 8 10M24 21v17M1 20q2 19 23 18 21 1 23-18M1 20q8 1 13 6m33-6q-8 1-13 6"/>
         <path d="M17 41q7-2 14 0"/>
       </svg>
       <span>HeeraPadam</span>
-      <span class="brand-sub">Content Plan &amp; Library</span>
-    </div>
+    </a>
+    <nav class="sections" id="sections" aria-label="Sections">
+      <button type="button" data-section="kanha">Kanha ki Duniya <span class="cnt"></span></button>
+      <button type="button" data-section="ours">Our scripts <span class="cnt"></span></button>
+      <button type="button" data-section="refs">Reference reels <span class="cnt"></span></button>
+    </nav>
     <div class="head-actions">
-      <div class="progress-pill" id="progressPill" title="Saved &amp; synced — click any counter to filter">
-        <button type="button" id="shotStat" class="stat-filter" aria-pressed="false" title="Show only Shot videos (most recent first)"><b>0</b>/220 shot</button>
-        <span class="stat-sep">·</span>
-        <button type="button" id="editStat" class="stat-filter" aria-pressed="false" title="Show only Edited videos (most recent first)"><b>0</b>/220 edited</button>
-        <span class="stat-sep" id="hidSep" hidden>·</span>
-        <button type="button" id="hidStat" class="stat-filter" aria-pressed="false" hidden title="Show hidden videos"><b>0</b> hidden</button>
-      </div>
-      <button type="button" id="syncBtn" class="outline sync-btn" title="Live sync &amp; share hidden / shot / edited updates">
-        <span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncLabel">Share</span>
-      </button>
-      <button type="button" id="specBtn" class="subtle desktop" title="HeeraPadam series design tokens"><i data-icon="sliders"></i>Series Spec</button>
-      <button type="button" id="auditBtn" class="subtle desktop" title="Production plan selection &amp; exclusion audit"><i data-icon="check"></i>Selection Audit</button>
-      <button type="button" id="keys" class="subtle desktop" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)"><i data-icon="keyboard"></i>Shortcuts</button>
+      <button type="button" id="themeBtn" class="square" aria-label="Switch to night colours" title="Day or night colours (D)"></button>
       <div class="export">
-        <button id="download" type="button" class="primary" aria-controls="options" aria-expanded="false">
-          <i data-icon="download"></i><span>Export</span><i data-icon="down"></i>
-        </button>
+        <button id="download" type="button" class="outline" aria-controls="options" aria-expanded="false"><i data-icon="more"></i><span>Menu</span></button>
         <div id="options" class="popover" hidden>
-          <p>10M Rewrites · TXT</p>
-          <button id="expRwSingle" type="button">This 10M rewrite (.txt)</button>
-          <button id="expRwFiltered" type="button">Current 10M rewrites (.txt)</button>
-          <button id="expRwOriginals" type="button">10M Originals #131–#220 (.txt)</button>
-          <p>Originals · TXT</p>
-          <button id="single" type="button">This video</button>
+          <p>Show only</p>
+          <div class="menu-row">
+            <button type="button" id="shotStat" aria-pressed="false"></button>
+            <button type="button" id="editStat" aria-pressed="false"></button>
+            <button type="button" id="hidStat" aria-pressed="false"></button>
+          </div>
+          <p>This script</p>
+          <button type="button" id="toggleHidden" aria-pressed="false"><span>Hide from the list</span></button>
+          <p>Share</p>
+          <button type="button" id="syncBtn"><span class="sync-dot" id="syncDot" aria-hidden="true"></span><span id="syncLabel">Share and sync</span></button>
+          <p>Save as a file</p>
+          <button id="single" type="button">This script</button>
           <button id="filtered" type="button">Current results</button>
-          <button id="all" type="button">All videos</button>
-          <p>Production Briefs</p>
-          <button id="briefSingle" type="button">This clip edit brief (.txt)</button>
-          <button id="briefNext10" type="button">All planned briefs (.txt)</button>
+          <button id="all" type="button">Everything</button>
+          <button id="expRwSingle" type="button">This 10M rewrite</button>
+          <button id="expRwFiltered" type="button">Current 10M rewrites</button>
+          <button id="expRwOriginals" type="button">Our 10M scripts</button>
+          <button id="briefSingle" type="button">This edit brief</button>
+          <button id="briefNext10" type="button">All planned briefs</button>
           <button id="expJson" type="button">Library data (.json)</button>
+          <p>About</p>
+          <button type="button" id="specBtn">Series look and sound</button>
+          <button type="button" id="auditBtn">How reels were chosen</button>
+          <button type="button" id="keys">Keyboard shortcuts</button>
         </div>
       </div>
     </div>
   </header>
 
   <div class="workspace">
-    <button class="scrim" id="scrim" type="button" aria-label="Close library" tabindex="-1"></button>
-    <aside id="library" aria-label="Video library">
-      <div class="drawerTitle"><strong>Video library</strong><button class="square" id="dismiss" type="button" aria-label="Close video library"><i data-icon="close"></i></button></div>
+    <button class="scrim" id="scrim" type="button" aria-label="Close the list" tabindex="-1"></button>
+    <aside id="library" aria-label="Script list">
+      <div class="drawerTitle"><strong id="drawerName">Scripts</strong><button class="square" id="dismiss" type="button" aria-label="Close the list"><i data-icon="close"></i></button></div>
       <div class="browse-tools">
         <div class="search">
           <i data-icon="search"></i>
-          <input type="search" id="query" aria-label="Search by number, title, theme, speaker or line" placeholder="Search #num, title, theme or line…" autocomplete="off" spellcheck="false">
-          <kbd aria-hidden="true" title="Press / to jump to search">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
+          <input type="search" id="query" aria-label="Search by number, title, speaker or line" placeholder="Search a line, title or number" autocomplete="off" spellcheck="false">
+          <kbd aria-hidden="true" title="Press / to search">/</kbd><button id="clear" type="button" aria-label="Clear search" hidden><i data-icon="close"></i></button>
         </div>
-        <div class="view-switch" id="viewSwitch" role="group" aria-label="Script reading mode">
-          <button type="button" data-libmode="original" aria-pressed="true">Originals</button>
-          <button type="button" data-libmode="rewrite" aria-pressed="false"><i data-icon="sparkles"></i><span>10M Rewrites</span></button>
+        <div id="elsewhere" class="elsewhere" hidden></div>
+        <div class="view-switch" id="viewSwitch" role="group" aria-label="Which words to read">
+          <button type="button" data-libmode="original" aria-pressed="true">Original words</button>
+          <button type="button" data-libmode="rewrite" aria-pressed="false">10M rewrites</button>
         </div>
-        <div class="tabs" id="tabs" role="group" aria-label="Filter scripts and videos"></div>
-        <div class="facet-row">
-          <div class="format-seg" id="formatSeg" role="group" aria-label="Filter by format">
-            <button type="button" data-fmt="all" aria-pressed="true">All</button>
-            <button type="button" data-fmt="shayari" aria-pressed="false">Shayari</button>
-            <button type="button" data-fmt="talk" aria-pressed="false">Talks &amp; Stories</button>
-          </div>
-          <label class="batch-pick" id="batchPickWrap" title="Filter by curated batch or tier">
-            <span id="batchPickLabel">Batches</span><i data-icon="down"></i>
-            <select id="batchPick" aria-label="Filter by batch or collection"></select>
-          </label>
-        </div>
-        <div class="active-bar" id="activeBar" hidden>
-          <span id="activeSummary"></span>
-          <button type="button" id="clearFiltersBtn" class="clear-filters-btn">Clear</button>
-        </div>
-        <div class="browse-info">
+        <div class="tabs" id="tabs" role="group" aria-label="Filter the list"></div>
+        <div class="browse-info" id="browseInfo">
           <span id="count" role="status"></span>
           <div class="sort-wrap">
-            <button type="button" id="flipOrder" class="flip-btn" title="Flip between newest added and 01 → end">220→1</button>
-            <label class="sort"><i data-icon="sort"></i><span id="orderLabel">Newest added</span><i data-icon="down"></i>
-              <select id="order" aria-label="Sort scripts and videos">
+            <button type="button" id="filtersBtn" class="quiet" aria-expanded="false" aria-controls="filterPanel"><i data-icon="sliders"></i><span id="filtersLabel">Filters</span></button>
+            <label class="sort quiet"><i data-icon="sort"></i><span id="orderLabel">Newest added</span>
+              <select id="order" aria-label="Sort the list">
                 <option value="newest" selected>Newest added</option>
-                <option value="viral">10M Score (Best first)</option>
+                <option value="viral">10M score, best first</option>
                 <option value="edited">Recently edited</option>
-                <option value="default">Sequence (01 → end)</option>
+                <option value="default">In number order</option>
                 <option value="views">Most viewed</option>
                 <option value="likes">Most liked</option>
                 <option value="date">Newest upload</option>
@@ -104,120 +94,129 @@
             </label>
           </div>
         </div>
-      </div>
-      <div id="hiddenTools" class="hidden-tools" hidden>
-        <span id="hiddenNote">Hidden from main library</span>
-        <div class="hidden-actions">
-          <button type="button" id="copyHiddenList" class="mini-btn" title="Copy list of hidden videos">Copy list</button>
-          <button type="button" id="restoreAllBtn" class="mini-btn danger" title="Restore all hidden videos back to library">Restore all</button>
+        <div class="filter-panel" id="filterPanel" hidden>
+          <div class="format-seg" id="formatSeg" role="group" aria-label="Filter by format">
+            <button type="button" data-fmt="all" aria-pressed="true">All</button>
+            <button type="button" data-fmt="shayari" aria-pressed="false">Shayari</button>
+            <button type="button" data-fmt="talk" aria-pressed="false">Talks and stories</button>
+          </div>
+          <label class="batch-pick" id="batchPickWrap">
+            <span id="batchPickLabel">All batches</span><i data-icon="down"></i>
+            <select id="batchPick" aria-label="Filter by batch or collection"></select>
+          </label>
+        </div>
+        <div class="active-bar" id="activeBar" hidden>
+          <span id="activeSummary"></span>
+          <button type="button" id="clearFiltersBtn" class="quiet">Clear</button>
         </div>
       </div>
-      <nav id="list" aria-label="Video results"></nav>
+      <div id="hiddenTools" class="hidden-tools" hidden>
+        <span id="hiddenNote"></span>
+        <div class="hidden-actions">
+          <button type="button" id="copyHiddenList" class="mini-btn">Copy list</button>
+          <button type="button" id="restoreAllBtn" class="mini-btn">Restore all</button>
+        </div>
+      </div>
+      <button type="button" id="kanhaHome" class="home-row" hidden><i data-icon="music"></i><span><strong>Overview</strong><small>Progress, opening tune, fixed lines</small></span></button>
+      <nav id="list" aria-label="Scripts"></nav>
       <div id="noMatch" class="empty" hidden>
-        <i data-icon="search"></i><strong>No matching videos</strong><p>Try a different word or category.</p>
-        <button class="outline" type="button" id="reset">Show all videos</button>
+        <strong>Nothing here</strong><p>Try another word, or clear the filters.</p>
+        <button class="outline" type="button" id="reset">Show all</button>
       </div>
     </aside>
 
     <main id="reader" aria-label="Current script">
       <div class="navigation">
         <div class="navigation-left">
-          <button class="browse outline" id="browse" aria-controls="library" aria-expanded="false" type="button"><i data-icon="list"></i>Browse</button>
-          <button id="prev" type="button" class="square" aria-label="Previous video" title="Previous video (←)"><i data-icon="left"></i></button>
+          <button class="browse outline" id="browse" aria-controls="library" aria-expanded="false" type="button"><i data-icon="list"></i>List</button>
+          <button id="prev" type="button" class="square" aria-label="Previous script" title="Previous (←)"><i data-icon="left"></i></button>
           <span id="position" aria-live="polite"></span>
-          <button id="next" type="button" class="square" aria-label="Next video" title="Next video (→)"><i data-icon="right"></i></button>
+          <button id="next" type="button" class="square" aria-label="Next script" title="Next (→)"><i data-icon="right"></i></button>
         </div>
         <div class="nav-right">
-          <button type="button" id="toggleShot" class="check-chip shot-btn" aria-pressed="false" title="Mark video as shot"><span class="chk-box"></span>Shot</button>
-          <button type="button" id="toggleEdited" class="check-chip edit-btn" aria-pressed="false" title="Mark video as edited"><span class="chk-box"></span>Edited</button>
-          <button type="button" id="toggleHidden" class="check-chip hide-btn" aria-pressed="false" title="Hide video from library (H)"><i data-icon="eyeOff"></i><span>Hide</span></button>
-          <button type="button" id="focus" class="subtle" title="Practice / Teleprompter mode (F)" aria-pressed="false"><i data-icon="focus"></i><span>Practice</span></button>
+          <button type="button" id="toggleShot" class="check-chip shot-btn" aria-pressed="false" title="Mark as shot"><span class="chk-box" aria-hidden="true"></span>Shot</button>
+          <button type="button" id="toggleEdited" class="check-chip edit-btn" aria-pressed="false" title="Mark as edited"><span class="chk-box" aria-hidden="true"></span>Edited</button>
+          <button type="button" id="focus" class="outline" title="Large text for practice (F)" aria-pressed="false"><i data-icon="focus"></i><span>Practice</span></button>
         </div>
       </div>
-      <div id="scroll" tabindex="0" aria-label="Scrollable transcript">
+      <div id="scroll" tabindex="0" aria-label="Script">
         <article id="detail"></article>
         <div class="empty" id="emptyReader" hidden>
-          <i data-icon="book"></i><strong>No script selected</strong>
-          <button type="button" id="resetReader" class="outline">Show all videos</button>
+          <strong>No script selected</strong>
+          <button type="button" id="resetReader" class="outline">Show all</button>
         </div>
       </div>
+      <div class="verify-bar" id="verifyBar" role="group" aria-label="Your check of this script" hidden></div>
     </main>
   </div>
 
-  <!-- Series Spec Modal -->
   <dialog id="specDialog" aria-labelledby="specTitle">
-    <div class="dialogTitle"><h2 id="specTitle">HeeraPadam Series Design Tokens</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
-    <p class="dlg-lead">Derived directly from delivered episodes <b>01 Hatasha</b>, <b>02 (Prem)</b>, <b>02.2 (Radhe)</b>, <b>03 (Uska kya)</b>, and <b>04 (Hugs)</b>.</p>
+    <div class="dialogTitle"><h2 id="specTitle">Series look and sound</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <p class="dlg-lead">The current rules, from EDITING_RULES.md (29 December 2026).</p>
     <div class="token-grid" id="tokenGrid"></div>
     <div class="color-row" id="colorRow"></div>
   </dialog>
 
-  <!-- Selection Audit Modal -->
   <dialog id="auditDialog" aria-labelledby="auditTitle">
-    <div class="dialogTitle"><h2 id="auditTitle">Unified Library &amp; Selection Audit</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="dialogTitle"><h2 id="auditTitle">How reels were chosen</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
     <div class="audit-stats" id="auditStats"></div>
     <p class="dlg-lead" id="auditLead"></p>
     <div id="channelAuditWrap" hidden>
-      <h3 class="dlg-sub">@heerapadam Channel Intelligence (119 Shorts Audited)</h3>
+      <h3 class="dlg-sub">What works on @heerapadam (119 Shorts studied)</h3>
       <p class="dlg-lead" id="channelAuditRule"></p>
       <ul class="excl-list" id="channelWinnersList"></ul>
     </div>
-    <h3 class="dlg-sub">Excluded from Solo-Camera Batches (still browsable under Reels)</h3>
+    <h3 class="dlg-sub">Left out of the solo-camera batches (still in Reference reels)</h3>
     <ul class="excl-list" id="exclList"></ul>
   </dialog>
 
-  <!-- Sync & Share Modal -->
   <dialog id="syncDialog" aria-labelledby="syncTitle">
-    <div class="dialogTitle"><h2 id="syncTitle">Sync &amp; Share Changes</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
-    <div class="sync-status-card" id="syncStatusCard">
-      <div class="sync-status-row">
-        <span class="sync-dot" id="syncModalDot" aria-hidden="true"></span>
-        <strong id="syncStatusHeading">Checking live sync…</strong>
-      </div>
+    <div class="dialogTitle"><h2 id="syncTitle">Share and sync</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div class="sync-status-card">
+      <div class="sync-status-row"><span class="sync-dot" id="syncModalDot" aria-hidden="true"></span><strong id="syncStatusHeading">Checking…</strong></div>
       <p class="dlg-lead" id="syncStatusDesc"></p>
-      <div class="sync-row-actions">
-        <button type="button" id="syncNowBtn" class="outline"><i data-icon="repeat"></i>Sync now</button>
-      </div>
+      <div class="sync-row-actions"><button type="button" id="syncNowBtn" class="outline"><i data-icon="repeat"></i>Sync now</button></div>
     </div>
     <div class="audit-stats sync-stats" id="syncStats"></div>
-    <h3 class="dlg-sub">Send updates via WhatsApp or link</h3>
-    <p class="dlg-lead">Works anytime — even offline. Opening a shared link automatically applies hidden, shot, and edited updates on another device.</p>
+    <h3 class="dlg-sub">Send your marks to another device</h3>
+    <p class="dlg-lead">Opening the link on another device adds your verified, shot, edited and hidden marks there.</p>
     <div class="sync-actions">
-      <button type="button" id="copyWaShare" class="primary"><i data-icon="copy"></i>Copy WhatsApp summary &amp; link</button>
-      <button type="button" id="copySyncLink" class="outline"><i data-icon="link"></i>Copy sync link</button>
-      <button type="button" id="exportStateBtn" class="outline"><i data-icon="download"></i>Export state (.json)</button>
-      <label class="outline import-lbl" for="importStateInput"><i data-icon="sliders"></i>Import state (.json)<input type="file" id="importStateInput" accept="application/json,.json" hidden></label>
+      <button type="button" id="copyWaShare" class="primary"><i data-icon="copy"></i>Copy summary and link</button>
+      <button type="button" id="copySyncLink" class="outline"><i data-icon="link"></i>Copy link only</button>
+      <button type="button" id="exportStateBtn" class="outline"><i data-icon="download"></i>Save marks (.json)</button>
+      <label class="outline import-lbl" for="importStateInput">Load marks (.json)<input type="file" id="importStateInput" accept="application/json,.json" class="visually-hidden"></label>
     </div>
     <div id="syncHiddenWrap" hidden>
-      <h3 class="dlg-sub">Currently Hidden Videos (<span id="syncHiddenCount">0</span>)</h3>
+      <h3 class="dlg-sub">Hidden scripts (<span id="syncHiddenCount">0</span>)</h3>
       <ul class="excl-list sync-hidden-list" id="syncHiddenList"></ul>
     </div>
   </dialog>
 
-  <!-- Keyboard Shortcuts Modal -->
   <dialog id="help" aria-labelledby="keysTitle">
-    <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square close-dlg" aria-label="Close keyboard shortcuts"><i data-icon="close"></i></button></div>
+    <div class="dialogTitle"><h2 id="keysTitle">Keyboard shortcuts</h2><button type="button" class="square close-dlg" aria-label="Close"><i data-icon="close"></i></button></div>
     <dl>
-      <div><dt>Search videos</dt><dd><kbd>/</kbd></dd></div>
-      <div><dt>Previous or next video</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
-      <div><dt>Play / pause inline video</dt><dd><kbd>Space</kbd></dd></div>
-      <div><dt>Rewind 3 seconds (practice)</dt><dd><kbd>J</kbd></dd></div>
-      <div><dt>Toggle Loop / 0.75× slow speed</dt><dd><kbd>L</kbd> <kbd>S</kbd></dd></div>
-      <div><dt>Jump to Hook / B&amp;W Dip / Turn (Planned clips)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
-      <div><dt>Toggle Original / 10M Rewrite script</dt><dd><kbd>W</kbd></dd></div>
-      <div><dt>Hide or restore current video</dt><dd><kbd>H</kbd></dd></div>
-      <div><dt>Practice / Focus mode (pinned video + big script)</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Search</dt><dd><kbd>/</kbd></dd></div>
+      <div><dt>Previous or next script</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+      <div><dt>Mark an episode verified</dt><dd><kbd>V</kbd></dd></div>
+      <div><dt>Practice mode (large text)</dt><dd><kbd>F</kbd></dd></div>
+      <div><dt>Both scripts, देवनागरी or Roman</dt><dd><kbd>R</kbd></dd></div>
+      <div><dt>Smaller or larger text</dt><dd><kbd>−</kbd> <kbd>+</kbd></dd></div>
+      <div><dt>Day or night colours</dt><dd><kbd>D</kbd></dd></div>
+      <div><dt>Hide or restore</dt><dd><kbd>H</kbd></dd></div>
+      <div><dt>Original words or 10M rewrite</dt><dd><kbd>W</kbd></dd></div>
+      <div><dt>Play or pause the video</dt><dd><kbd>Space</kbd></dd></div>
+      <div><dt>Back 3 seconds, loop, slow</dt><dd><kbd>J</kbd> <kbd>L</kbd> <kbd>S</kbd></dd></div>
+      <div><dt>Jump to hook, dip or turn (planned reels)</dt><dd><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dd></div>
       <div><dt>Show or hide timestamps</dt><dd><kbd>T</kbd></dd></div>
-      <div><dt>Cycle script (Both / देवनागरी / Roman)</dt><dd><kbd>R</kbd></dd></div>
-      <div><dt>Change text size</dt><dd><kbd>−</kbd> <kbd>+</kbd></dd></div>
-      <div><dt>Keyboard shortcuts</dt><dd><kbd>?</kbd></dd></div>
-      <div><dt>Close or go back</dt><dd><kbd>Esc</kbd></dd></div>
+      <div><dt>Close, or leave practice mode</dt><dd><kbd>Esc</kbd></dd></div>
     </dl>
   </dialog>
 
   <div id="toast" role="status" hidden></div>
-  <noscript>Enable JavaScript to browse the videos and transcripts.</noscript>
+  <noscript>Turn on JavaScript to read the scripts.</noscript>
   <script src="library.js"></script>
+  <script src="kanha.js"></script>
+  <script src="kanha-audio.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

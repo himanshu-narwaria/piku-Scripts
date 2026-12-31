@@ -1,60 +1,74 @@
-# HeeraPadam Content Plan & Script Library
+# HeeraPadam script library
 
-Unified sequential catalog of **220** Hindi, Hinglish, and English scripts — **#01–#30** YouTube Shorts, **#31–#130** local H.264 + AAC Reels & clips, and **#131–#220** (**90** brand-new **HeeraPadam 10M Original Scripts**) — where EVERY entry (`#01`–`#220`) includes BOTH its untouched **Original** transcript AND a bespoke **10M Rewrite** engineered from `@heerapadam`'s 119-Short channel audit, plus **20 full production briefs** across **Batch 1** and **Batch 2**.
+One page to read, verify and practise every HeeraPadam script: 232 scripts in three sections.
 
-## Sequential numbering rule
+| Section | Numbers | What it holds |
+| --- | --- | --- |
+| **Kanha ki Duniya** | #221-#232 | The Radha-Krishna series, episodes 01-12. Read and verify them here. |
+| **Our scripts** | #131-#220 | 90 HeeraPadam 10M originals |
+| **Reference reels** | #01-#130 | 30 YouTube Shorts and 100 local reels, each with its original words and a 10M rewrite |
 
-- Every video/script has one permanent sequence number (`#01`–`#220`) that never changes.
-- All local video files live together inside one `videos/` folder named `<NN>_<id>.mp4` (`31_DcV1OHTNfOT.mp4` through `130_De9vTwLPk2-.mp4`).
-- **#131–#220** (`HP10M_01`–`HP10M_90`) are 90 brand-new HeeraPadam 10M Original solo-mic scripts with editorial covers (`thumbs/HP10M_*.jpg`).
-- Newly added videos/scripts always append at the next sequence number (`#221`, `#222`, …).
+A number never changes. New scripts are added at the next number (#233, #234, ...).
 
-## ★ 10M Rewrites Segment & Dual-Mode Reader
+## Open it
 
-- **Originals | 10M Rewrites View Switch:** Top segmented toggle cleanly separates **Original transcripts** from **10M Rewrites** (ranked best-first), eliminating duplicate `All` / `10M Rewrites` tabs.
-- **Combinable Facet Filters (`AND`):** Combine any **Scope chip** (`All`, `New 50` `#171–#220`, `10M Originals 90`, `Ref Reels 100`, `Shorts 30`, plus dynamic `Edited` / `Shot` / `Hidden`) with **Format** (`All` | `Shayari` | `Talks & Stories`) and **`Batches ▾`** (`Planned`, `Batch 1`, `Batch 2`, `Today's 22`, `S-Tier`). Active filters appear in a compact summary strip with 1-click **Clear**.
-- **Original | ★ 10M Rewrite toggle (`W`):** Available inside every single reel — compares **Hook Before → 10M Hook After**, **Why it hits 10M**, beat-tagged bilingual lines (`[HOOK]`, `[BUILD]`, `[B&W DIP]`, `[TURN]`, `[LOOP]`), and `1.063×` close-up / B&W Dip / Piano Turn / Accent highlight edit cues.
-- **Export 10M Rewrites:** One-click copy (`Copy 10M`) and `.txt` export for a single script, current results, or all 10M Originals.
+- **Best:** double-click `Open HeeraPadam Library.bat` in `00 Content Plan`. It opens the page at `http://127.0.0.1:4173`, where the YouTube Shorts play inside the page.
+- **Without the launcher:** open `HeeraPadam - Video References.html` with the `videos/` folder beside it. Everything works except YouTube Shorts playing inside the page.
 
-## Open the dashboard
+## Verify the Kanha episodes
 
-- **Best for practicing all 130 videos inline (including YouTube Shorts `#01`–`#30`):** double-click `Open HeeraPadam Library.bat` in `00 Content Plan\` (starts a local loopback server on `http://127.0.0.1:4173` so YouTube inline embeds play without `file://` Error 153 and local videos seek smoothly).
-- **Offline for local videos (`#31`–`#130`) & scripts:** open `HeeraPadam - Video References.html` directly (keep the `videos/` folder beside it), or open `piku-Scripts/index.html` with `library.js`, `styles.css`, `app.js`, and `thumbs/`.
+1. Open **Kanha ki Duniya**. The overview shows progress, the three opening tunes and the fixed lines.
+2. Open an episode that is ready and read it. The scripts are being rewritten as poems, one at a time; the ones marked "Old draft" have nothing to verify yet.
+3. Press **Verified** (`V`), or **Needs a change** and write what should change.
+4. When you're done, press **Copy my review** on the overview and send the text.
 
-- **Inline Practice Layout:** Video stays pinned beside the scrollable script on desktop (and can be pinned to top on mobile via **Pin**). Clicking the video poster, **Play inline**, or any transcript timestamp plays and jumps inline — never opening a new tab.
-- **Practice Controls:** Built-in **Play/Pause**, **−3s** rewind, **0.75×** slow speed, **Loop**, and live active-line highlighting.
-- **Planned / Batch 1 / Batch 2** tabs filter directly to each curated 10-clip production lineup with cue jump buttons, Why It Works notes, and Remotion/Premiere breakdowns (while preserving each video's permanent `#01`–`#130` sequence number).
-- **Reels** tab shows all 100 local videos (`#31`–`#130`) with local `<video>` playback (falling back to `../videos/` and inline Instagram embed or local poster card if hosted without local MP4s), clickable timestamp seeking, and **Both / देवनागरी / Roman** transcript switching.
-- **Newest-First & Latest Tab:** Opens sorted **Newest added (`130 → 01`)** by default with a **Latest** tab (`#109`–`#130`), a one-click **`130→1` / `1→130`** flip button, and a **Recently edited** sort option.
-- **Hide / Restore & Live Sync:** Any user can click **Hide** (`H`) on a video they don't want to use — it moves out of `All` / `Latest` / `Reels` / `Planned` into a dedicated **Hidden** tab (with an instant **Undo** toast and **Restore** controls). Hidden, **Shot**, and **Edited** status sync automatically across devices via `/api/state`, with a built-in **Share** dialog for one-tap WhatsApp summary + `?sync=` links and JSON export/import.
-- **Shot / Edited** chips save your production progress (with timestamps) and sync automatically; click the header **shot** / **edited** / **hidden** counters (or dynamic tabs) to jump straight to those clips.
+## Where marks are kept
 
-## Enable Live Cross-Device Sync on Vercel
+Verified, shot, edited and hidden marks, notes and choices are saved in the browser you use. The launcher's page, the HTML file and the hosted site each keep their own.
 
-`/api/state` automatically syncs Hidden, Shot, and Edited state across every user and device (including the offline standalone HTML via CORS) as soon as one storage backend is connected in **Vercel → Project Settings**:
+- **To move them:** Menu > Share and sync > copy the link, or save and load the `.json` file.
+- **To sync them by themselves:** connect storage to the Vercel project (Storage > Create Database > Upstash Redis), then redeploy. A private GitHub Gist also works, with `SYNC_GIST_ID` and `SYNC_GIST_TOKEN` as environment variables.
 
-1. **Fastest (1-click, free):** In Vercel Dashboard → **Storage** → **Create Database** → **Upstash Redis** → connect to `piku-scripts` (injects `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN` or `KV_REST_API_*` automatically) and redeploy.
-2. **Alternative (Private GitHub Gist):** Add `SYNC_GIST_ID` and a gist-only `SYNC_GIST_TOKEN` in **Vercel → Environment Variables** and redeploy.
+## Change the scripts
 
-Until cloud storage is connected, the app runs seamlessly in **Local + Share Link** mode (`Copy WhatsApp summary & link`).
-- **Series Spec** and **Selection Audit** dialogs summarize HeeraPadam's design tokens and batch selection notes.
-- **Practice mode (`F`)** hides chrome and enlarges the transcript as a clean teleprompter while keeping the inline video pinned beside it.
+The Kanha episodes come from `Radha-Krishna Scripts/05_SCRIPTS_batch1.md`. Edit that file, then run this in `00 Content Plan`:
 
-## Keyboard shortcuts
+```
+node tools/build_dashboard.js
+```
+
+It rebuilds `kanha.js`, `kanha-audio.js` and `HeeraPadam - Video References.html`. It stops with a message if the Hindi and Roman lines don't match, if a duration or word count is wrong, or if a poem isn't in couplets.
+
+A rewritten episode carries a line like `- **Form:** poem, version 2 (2026-12-31 17:55)`. Marks made before that time no longer count, so give each rewrite a new time.
+
+Run the command after any change to the page's own files too.
+
+| File | What it is |
+| --- | --- |
+| `library.js` | Scripts #01-#220 |
+| `kanha.js` | Scripts #221-#232, built from the document above |
+| `kanha-audio.js` | The three tune previews. **Licensed music: never commit or host it** (it's in `.gitignore`). Without it, the page says the tunes play only on the computer that has them. |
+| `app.js`, `styles.css`, `index.html` | The page |
+| `api/state.js` | Sync, once storage is connected |
+| `thumbs/` | Covers |
+
+Videos live in `../videos/` as `<NN>_<id>.mp4`.
+
+## Keyboard
 
 | Key | Action |
 | --- | --- |
 | `/` | Search |
-| `←` or `→` | Previous or next video |
-| `Space` | Play / pause inline video |
-| `J` | Rewind 3 seconds (practice) |
-| `S` / `L` | Toggle 0.75× slow speed / Loop |
-| `1`, `2`, `3` | Jump to Hook / B&W Dip / Turn (Next 10) |
-| `W` | Toggle Original / 10M Rewrite script |
-| `H` | Hide or restore current video |
-| `F` | Toggle Practice mode (pinned video + big script) |
-| `T` | Toggle timestamps |
-| `R` | Cycle script (Both / देवनागरी / Roman) |
-| `−` or `+` | Change text size |
-| `?` | Show shortcuts |
-| `Esc` | Close active panel or exit Practice mode |
+| `←` `→` | Previous or next script |
+| `V` | Mark a Kanha episode verified |
+| `F` | Practice mode (large text) |
+| `R` | Both scripts, देवनागरी or Roman |
+| `−` `+` | Smaller or larger text |
+| `D` | Day or night colours |
+| `H` | Hide or restore |
+| `W` | Original words or 10M rewrite |
+| `Space` | Play or pause the video |
+| `J` `L` `S` | Back 3 seconds, loop, slow |
+| `1` `2` `3` | Jump to hook, dip or turn (planned reels) |
+| `T` | Show or hide timestamps |
+| `Esc` | Close, or leave practice mode |
