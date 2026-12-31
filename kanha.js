@@ -4,18 +4,28 @@ window.HEERA_KANHA = {
  "state_id": "KKD_SERIES",
  "welcome": [
   {
-   "r": "Aaiye, Kanha ki duniya mein chalein.",
-   "d": "आइए, कान्हा की दुनिया में चलें।"
+   "r": "Kanha ki duniya mein... swaagat hai.",
+   "d": "कान्हा की दुनिया में... स्वागत है।"
   }
  ],
  "outro": [
   {
-   "r": "Naam Kanha ka zara phir leejiye,",
-   "d": "नाम कान्हा का ज़रा फिर लीजिए,"
+   "r": "Thake hue ho kabhi, to yahaan chale aana.",
+   "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+   "subs": [
+    {
+     "r": "Thake hue ho kabhi,",
+     "d": "थके हुए हो कभी,"
+    },
+    {
+     "r": "to yahaan chale aana.",
+     "d": "तो यहाँ चले आना।"
+    }
+   ]
   },
   {
-   "r": "aur sunna ho to follow keejiye.",
-   "d": "और सुनना हो तो फ़ॉलो कीजिए।"
+   "r": "Follow kar lena.",
+   "d": "फ़ॉलो कर लेना।"
   }
  ],
  "themes": [
@@ -226,46 +236,56 @@ window.HEERA_KANHA = {
    "kind": "talk",
    "language": "Hindi",
    "ep": 1,
-   "title": "Thak gayi hoon",
-   "roman": "Thak gayi hoon",
+   "title": "Theek hoon main",
+   "roman": "Theek hoon main",
    "speaker": "Madhav se",
    "channel": "@heerapadam",
-   "seconds": 42,
+   "seconds": 57,
    "checked": "31 December 2026",
    "mood": "Comfort",
-   "who": "For the one everyone calls strong, and nobody asks",
+   "who": "For everyone who says \"theek hoon\" and isn't",
    "idea": "",
    "views": null,
    "likes": null,
    "keywords": "kanha ki duniya krishna radha episode 01 Madhav se Comfort",
    "poem": true,
-   "revised": 1798719900000,
+   "revised": 1798723860000,
    "hooks": {
     "A": {
      "type": "Viewer's wound",
-     "text": "Thak gayi hoon aaj, Madhav, thak gayi.",
+     "text": "Wo maa ka phone tha, poocha ki \"beta, kaisi hai?\"",
      "lines": [
       {
-       "r": "Thak gayi hoon aaj, Madhav, thak gayi.",
-       "d": "थक गई हूँ आज, माधव, थक गई।",
+       "r": "Wo maa ka phone tha, poocha ki \"beta, kaisi hai?\"",
+       "d": "वो माँ का फ़ोन था, पूछा कि \"बेटा, कैसी है?\"",
        "subs": [
         {
-         "r": "Thak gayi hoon aaj, Madhav,",
-         "d": "थक गई हूँ आज, माधव,"
+         "r": "Wo maa ka phone tha,",
+         "d": "वो माँ का फ़ोन था,"
         },
         {
-         "r": "thak gayi.",
-         "d": "थक गई।"
+         "r": "poocha ki \"beta, kaisi hai?\"",
+         "d": "पूछा कि \"बेटा, कैसी है?\""
         }
        ]
       },
       {
-       "r": "Muskuraahat dard mera dhak gayi.",
-       "d": "मुस्कुराहट दर्द मेरा ढक गई।"
+       "r": "Bhari thi aankh, magar keh diya ki theek hoon main.",
+       "d": "भरी थी आँख, मगर कह दिया कि ठीक हूँ मैं।",
+       "subs": [
+        {
+         "r": "Bhari thi aankh, magar",
+         "d": "भरी थी आँख, मगर"
+        },
+        {
+         "r": "keh diya ki theek hoon main.",
+         "d": "कह दिया कि ठीक हूँ मैं।"
+        }
+       ]
       }
      ],
-     "words": 77,
-     "seconds": 42.3
+     "words": 113,
+     "seconds": 56.6
     }
    },
    "beats": [
@@ -274,22 +294,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Thak gayi hoon aaj, Madhav, thak gayi.",
-       "d": "थक गई हूँ आज, माधव, थक गई।",
+       "r": "Wo maa ka phone tha, poocha ki \"beta, kaisi hai?\"",
+       "d": "वो माँ का फ़ोन था, पूछा कि \"बेटा, कैसी है?\"",
        "subs": [
         {
-         "r": "Thak gayi hoon aaj, Madhav,",
-         "d": "थक गई हूँ आज, माधव,"
+         "r": "Wo maa ka phone tha,",
+         "d": "वो माँ का फ़ोन था,"
         },
         {
-         "r": "thak gayi.",
-         "d": "थक गई।"
+         "r": "poocha ki \"beta, kaisi hai?\"",
+         "d": "पूछा कि \"बेटा, कैसी है?\""
         }
        ]
       },
       {
-       "r": "Muskuraahat dard mera dhak gayi.",
-       "d": "मुस्कुराहट दर्द मेरा ढक गई।"
+       "r": "Bhari thi aankh, magar keh diya ki theek hoon main.",
+       "d": "भरी थी आँख, मगर कह दिया कि ठीक हूँ मैं।",
+       "subs": [
+        {
+         "r": "Bhari thi aankh, magar",
+         "d": "भरी थी आँख, मगर"
+        },
+        {
+         "r": "keh diya ki theek hoon main.",
+         "d": "कह दिया कि ठीक हूँ मैं।"
+        }
+       ]
       }
      ]
     },
@@ -298,8 +328,8 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Aaiye, Kanha ki duniya mein chalein.",
-       "d": "आइए, कान्हा की दुनिया में चलें।"
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
       }
      ]
     },
@@ -308,30 +338,88 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Sabne poocha, \"kaam mera ho gaya?\"",
-       "d": "सबने पूछा, \"काम मेरा हो गया?\""
-      },
-      {
-       "r": "Ye na poocha, kaun bhookha so gaya.",
-       "d": "ये न पूछा, कौन भूखा सो गया।",
+       "r": "Wo boli, \"khaana bhi khaaya?\" Main hans padi, \"haan maa\",",
+       "d": "वो बोली, \"खाना भी खाया?\" मैं हँस पड़ी, \"हाँ माँ\",",
        "subs": [
         {
-         "r": "Ye na poocha,",
-         "d": "ये न पूछा,"
+         "r": "Wo boli, \"khaana bhi khaaya?\"",
+         "d": "वो बोली, \"खाना भी खाया?\""
         },
         {
-         "r": "kaun bhookha so gaya.",
-         "d": "कौन भूखा सो गया।"
+         "r": "Main hans padi, \"haan maa\",",
+         "d": "मैं हँस पड़ी, \"हाँ माँ\","
         }
        ]
       },
       {
-       "r": "Sab kahein, \"mazboot hai, roti nahi.\"",
-       "d": "सब कहें, \"मज़बूत है, रोती नहीं।\""
+       "r": "mere hi saamne thandi padi thi wo thaali.",
+       "d": "मेरे ही सामने ठंडी पड़ी थी वो थाली।",
+       "subs": [
+        {
+         "r": "mere hi saamne thandi",
+         "d": "मेरे ही सामने ठंडी"
+        },
+        {
+         "r": "padi thi wo thaali.",
+         "d": "पड़ी थी वो थाली।"
+        }
+       ]
       },
       {
-       "r": "Raat ko maaloom hai, soti nahi.",
-       "d": "रात को मालूम है, सोती नहीं।"
+       "r": "Wo ruk ke boli ki \"aawaaz thak gayi hai teri\",",
+       "d": "वो रुक के बोली कि \"आवाज़ थक गई है तेरी\",",
+       "subs": [
+        {
+         "r": "Wo ruk ke boli ki",
+         "d": "वो रुक के बोली कि"
+        },
+        {
+         "r": "\"aawaaz thak gayi hai teri\",",
+         "d": "\"आवाज़ थक गई है तेरी\","
+        }
+       ]
+      },
+      {
+       "r": "main boli, \"neend hai maa, tum bhi ab to so jaao.\"",
+       "d": "मैं बोली, \"नींद है माँ, तुम भी अब तो सो जाओ।\"",
+       "subs": [
+        {
+         "r": "main boli, \"neend hai maa,",
+         "d": "मैं बोली, \"नींद है माँ,"
+        },
+        {
+         "r": "tum bhi ab to so jaao.\"",
+         "d": "तुम भी अब तो सो जाओ।\""
+        }
+       ]
+      },
+      {
+       "r": "Wo so gayi, use sach mein laga ki theek hoon main,",
+       "d": "वो सो गई, उसे सच में लगा कि ठीक हूँ मैं,",
+       "subs": [
+        {
+         "r": "Wo so gayi, use sach mein",
+         "d": "वो सो गई, उसे सच में"
+        },
+        {
+         "r": "laga ki theek hoon main,",
+         "d": "लगा कि ठीक हूँ मैं,"
+        }
+       ]
+      },
+      {
+       "r": "magar ye baat kahaan tumse chhup saki, Madhav.",
+       "d": "मगर ये बात कहाँ तुमसे छुप सकी, माधव।",
+       "subs": [
+        {
+         "r": "magar ye baat kahaan",
+         "d": "मगर ये बात कहाँ"
+        },
+        {
+         "r": "tumse chhup saki, Madhav.",
+         "d": "तुमसे छुप सकी, माधव।"
+        }
+       ]
       },
       {
        "pause": "one full breath"
@@ -343,13 +431,33 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Tum Sudama ke liye rote rahe,",
-       "d": "तुम सुदामा के लिए रोते रहे,",
+       "r": "Chhupa rahe the Sudama bhi potli apni,",
+       "d": "छुपा रहे थे सुदामा भी पोटली अपनी,",
+       "subs": [
+        {
+         "r": "Chhupa rahe the",
+         "d": "छुपा रहे थे"
+        },
+        {
+         "r": "Sudama bhi potli apni,",
+         "d": "सुदामा भी पोटली अपनी,"
+        }
+       ],
        "turn": true
       },
       {
-       "r": "aansuon se unke pag dhote rahe.",
-       "d": "आँसुओं से उनके पग धोते रहे।"
+       "r": "tumhi ne hans ke bagal se wo kheench li thi na.",
+       "d": "तुम्हीं ने हँस के बग़ल से वो खींच ली थी ना।",
+       "subs": [
+        {
+         "r": "tumhi ne hans ke bagal se",
+         "d": "तुम्हीं ने हँस के बग़ल से"
+        },
+        {
+         "r": "wo kheench li thi na.",
+         "d": "वो खींच ली थी ना।"
+        }
+       ]
       }
      ]
     },
@@ -358,61 +466,30 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Main bhi chhaale paaon mein lekar khadi,",
-       "d": "मैं भी छाले पाँव में लेकर खड़ी,",
+       "r": "Meri hansi mein chhupi hai wo potli, dekho,",
+       "d": "मेरी हँसी में छुपी है वो पोटली, देखो,",
        "subs": [
         {
-         "r": "Main bhi chhaale paaon mein",
-         "d": "मैं भी छाले पाँव में"
+         "r": "Meri hansi mein chhupi hai",
+         "d": "मेरी हँसी में छुपी है"
         },
         {
-         "r": "lekar khadi,",
-         "d": "लेकर खड़ी,"
+         "r": "wo potli, dekho,",
+         "d": "वो पोटली, देखो,"
         }
        ]
       },
       {
-       "r": "kuch na maangoon, paas baitho do ghadi.",
-       "d": "कुछ न माँगूँ, पास बैठो दो घड़ी।",
+       "r": "tumhaare saamne keh doon ki thak gayi hoon main?",
+       "d": "तुम्हारे सामने कह दूँ कि थक गई हूँ मैं?",
        "subs": [
         {
-         "r": "kuch na maangoon,",
-         "d": "कुछ न माँगूँ,"
+         "r": "tumhaare saamne keh doon",
+         "d": "तुम्हारे सामने कह दूँ"
         },
         {
-         "r": "paas baitho do ghadi.",
-         "d": "पास बैठो दो घड़ी।"
-        }
-       ]
-      },
-      {
-       "pause": "one full breath"
-      },
-      {
-       "r": "Aah meri aaj agar tum tak gayi,",
-       "d": "आह मेरी आज अगर तुम तक गई,",
-       "subs": [
-        {
-         "r": "Aah meri aaj agar",
-         "d": "आह मेरी आज अगर"
-        },
-        {
-         "r": "tum tak gayi,",
-         "d": "तुम तक गई,"
-        }
-       ]
-      },
-      {
-       "r": "pooch lo bas, \"baawri, tu thak gayi?\"",
-       "d": "पूछ लो बस, \"बावरी, तू थक गई?\"",
-       "subs": [
-        {
-         "r": "pooch lo bas,",
-         "d": "पूछ लो बस,"
-        },
-        {
-         "r": "\"baawri, tu thak gayi?\"",
-         "d": "\"बावरी, तू थक गई?\""
+         "r": "ki thak gayi hoon main?",
+         "d": "कि थक गई हूँ मैं?"
         }
        ]
       },
@@ -426,127 +503,138 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Naam Kanha ka zara phir leejiye,",
-       "d": "नाम कान्हा का ज़रा फिर लीजिए,"
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
       },
       {
-       "r": "aur sunna ho to follow keejiye.",
-       "d": "और सुनना हो तो फ़ॉलो कीजिए।"
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
       }
      ]
     }
    ],
    "source": {
-    "kind": "ours, on a known image",
-    "lead": "The poem is our own. Its turn comes from Narottamdas's <a href=\"https://bharatdiscovery.org/india/सुदामाचरित\" target=\"_blank\" rel=\"noopener noreferrer\">Sudama Charit</a>.",
+    "kind": "ours, on a known scene",
+    "lead": "The poem is our own. Its turn is Sudama's bundle, <a href=\"https://vedabase.io/en/library/sb/10/81/\" target=\"_blank\" rel=\"noopener noreferrer\">Bhagavat 10.81</a>.",
     "notes": [
-     "&quot;Paani paraat ko haath chhuyo nahin, nainan ke jal son pag dhoye.&quot; Krishna doesn't touch the water; he washes his friend's tired feet with his tears."
+     "Sudama is too ashamed to show the little he has brought, and Krishna takes the bundle himself.",
+     "That he had it tucked under his arm comes from the popular telling, not from the Bhagavat."
     ]
    },
    "review": "",
-   "turn": "&quot;Tum Sudama ke liye rote rahe.&quot; Until here she talks about her day; now she remembers that he once cried over a friend's tired feet.",
+   "turn": "&quot;Chhupa rahe the Sudama bhi potli apni.&quot; She has just hidden something from her mother. Now she remembers someone who couldn't hide from Krishna.",
    "onScreen": "",
-   "music": "Almost nothing under the first three couplets. Warm strings come in on &quot;Sudama&quot;, and everything stops before &quot;baawri&quot;.",
-   "performance": "She is talking to a friend at night, not reciting to a hall. Keep each couplet in one breath and let the rhyme land by itself. &quot;Kuch na maangoon&quot; is nearly a whisper. The last question is in his voice: soft, half a smile, as if someone finally noticed.",
+   "music": "One quiet instrument under the call. It opens up on &quot;Sudama&quot; and stops completely before &quot;ki thak gayi hoon main&quot;.",
+   "performance": "Play the call, don't recite it. Maa's lines are warm and slow. Her own answers are quick and a little too bright. After &quot;so jaao&quot; wait, as if the phone has just gone dark. The last line is slow, and it's a real question.",
    "phonetics": "",
    "publish": {
-    "cover": "Thak gayi hoon, Madhav",
-    "caption": "Sab kehte hain \"mazboot hai\". Aaj usse ek baar pooch lijiye: \"tu thak gayi?\"",
-    "source": "Sudama prasang: Narottamdas, Sudama Charit",
-    "pinned": "Narottamdas likhte hain, \"Paani paraat ko haath chhuyo nahin, nainan ke jal son pag dhoye.\" Krishna ne dost ke paaon paani se nahi, aansuon se dhoye the. Aap kisse poochna chaahenge, \"thak gayi?\"",
-    "youtube": "Thak gayi hoon, Madhav | Krishna kavita",
+    "cover": "Theek hoon main",
+    "caption": "Aakhri baar maa se jhooth mein \"theek hoon\" kab kaha tha?",
+    "source": "Sudama prasang: Shrimad Bhagavat 10.81",
+    "pinned": "Shrimad Bhagavat (10.81) mein Sudama sankoch ke maare apni potli dikha hi nahi paate, aur Krishna khud use le lete hain. Aap kiske saamne sach keh paate hain?",
+    "youtube": "Maa ka phone tha... Theek hoon main | Krishna kavita",
     "tags": "#heerapadam #kanhakiduniya #krishna #hindikavita"
    },
    "segments": [
     {
      "start": 0,
      "end": 0,
-     "text": "थक गई हूँ आज, माधव, थक गई।",
-     "roman": "Thak gayi hoon aaj, Madhav, thak gayi."
+     "text": "वो माँ का फ़ोन था, पूछा कि \"बेटा, कैसी है?\"",
+     "roman": "Wo maa ka phone tha, poocha ki \"beta, kaisi hai?\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "मुस्कुराहट दर्द मेरा ढक गई।",
-     "roman": "Muskuraahat dard mera dhak gayi."
+     "text": "भरी थी आँख, मगर कह दिया कि ठीक हूँ मैं।",
+     "roman": "Bhari thi aankh, magar keh diya ki theek hoon main."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "आइए, कान्हा की दुनिया में चलें।",
-     "roman": "Aaiye, Kanha ki duniya mein chalein."
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "सबने पूछा, \"काम मेरा हो गया?\"",
-     "roman": "Sabne poocha, \"kaam mera ho gaya?\""
+     "text": "वो बोली, \"खाना भी खाया?\" मैं हँस पड़ी, \"हाँ माँ\",",
+     "roman": "Wo boli, \"khaana bhi khaaya?\" Main hans padi, \"haan maa\","
     },
     {
      "start": 0,
      "end": 0,
-     "text": "ये न पूछा, कौन भूखा सो गया।",
-     "roman": "Ye na poocha, kaun bhookha so gaya."
+     "text": "मेरे ही सामने ठंडी पड़ी थी वो थाली।",
+     "roman": "mere hi saamne thandi padi thi wo thaali."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "सब कहें, \"मज़बूत है, रोती नहीं।\"",
-     "roman": "Sab kahein, \"mazboot hai, roti nahi.\""
+     "text": "वो रुक के बोली कि \"आवाज़ थक गई है तेरी\",",
+     "roman": "Wo ruk ke boli ki \"aawaaz thak gayi hai teri\","
     },
     {
      "start": 0,
      "end": 0,
-     "text": "रात को मालूम है, सोती नहीं।",
-     "roman": "Raat ko maaloom hai, soti nahi."
+     "text": "मैं बोली, \"नींद है माँ, तुम भी अब तो सो जाओ।\"",
+     "roman": "main boli, \"neend hai maa, tum bhi ab to so jaao.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तुम सुदामा के लिए रोते रहे,",
-     "roman": "Tum Sudama ke liye rote rahe,"
+     "text": "वो सो गई, उसे सच में लगा कि ठीक हूँ मैं,",
+     "roman": "Wo so gayi, use sach mein laga ki theek hoon main,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "आँसुओं से उनके पग धोते रहे।",
-     "roman": "aansuon se unke pag dhote rahe."
+     "text": "मगर ये बात कहाँ तुमसे छुप सकी, माधव।",
+     "roman": "magar ye baat kahaan tumse chhup saki, Madhav."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "मैं भी छाले पाँव में लेकर खड़ी,",
-     "roman": "Main bhi chhaale paaon mein lekar khadi,"
+     "text": "छुपा रहे थे सुदामा भी पोटली अपनी,",
+     "roman": "Chhupa rahe the Sudama bhi potli apni,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कुछ न माँगूँ, पास बैठो दो घड़ी।",
-     "roman": "kuch na maangoon, paas baitho do ghadi."
+     "text": "तुम्हीं ने हँस के बग़ल से वो खींच ली थी ना।",
+     "roman": "tumhi ne hans ke bagal se wo kheench li thi na."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "आह मेरी आज अगर तुम तक गई,",
-     "roman": "Aah meri aaj agar tum tak gayi,"
+     "text": "मेरी हँसी में छुपी है वो पोटली, देखो,",
+     "roman": "Meri hansi mein chhupi hai wo potli, dekho,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "पूछ लो बस, \"बावरी, तू थक गई?\"",
-     "roman": "pooch lo bas, \"baawri, tu thak gayi?\""
+     "text": "तुम्हारे सामने कह दूँ कि थक गई हूँ मैं?",
+     "roman": "tumhaare saamne keh doon ki thak gayi hoon main?"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "नाम कान्हा का ज़रा फिर लीजिए,",
-     "roman": "Naam Kanha ka zara phir leejiye,"
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "और सुनना हो तो फ़ॉलो कीजिए।",
-     "roman": "aur sunna ho to follow keejiye."
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
     }
    ]
   },
@@ -561,39 +649,52 @@ window.HEERA_KANHA = {
    "roman": "Do ungal",
    "speaker": "Maiya",
    "channel": "@heerapadam",
-   "seconds": 32,
+   "seconds": 49,
    "checked": "31 December 2026",
    "mood": "Vatsalya, joy and tears",
-   "who": "For anyone who has seen their mother tired",
+   "who": "For everyone whose mother always kept the smallest share",
    "idea": "",
    "views": null,
    "likes": null,
    "keywords": "kanha ki duniya krishna radha episode 02 Maiya Vatsalya, joy and tears",
-   "old": true,
+   "poem": true,
+   "revised": 1798723860000,
    "hooks": {
     "A": {
-     "type": "True fact",
-     "text": "Har rassi do ungal chhoti nikli.",
-     "lines": [
-      {
-       "r": "Har rassi do ungal chhoti nikli.",
-       "d": "हर रस्सी दो उँगल छोटी निकली।"
-      }
-     ],
-     "words": 56,
-     "seconds": 31.8
-    },
-    "B": {
      "type": "Scene",
-     "text": "Chhadi dekh kar Bhagwaan ro pade.",
+     "text": "Ghar mein har ik cheez chhoti thi hamesha do ungal,",
      "lines": [
       {
-       "r": "Chhadi dekh kar Bhagwaan ro pade.",
-       "d": "छड़ी देख कर भगवान रो पड़े।"
+       "r": "Ghar mein har ik cheez chhoti thi hamesha do ungal,",
+       "d": "घर में हर इक चीज़ छोटी थी हमेशा दो उँगल,",
+       "subs": [
+        {
+         "r": "Ghar mein har ik cheez",
+         "d": "घर में हर इक चीज़"
+        },
+        {
+         "r": "chhoti thi hamesha do ungal,",
+         "d": "छोटी थी हमेशा दो उँगल,"
+        }
+       ]
+      },
+      {
+       "r": "ek chaadar, chaar hum, aur maa ka hissa do ungal.",
+       "d": "एक चादर, चार हम, और माँ का हिस्सा दो उँगल।",
+       "subs": [
+        {
+         "r": "ek chaadar, chaar hum,",
+         "d": "एक चादर, चार हम,"
+        },
+        {
+         "r": "aur maa ka hissa do ungal.",
+         "d": "और माँ का हिस्सा दो उँगल।"
+        }
+       ]
       }
      ],
-     "words": 56,
-     "seconds": 31.8
+     "words": 96,
+     "seconds": 49.4
     }
    },
    "beats": [
@@ -602,877 +703,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Har rassi do ungal chhoti nikli.",
-       "d": "हर रस्सी दो उँगल छोटी निकली।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Lalla ne dahi ki matki phodi.",
-       "d": "लल्ला ने दही की मटकी फोड़ी।"
+       "r": "Ghar mein har ik cheez chhoti thi hamesha do ungal,",
+       "d": "घर में हर इक चीज़ छोटी थी हमेशा दो उँगल,",
+       "subs": [
+        {
+         "r": "Ghar mein har ik cheez",
+         "d": "घर में हर इक चीज़"
+        },
+        {
+         "r": "chhoti thi hamesha do ungal,",
+         "d": "छोटी थी हमेशा दो उँगल,"
+        }
+       ]
       },
       {
-       "r": "Pakde gaye... roye, kajal phail gaya.",
-       "d": "पकड़े गए... रोए, काजल फैल गया।"
-      },
-      {
-       "r": "Maiya baandhne lagin...",
-       "d": "मैया बाँधने लगीं..."
-      },
-      {
-       "r": "do ungal kam.",
-       "d": "दो उँगल कम।"
-      },
-      {
-       "r": "Aur jodi... phir kam.",
-       "d": "और जोड़ी... फिर कम।"
-      },
-      {
-       "pause": "hush 0.8 s"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Bhagavat mein likha hai,",
-       "d": "भागवत में लिखा है,"
-      },
-      {
-       "r": "Lalla ne Maiya ko dekha...",
-       "d": "लल्ला ने मैया को देखा...",
-       "turn": true
-      },
-      {
-       "r": "paseene mein bheegi, thaki hui.",
-       "d": "पसीने में भीगी, थकी हुई।"
-      },
-      {
-       "r": "Chupchaap bandh gaye.",
-       "d": "चुपचाप बँध गए।"
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Jisme saara brahmaand hai...",
-       "d": "जिसमें सारा ब्रह्मांड है..."
-      },
-      {
-       "r": "use maa ke paseene ne...",
-       "d": "उसे माँ के पसीने ने..."
-      },
-      {
-       "r": "baandh liya.",
-       "d": "बाँध लिया।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "text",
-    "lead": "Bhagavat 10.9: the smeared kajal (<a href=\"https://vedabase.io/en/library/sb/10/9/11/\" target=\"_blank\" rel=\"noopener noreferrer\">10.9.11</a>), the rope two fingers short (<a href=\"https://vedabase.io/en/library/sb/10/9/15/\" target=\"_blank\" rel=\"noopener noreferrer\">10.9.15</a>), and the turn, where he sees her sweat and tiredness and lets himself be tied (<a href=\"https://vedabase.io/en/library/sb/10/9/18/\" target=\"_blank\" rel=\"noopener noreferrer\">10.9.18</a>).",
-    "notes": []
-   },
-   "review": "",
-   "turn": "&quot;Lalla ne Maiya ko dekha...&quot;",
-   "onScreen": "",
-   "music": "Light, playful santoor for the mischief. It stops on &quot;phir kam&quot;, and a tender bansuri enters on the turn.",
-   "performance": "A smile up to &quot;phir kam&quot;. From &quot;Lalla ne Maiya ko dekha&quot;, slow right down. &quot;Baandh liya&quot; is nearly a whisper.",
-   "phonetics": "",
-   "publish": {
-    "cover": "Do ungal ka raaz",
-    "caption": "Damodar leela, Bhagavat 10.9. Aapne apni maa ko thaka hua kab dekha tha?",
-    "source": "Bhagavat 10.9.15-18",
-    "pinned": "Bhagavat 10.9.18: Maiya ka paseena aur thakaan dekh kar Krishna ne kripa se khud ko bandhne diya. Isi leela se unka naam Damodar pada.",
-    "youtube": "Har rassi do ungal chhoti kyun nikli? | Yashoda Krishna",
-    "tags": "#heerapadam #kanhakiduniya #yashoda #damodarleela #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "हर रस्सी दो उँगल छोटी निकली।",
-     "roman": "Har rassi do ungal chhoti nikli."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "लल्ला ने दही की मटकी फोड़ी।",
-     "roman": "Lalla ne dahi ki matki phodi."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पकड़े गए... रोए, काजल फैल गया।",
-     "roman": "Pakde gaye... roye, kajal phail gaya."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "मैया बाँधने लगीं...",
-     "roman": "Maiya baandhne lagin..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "दो उँगल कम।",
-     "roman": "do ungal kam."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "और जोड़ी... फिर कम।",
-     "roman": "Aur jodi... phir kam."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "भागवत में लिखा है,",
-     "roman": "Bhagavat mein likha hai,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "लल्ला ने मैया को देखा...",
-     "roman": "Lalla ne Maiya ko dekha..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पसीने में भीगी, थकी हुई।",
-     "roman": "paseene mein bheegi, thaki hui."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "चुपचाप बँध गए।",
-     "roman": "Chupchaap bandh gaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "जिसमें सारा ब्रह्मांड है...",
-     "roman": "Jisme saara brahmaand hai..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "उसे माँ के पसीने ने...",
-     "roman": "use maa ke paseene ne..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "बाँध लिया।",
-     "roman": "baandh liya."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 223,
-   "id": "KKD_03",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 3,
-   "title": "Ek line, phir chup",
-   "roman": "Ek line, phir chup",
-   "speaker": "Gita mein sach mein",
-   "channel": "@heerapadam",
-   "seconds": 32,
-   "checked": "31 December 2026",
-   "mood": "Friendship",
-   "who": "For anyone who needs to be heard before being corrected",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 03 Gita mein sach mein Friendship",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "True fact",
-     "text": "Gita, pehla adhyaay... Krishna sirf ek baar bole.",
-     "lines": [
-      {
-       "r": "Gita, pehla adhyaay...",
-       "d": "गीता, पहला अध्याय..."
-      },
-      {
-       "r": "Krishna sirf ek baar bole.",
-       "d": "कृष्ण सिर्फ़ एक बार बोले।"
-      }
-     ],
-     "words": 56,
-     "seconds": 31.8
-    },
-    "B": {
-     "type": "Scene",
-     "text": "Arjun ke haath se Gandiv phisal raha tha.",
-     "lines": [
-      {
-       "r": "Arjun ke haath se",
-       "d": "अर्जुन के हाथ से"
-      },
-      {
-       "r": "Gandiv phisal raha tha.",
-       "d": "गांडीव फिसल रहा था।"
-      }
-     ],
-     "words": 56,
-     "seconds": 31.8
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Gita, pehla adhyaay...",
-       "d": "गीता, पहला अध्याय..."
-      },
-      {
-       "r": "Krishna sirf ek baar bole.",
-       "d": "कृष्ण सिर्फ़ एक बार बोले।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "\"Partha, inhein dekho.\"",
-       "d": "\"पार्थ, इन्हें देखो।\""
-      },
-      {
-       "r": "Phir Arjun bolte rahe...",
-       "d": "फिर अर्जुन बोलते रहे..."
-      },
-      {
-       "r": "haath se Gandiv phisalne laga,",
-       "d": "हाथ से गांडीव फिसलने लगा,"
-      },
-      {
-       "r": "wo rath mein baith gaye.",
-       "d": "वो रथ में बैठ गए।"
-      },
-      {
-       "r": "Aur Krishna... bas sunte rahe.",
-       "d": "और कृष्ण... बस सुनते रहे।"
-      },
-      {
-       "pause": "hush 0.6 s"
-      },
-      {
-       "r": "Phir bole,",
-       "d": "फिर बोले,"
-      },
-      {
-       "r": "\"Ye tumhein shobha nahi deta.\"",
-       "d": "\"ये तुम्हें शोभा नहीं देता।\""
-      },
-      {
-       "r": "Arjun ne kaha, \"raah dikhaiye.\"",
-       "d": "अर्जुन ने कहा, \"राह दिखाइए।\""
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Tab... Krishna halke se muskuraaye.",
-       "d": "तब... कृष्ण हल्के से मुस्कुराए।",
-       "turn": true
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Pehle poora suna.",
-       "d": "पहले पूरा सुना।"
-      },
-      {
-       "r": "Phir sach kaha.",
-       "d": "फिर सच कहा।"
-      },
-      {
-       "r": "Aur muskuraakar samjhaaya.",
-       "d": "और मुस्कुराकर समझाया।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "text",
-    "lead": "",
-    "notes": [
-     "Krishna's only line in chapter 1: <a href=\"https://vedabase.io/en/library/bg/1/25/\" target=\"_blank\" rel=\"noopener noreferrer\">Gita 1.25</a>.",
-     "The Gandiva is slipping from his hand (<a href=\"https://vedabase.io/en/library/bg/1/29/\" target=\"_blank\" rel=\"noopener noreferrer\">1.29</a>), and he sits down in the chariot (<a href=\"https://vedabase.io/en/library/bg/1/46/\" target=\"_blank\" rel=\"noopener noreferrer\">1.46</a>).",
-     "&quot;This doesn't befit you&quot; (<a href=\"https://vedabase.io/en/library/bg/2/3/\" target=\"_blank\" rel=\"noopener noreferrer\">2.3</a>). Arjun asks to be taught (<a href=\"https://vedabase.io/en/library/bg/2/7/\" target=\"_blank\" rel=\"noopener noreferrer\">2.7</a>). Krishna speaks &quot;as if smiling&quot; (<a href=\"https://vedabase.io/en/library/bg/2/10/\" target=\"_blank\" rel=\"noopener noreferrer\">2.10</a>).",
-     "This replaces library #194. We keep the rebuke in, because leaving it out was the mistake in that script."
-    ]
-   },
-   "review": "",
-   "turn": "&quot;Tab... Krishna halke se muskuraaye.&quot;",
-   "onScreen": "",
-   "music": "A low, tense drone. It thins out under &quot;bas sunte rahe&quot;, and warmth (bansuri) comes in on the smile.",
-   "performance": "&quot;Ye tumhein shobha nahi deta&quot; is firm but never harsh. The three last lines are three separate breaths.",
-   "phonetics": "",
-   "publish": {
-    "cover": "Krishna chup kyun the?",
-    "caption": "Dost ho to aisa. Aapki baat aakhri baar poori kisne suni thi?",
-    "source": "Bhagavad Gita 1.25, 2.3, 2.10",
-    "pinned": "Pehle adhyaay mein Krishna ki ek hi line hai (1.25). Phir 2.3 mein wo Arjun ko tokte hain, 2.7 mein Arjun raah poochhte hain, aur 2.10 mein \"prahasann iva\", jaise muskuraate hue, samjhaana shuru karte hain.",
-    "youtube": "Gita ke pehle adhyaay mein Krishna sirf ek baar bole",
-    "tags": "#heerapadam #kanhakiduniya #bhagavadgita #arjun #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "गीता, पहला अध्याय...",
-     "roman": "Gita, pehla adhyaay..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कृष्ण सिर्फ़ एक बार बोले।",
-     "roman": "Krishna sirf ek baar bole."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"पार्थ, इन्हें देखो।\"",
-     "roman": "\"Partha, inhein dekho.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "फिर अर्जुन बोलते रहे...",
-     "roman": "Phir Arjun bolte rahe..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "हाथ से गांडीव फिसलने लगा,",
-     "roman": "haath se Gandiv phisalne laga,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "वो रथ में बैठ गए।",
-     "roman": "wo rath mein baith gaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "और कृष्ण... बस सुनते रहे।",
-     "roman": "Aur Krishna... bas sunte rahe."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "फिर बोले,",
-     "roman": "Phir bole,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"ये तुम्हें शोभा नहीं देता।\"",
-     "roman": "\"Ye tumhein shobha nahi deta.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "अर्जुन ने कहा, \"राह दिखाइए।\"",
-     "roman": "Arjun ne kaha, \"raah dikhaiye.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तब... कृष्ण हल्के से मुस्कुराए।",
-     "roman": "Tab... Krishna halke se muskuraaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पहले पूरा सुना।",
-     "roman": "Pehle poora suna."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "फिर सच कहा।",
-     "roman": "Phir sach kaha."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "और मुस्कुराकर समझाया।",
-     "roman": "Aur muskuraakar samjhaaya."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 224,
-   "id": "KKD_04",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 4,
-   "title": "Chori ki bansuri",
-   "roman": "Chori ki bansuri",
-   "speaker": "Shri Radha",
-   "channel": "@heerapadam",
-   "seconds": 30,
-   "checked": "31 December 2026",
-   "mood": "Play, romance",
-   "who": "For anyone who wants to be called by name, not as one of the crowd",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 04 Shri Radha Play, romance",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "Contradiction",
-     "text": "Krishna ki bansuri... Radha chura leti thin.",
-     "lines": [
-      {
-       "r": "Krishna ki bansuri...",
-       "d": "कृष्ण की बाँसुरी..."
-      },
-      {
-       "r": "Radha chura leti thin.",
-       "d": "राधा चुरा लेती थीं।"
-      }
-     ],
-     "words": 52,
-     "seconds": 30.1
-    },
-    "B": {
-     "type": "Scene",
-     "text": "Ek din Krishna ki bansuri gaayab thi.",
-     "lines": [
-      {
-       "r": "Ek din Krishna ki bansuri",
-       "d": "एक दिन कृष्ण की बाँसुरी"
-      },
-      {
-       "r": "gaayab thi.",
-       "d": "गायब थी।"
-      }
-     ],
-     "words": 52,
-     "seconds": 30.1
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Krishna ki bansuri...",
-       "d": "कृष्ण की बाँसुरी..."
-      },
-      {
-       "r": "Radha chura leti thin.",
-       "d": "राधा चुरा लेती थीं।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Braj mein ek katha hai.",
-       "d": "ब्रज में एक कथा है।"
-      },
-      {
-       "r": "Bansuri bajti,",
-       "d": "बाँसुरी बजती,"
-      },
-      {
-       "r": "to gaayein ruk jaatin,",
-       "d": "तो गायें रुक जातीं,"
-      },
-      {
-       "r": "saari gopiyaan daud padtin.",
-       "d": "सारी गोपियाँ दौड़ पड़तीं।"
-      },
-      {
-       "r": "Par Radha... use chhupa detin.",
-       "d": "पर राधा... उसे छुपा देतीं।"
-      },
-      {
-       "pause": "hush 0.6 s, the flute in the music stops"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Bansuri to sabko bulaati thi.",
-       "d": "बाँसुरी तो सबको बुलाती थी।"
-      },
-      {
-       "r": "Shaayad wo chaahti thin,",
-       "d": "शायद वो चाहती थीं,"
-      },
-      {
-       "r": "Kanha unhe naam se bulaayein.",
-       "d": "कान्हा उन्हें नाम से बुलाएँ।",
-       "turn": true
-      },
-      {
-       "r": "\"Radhe.\"",
-       "d": "\"राधे।\""
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Dhun sabke liye hoti hai...",
-       "d": "धुन सबके लिए होती है..."
-      },
-      {
-       "r": "naam sirf ek ke liye.",
-       "d": "नाम सिर्फ़ एक के लिए।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "folk",
-    "lead": "The stealing of the flute is a Braj lila, labelled &quot;Braj mein ek katha hai&quot;.",
-    "notes": [
-     "Her reason is <strong>our own telling</strong>, so the voice says &quot;shaayad&quot;.",
-     "The flute's call is text: in the Venu Geet (Bhagavat 10.21) the cows and the rivers stop for it.",
-     "Keep it as play. Never &quot;jalan&quot;."
-    ]
-   },
-   "review": "",
-   "turn": "&quot;Kanha unhe naam se bulaayein.&quot;",
-   "onScreen": "",
-   "music": "The bed is a playful solo flute, and <strong>it stops dead on &quot;chhupa detin&quot;</strong>: she has stolen it from the music too. Santoor alone carries the turn and the land. The flute only comes back with the theme in the outro.",
-   "performance": "Mischief in the scene. &quot;Radhe&quot; is said as something heard, not acted: soft, once.",
-   "phonetics": "",
-   "publish": {
-    "cover": "Bansuri kisne churaayi?",
-    "caption": "Braj ki ek chhoti si katha. Aapka naam kiske mooh se sabse achha lagta hai?",
-    "source": "Braj ki katha",
-    "pinned": "Bansuri chori Braj ki lok-katha hai, aur Radha ji ke mann ki ye baat hamaari kalpana hai. Bansuri sun kar gaayon ka ruk jaana Bhagavat 10.21 (Venu Geet) mein hai.",
-    "youtube": "Radha, Krishna ki bansuri kyun chura leti thin?",
-    "tags": "#heerapadam #kanhakiduniya #radhakrishna #bansuri #braj"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कृष्ण की बाँसुरी...",
-     "roman": "Krishna ki bansuri..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "राधा चुरा लेती थीं।",
-     "roman": "Radha chura leti thin."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "ब्रज में एक कथा है।",
-     "roman": "Braj mein ek katha hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "बाँसुरी बजती,",
-     "roman": "Bansuri bajti,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो गायें रुक जातीं,",
-     "roman": "to gaayein ruk jaatin,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "सारी गोपियाँ दौड़ पड़तीं।",
-     "roman": "saari gopiyaan daud padtin."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पर राधा... उसे छुपा देतीं।",
-     "roman": "Par Radha... use chhupa detin."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "बाँसुरी तो सबको बुलाती थी।",
-     "roman": "Bansuri to sabko bulaati thi."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "शायद वो चाहती थीं,",
-     "roman": "Shaayad wo chaahti thin,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा उन्हें नाम से बुलाएँ।",
-     "roman": "Kanha unhe naam se bulaayein."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"राधे।\"",
-     "roman": "\"Radhe.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "धुन सबके लिए होती है...",
-     "roman": "Dhun sabke liye hoti hai..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "नाम सिर्फ़ एक के लिए।",
-     "roman": "naam sirf ek ke liye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 225,
-   "id": "KKD_05",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 5,
-   "title": "Ghar yaad aata tha?",
-   "roman": "Ghar yaad aata tha?",
-   "speaker": "Madhav se",
-   "channel": "@heerapadam",
-   "seconds": 31,
-   "checked": "31 December 2026",
-   "mood": "Longing",
-   "who": "For everyone who lives away from home",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 05 Madhav se Longing",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "Viewer's wound",
-     "text": "Madhav, tumhein bhi ghar yaad aata tha?",
-     "lines": [
-      {
-       "r": "Madhav, tumhein bhi...",
-       "d": "माधव, तुम्हें भी..."
-      },
-      {
-       "r": "ghar yaad aata tha?",
-       "d": "घर याद आता था?"
-      }
-     ],
-     "words": 54,
-     "seconds": 31
-    },
-    "B": {
-     "type": "Contradiction",
-     "text": "Sone ki nagri... phir bhi ghar yaad aaya.",
-     "lines": [
-      {
-       "r": "Sone ki nagri...",
-       "d": "सोने की नगरी..."
-      },
-      {
-       "r": "phir bhi ghar yaad aaya.",
-       "d": "फिर भी घर याद आया।"
-      }
-     ],
-     "words": 55,
-     "seconds": 31.4
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Madhav, tumhein bhi...",
-       "d": "माधव, तुम्हें भी..."
-      },
-      {
-       "r": "ghar yaad aata tha?",
-       "d": "घर याद आता था?"
-      },
-      {
-       "pause": "one full breath"
+       "r": "ek chaadar, chaar hum, aur maa ka hissa do ungal.",
+       "d": "एक चादर, चार हम, और माँ का हिस्सा दो उँगल।",
+       "subs": [
+        {
+         "r": "ek chaadar, chaar hum,",
+         "d": "एक चादर, चार हम,"
+        },
+        {
+         "r": "aur maa ka hissa do ungal.",
+         "d": "और माँ का हिस्सा दो उँगल।"
+        }
+       ]
       }
      ]
     },
@@ -1491,15 +747,39 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Maa poochti hai, \"theek ho?\"",
-       "d": "माँ पूछती है, \"ठीक हो?\""
+       "r": "Rotiyaan kam hon to keh deti thi, \"mera vrat hai aaj\",",
+       "d": "रोटियाँ कम हों तो कह देती थी, \"मेरा व्रत है आज\",",
+       "subs": [
+        {
+         "r": "Rotiyaan kam hon",
+         "d": "रोटियाँ कम हों"
+        },
+        {
+         "r": "to keh deti thi,",
+         "d": "तो कह देती थी,"
+        },
+        {
+         "r": "\"mera vrat hai aaj\",",
+         "d": "\"मेरा व्रत है आज\","
+        }
+       ]
       },
       {
-       "r": "Main kehti hoon, \"haan.\"",
-       "d": "मैं कहती हूँ, \"हाँ।\""
+       "r": "pet sabka bhar hi jaata, maa ka ghatta do ungal.",
+       "d": "पेट सबका भर ही जाता, माँ का घटता दो उँगल।",
+       "subs": [
+        {
+         "r": "pet sabka bhar hi jaata,",
+         "d": "पेट सबका भर ही जाता,"
+        },
+        {
+         "r": "maa ka ghatta do ungal.",
+         "d": "माँ का घटता दो उँगल।"
+        }
+       ]
       },
       {
-       "pause": "hush 0.6 s"
+       "pause": "one full breath"
       }
      ]
     },
@@ -1508,16 +788,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Surdas likhte hain,",
-       "d": "सूरदास लिखते हैं,"
+       "r": "Maa Yashoda bhi Kanhaiya ko lagin jab baandhne,",
+       "d": "माँ यशोदा भी कन्हैया को लगीं जब बाँधने,",
+       "subs": [
+        {
+         "r": "Maa Yashoda bhi Kanhaiya ko",
+         "d": "माँ यशोदा भी कन्हैया को"
+        },
+        {
+         "r": "lagin jab baandhne,",
+         "d": "लगीं जब बाँधने,"
+        }
+       ]
       },
       {
-       "r": "Mathura sone ki nagri thi.",
-       "d": "मथुरा सोने की नगरी थी।"
-      },
-      {
-       "r": "Phir bhi tumne Udho se kaha,",
-       "d": "फिर भी तुमने ऊधो से कहा,"
+       "r": "har nayi rassi ka nikla chhor chhota do ungal.",
+       "d": "हर नई रस्सी का निकला छोर छोटा दो उँगल।",
+       "subs": [
+        {
+         "r": "har nayi rassi ka nikla",
+         "d": "हर नई रस्सी का निकला"
+        },
+        {
+         "r": "chhor chhota do ungal.",
+         "d": "छोर छोटा दो उँगल।"
+        }
+       ]
       }
      ]
     },
@@ -1526,17 +822,36 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "\"Mohi Braj bisrat naahin.\"",
-       "d": "\"मोहि ब्रज बिसरत नाहीं।\"",
+       "r": "Maa ke maathe par paseena dekh kar Lalla ruke,",
+       "d": "माँ के माथे पर पसीना देख कर लल्ला रुके,",
+       "subs": [
+        {
+         "r": "Maa ke maathe par paseena",
+         "d": "माँ के माथे पर पसीना"
+        },
+        {
+         "r": "dekh kar Lalla ruke,",
+         "d": "देख कर लल्ला रुके,"
+        }
+       ],
        "turn": true
       },
       {
-       "r": "Braj bhoolta hi nahi...",
-       "d": "ब्रज भूलता ही नहीं..."
+       "r": "aur khud hi bhar diya wo farq saara do ungal.",
+       "d": "और ख़ुद ही भर दिया वो फ़र्क़ सारा दो उँगल।",
+       "subs": [
+        {
+         "r": "aur khud hi bhar diya",
+         "d": "और ख़ुद ही भर दिया"
+        },
+        {
+         "r": "wo farq saara do ungal.",
+         "d": "वो फ़र्क़ सारा दो उँगल।"
+        }
+       ]
       },
       {
-       "r": "wo gaayein, wo kunjon ki chhaanv.",
-       "d": "वो गायें, वो कुंजों की छाँव।"
+       "pause": "one full breath"
       }
      ]
     },
@@ -1545,15 +860,35 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Aaj maa ko sach bataaungi...",
-       "d": "आज माँ को सच बताऊँगी..."
+       "r": "Hum bhi Lalla hain kisi maa ke, magar dekha nahi,",
+       "d": "हम भी लल्ला हैं किसी माँ के, मगर देखा नहीं,",
+       "subs": [
+        {
+         "r": "Hum bhi Lalla hain",
+         "d": "हम भी लल्ला हैं"
+        },
+        {
+         "r": "kisi maa ke, magar dekha nahi,",
+         "d": "किसी माँ के, मगर देखा नहीं,"
+        }
+       ]
       },
       {
-       "r": "haan, ghar yaad aata hai.",
-       "d": "हाँ, घर याद आता है।"
+       "r": "aaj maa ki or chaadar kheench dena do ungal.",
+       "d": "आज माँ की ओर चादर खींच देना दो उँगल।",
+       "subs": [
+        {
+         "r": "aaj maa ki or chaadar",
+         "d": "आज माँ की ओर चादर"
+        },
+        {
+         "r": "kheench dena do ungal.",
+         "d": "खींच देना दो उँगल।"
+        }
+       ]
       },
       {
-       "pause": "silence 0.7 s"
+       "pause": "silence"
       }
      ]
     },
@@ -1562,49 +897,57 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
       },
       {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
       }
      ]
     }
    ],
    "source": {
-    "kind": "poet",
-    "lead": "Surdas, &quot;Udho, mohi Braj bisrat naahin&quot;, Krishna's words to Uddhav about home. The same pad has the &quot;city of gold&quot;, the cows and calves, and the shade of the groves (<a href=\"https://archive.org/download/in.ernet.dli.2015.308895/2015.308895.Bhramar-Geetsar_djvu.txt\" target=\"_blank\" rel=\"noopener noreferrer\">printed edition, scanned text</a>).",
-    "notes": [
-     "It replaces the Kurukshetra scene from the plan, which answered a different question (&quot;do you remember us?&quot;). That one is now concept 35, for batch 2."
-    ]
+    "kind": "ours, on scripture",
+    "lead": "The poem is our own. The rope is from Bhagavat 10.9: two fingers short each time (<a href=\"https://vedabase.io/en/library/sb/10/9/15/\" target=\"_blank\" rel=\"noopener noreferrer\">10.9.15</a>), until he sees his mother's sweat and tiredness and lets himself be tied (<a href=\"https://vedabase.io/en/library/sb/10/9/18/\" target=\"_blank\" rel=\"noopener noreferrer\">10.9.18</a>).",
+    "notes": []
    },
    "review": "",
-   "turn": "&quot;Mohi Braj bisrat naahin.&quot;",
+   "turn": "&quot;Maa ke maathe par paseena dekh kar Lalla ruke.&quot; The rope never got longer. He saw her.",
    "onScreen": "",
-   "music": "Solo piano or soft bansuri, thin under the wound. It opens warmly on the turn and stays small under the land.",
-   "performance": "The &quot;haan&quot; to her mother is too quick: it's the small lie. The last &quot;haan&quot; is the true one, and slow.",
-   "phonetics": "&quot;bis-rat naa-heen&quot;.",
+   "music": "Soft and homely, a little warmth from the first line. It thins to almost nothing on &quot;mera vrat hai aaj&quot;, and lifts on &quot;Lalla ruke&quot;.",
+   "performance": "Tell it like a memory from home, with a small smile. &quot;Mera vrat hai aaj&quot; is said lightly, the way Maa said it; don't make it sad. &quot;Magar dekha nahi&quot; is where it hurts. The last line is a request, very gentle.",
+   "phonetics": "",
    "publish": {
-    "cover": "Ghar yaad aata hai?",
-    "caption": "Ghar se door rehne waalon ke liye. Ghar ki kaunsi cheez sabse zyaada yaad aati hai?",
-    "source": "Surdas, Sursagar",
-    "pinned": "Surdas: \"Udho, mohi Braj bisrat naahin.\" Krishna Udho se kehte hain: Mathura sone ki nagri hai, par Braj ki gaayein, bachhde aur kunjon ki chhaanv bhoolti hi nahi.",
-    "youtube": "Ghar se door ho? Krishna ko bhi Braj yaad aata tha",
-    "tags": "#heerapadam #kanhakiduniya #surdas #krishna #braj"
+    "cover": "Maa ka hissa: do ungal",
+    "caption": "Aaj raat maa ki or chaadar thodi si kheench dena. Aapki maa kya kehkar apna hissa chhod deti thin?",
+    "source": "Damodar leela: Shrimad Bhagavat 10.9",
+    "pinned": "Shrimad Bhagavat (10.9) mein Yashoda ki rassi har baar do ungal kam padti hai. Phir Krishna maa ki thakan dekhte hain, aur khud bandh jaate hain.",
+    "youtube": "Maa ka hissa... do ungal | Yashoda Krishna kavita",
+    "tags": "#heerapadam #kanhakiduniya #maa #yashoda"
    },
    "segments": [
     {
      "start": 0,
      "end": 0,
-     "text": "माधव, तुम्हें भी...",
-     "roman": "Madhav, tumhein bhi..."
+     "text": "घर में हर इक चीज़ छोटी थी हमेशा दो उँगल,",
+     "roman": "Ghar mein har ik cheez chhoti thi hamesha do ungal,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "घर याद आता था?",
-     "roman": "ghar yaad aata tha?"
+     "text": "एक चादर, चार हम, और माँ का हिस्सा दो उँगल।",
+     "roman": "ek chaadar, chaar hum, aur maa ka hissa do ungal."
     },
     {
      "start": 0,
@@ -1615,74 +958,1132 @@ window.HEERA_KANHA = {
     {
      "start": 0,
      "end": 0,
-     "text": "माँ पूछती है, \"ठीक हो?\"",
-     "roman": "Maa poochti hai, \"theek ho?\""
+     "text": "रोटियाँ कम हों तो कह देती थी, \"मेरा व्रत है आज\",",
+     "roman": "Rotiyaan kam hon to keh deti thi, \"mera vrat hai aaj\","
     },
     {
      "start": 0,
      "end": 0,
-     "text": "मैं कहती हूँ, \"हाँ।\"",
-     "roman": "Main kehti hoon, \"haan.\""
+     "text": "पेट सबका भर ही जाता, माँ का घटता दो उँगल।",
+     "roman": "pet sabka bhar hi jaata, maa ka ghatta do ungal."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "सूरदास लिखते हैं,",
-     "roman": "Surdas likhte hain,"
+     "text": "माँ यशोदा भी कन्हैया को लगीं जब बाँधने,",
+     "roman": "Maa Yashoda bhi Kanhaiya ko lagin jab baandhne,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "मथुरा सोने की नगरी थी।",
-     "roman": "Mathura sone ki nagri thi."
+     "text": "हर नई रस्सी का निकला छोर छोटा दो उँगल।",
+     "roman": "har nayi rassi ka nikla chhor chhota do ungal."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "फिर भी तुमने ऊधो से कहा,",
-     "roman": "Phir bhi tumne Udho se kaha,"
+     "text": "माँ के माथे पर पसीना देख कर लल्ला रुके,",
+     "roman": "Maa ke maathe par paseena dekh kar Lalla ruke,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "\"मोहि ब्रज बिसरत नाहीं।\"",
-     "roman": "\"Mohi Braj bisrat naahin.\""
+     "text": "और ख़ुद ही भर दिया वो फ़र्क़ सारा दो उँगल।",
+     "roman": "aur khud hi bhar diya wo farq saara do ungal."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "ब्रज भूलता ही नहीं...",
-     "roman": "Braj bhoolta hi nahi..."
+     "text": "हम भी लल्ला हैं किसी माँ के, मगर देखा नहीं,",
+     "roman": "Hum bhi Lalla hain kisi maa ke, magar dekha nahi,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "वो गायें, वो कुंजों की छाँव।",
-     "roman": "wo gaayein, wo kunjon ki chhaanv."
+     "text": "आज माँ की ओर चादर खींच देना दो उँगल।",
+     "roman": "aaj maa ki or chaadar kheench dena do ungal."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "आज माँ को सच बताऊँगी...",
-     "roman": "Aaj maa ko sach bataaungi..."
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "हाँ, घर याद आता है।",
-     "roman": "haan, ghar yaad aata hai."
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 223,
+   "id": "KKD_03",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 3,
+   "title": "Rath ruka raha",
+   "roman": "Rath ruka raha",
+   "speaker": "Gita mein sach mein",
+   "channel": "@heerapadam",
+   "seconds": 44,
+   "checked": "31 December 2026",
+   "mood": "Friendship",
+   "who": "For anyone who needed to be heard, and got advice",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 03 Gita mein sach mein Friendship",
+   "poem": true,
+   "revised": 1798723860000,
+   "hooks": {
+    "A": {
+     "type": "Viewer's wound",
+     "text": "Main ro padi to sab mujhe samjhaane lag gaye,",
+     "lines": [
+      {
+       "r": "Main ro padi to sab mujhe samjhaane lag gaye,",
+       "d": "मैं रो पड़ी तो सब मुझे समझाने लग गए,",
+       "subs": [
+        {
+         "r": "Main ro padi to sab mujhe",
+         "d": "मैं रो पड़ी तो सब मुझे"
+        },
+        {
+         "r": "samjhaane lag gaye,",
+         "d": "समझाने लग गए,"
+        }
+       ]
+      },
+      {
+       "r": "ik dost tha, wo paas raha, kuch nahi kaha.",
+       "d": "इक दोस्त था, वो पास रहा, कुछ नहीं कहा।",
+       "subs": [
+        {
+         "r": "ik dost tha, wo paas raha,",
+         "d": "इक दोस्त था, वो पास रहा,"
+        },
+        {
+         "r": "kuch nahi kaha.",
+         "d": "कुछ नहीं कहा।"
+        }
+       ]
+      }
+     ],
+     "words": 83,
+     "seconds": 43.8
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Main ro padi to sab mujhe samjhaane lag gaye,",
+       "d": "मैं रो पड़ी तो सब मुझे समझाने लग गए,",
+       "subs": [
+        {
+         "r": "Main ro padi to sab mujhe",
+         "d": "मैं रो पड़ी तो सब मुझे"
+        },
+        {
+         "r": "samjhaane lag gaye,",
+         "d": "समझाने लग गए,"
+        }
+       ]
+      },
+      {
+       "r": "ik dost tha, wo paas raha, kuch nahi kaha.",
+       "d": "इक दोस्त था, वो पास रहा, कुछ नहीं कहा।",
+       "subs": [
+        {
+         "r": "ik dost tha, wo paas raha,",
+         "d": "इक दोस्त था, वो पास रहा,"
+        },
+        {
+         "r": "kuch nahi kaha.",
+         "d": "कुछ नहीं कहा।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Arjun ke haath kaampe, dhanush chhootne laga,",
+       "d": "अर्जुन के हाथ काँपे, धनुष छूटने लगा,",
+       "subs": [
+        {
+         "r": "Arjun ke haath kaampe,",
+         "d": "अर्जुन के हाथ काँपे,"
+        },
+        {
+         "r": "dhanush chhootne laga,",
+         "d": "धनुष छूटने लगा,"
+        }
+       ]
+      },
+      {
+       "r": "senaayein dekhti rahin, aur rath ruka raha.",
+       "d": "सेनाएँ देखती रहीं, और रथ रुका रहा।",
+       "subs": [
+        {
+         "r": "senaayein dekhti rahin,",
+         "d": "सेनाएँ देखती रहीं,"
+        },
+        {
+         "r": "aur rath ruka raha.",
+         "d": "और रथ रुका रहा।"
+        }
+       ]
+      },
+      {
+       "r": "Arjun jo dil mein tha, use kehta chala gaya,",
+       "d": "अर्जुन जो दिल में था, उसे कहता चला गया,",
+       "subs": [
+        {
+         "r": "Arjun jo dil mein tha,",
+         "d": "अर्जुन जो दिल में था,"
+        },
+        {
+         "r": "use kehta chala gaya,",
+         "d": "उसे कहता चला गया,"
+        }
+       ]
+      },
+      {
+       "r": "Kanha ne poori baat suni, kuch nahi kaha.",
+       "d": "कान्हा ने पूरी बात सुनी, कुछ नहीं कहा।",
+       "subs": [
+        {
+         "r": "Kanha ne poori baat suni,",
+         "d": "कान्हा ने पूरी बात सुनी,"
+        },
+        {
+         "r": "kuch nahi kaha.",
+         "d": "कुछ नहीं कहा।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Geeta to baad mein kahi, pehle yahi kiya,",
+       "d": "गीता तो बाद में कही, पहले यही किया,",
+       "subs": [
+        {
+         "r": "Geeta to baad mein kahi,",
+         "d": "गीता तो बाद में कही,"
+        },
+        {
+         "r": "pehle yahi kiya,",
+         "d": "पहले यही किया,"
+        }
+       ],
+       "turn": true
+      },
+      {
+       "r": "ik dost ro raha tha, to rath rok kar suna.",
+       "d": "इक दोस्त रो रहा था, तो रथ रोक कर सुना।",
+       "subs": [
+        {
+         "r": "ik dost ro raha tha,",
+         "d": "इक दोस्त रो रहा था,"
+        },
+        {
+         "r": "to rath rok kar suna.",
+         "d": "तो रथ रोक कर सुना।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Koi jo roye, to use samjhaana baad mein,",
+       "d": "कोई जो रोए, तो उसे समझाना बाद में,",
+       "subs": [
+        {
+         "r": "Koi jo roye, to use",
+         "d": "कोई जो रोए, तो उसे"
+        },
+        {
+         "r": "samjhaana baad mein,",
+         "d": "समझाना बाद में,"
+        }
+       ]
+      },
+      {
+       "r": "bas rath ko rok lena, wahin paas baithna.",
+       "d": "बस रथ को रोक लेना, वहीं पास बैठना।",
+       "subs": [
+        {
+         "r": "bas rath ko rok lena,",
+         "d": "बस रथ को रोक लेना,"
+        },
+        {
+         "r": "wahin paas baithna.",
+         "d": "वहीं पास बैठना।"
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on scripture",
+    "lead": "The poem is our own. In the Gita the Gandiva slips from Arjun's hand (<a href=\"https://vedabase.io/en/library/bg/1/29/\" target=\"_blank\" rel=\"noopener noreferrer\">1.29</a>), he sits down in the chariot (<a href=\"https://vedabase.io/en/library/bg/1/46/\" target=\"_blank\" rel=\"noopener noreferrer\">1.46</a>), and his eyes are full of tears (<a href=\"https://vedabase.io/en/library/bg/2/1/\" target=\"_blank\" rel=\"noopener noreferrer\">2.1</a>).",
+    "notes": [
+     "From Arjun's first doubt to the end of chapter 1, Krishna says nothing. His teaching begins at <a href=\"https://vedabase.io/en/library/bg/2/11/\" target=\"_blank\" rel=\"noopener noreferrer\">2.11</a>.",
+     "Before that he does rebuke Arjun once (<a href=\"https://vedabase.io/en/library/bg/2/3/\" target=\"_blank\" rel=\"noopener noreferrer\">2.3</a>). The poem says he listened first, not that he never corrected him."
+    ]
+   },
+   "review": "",
+   "turn": "&quot;Geeta to baad mein kahi, pehle yahi kiya.&quot; The whole scene becomes one small thing anybody can do.",
+   "onScreen": "",
+   "music": "A low, wide note for the battlefield, very quiet. It stops on &quot;kuch nahi kaha&quot;, and warmth comes in on &quot;Geeta to baad mein kahi&quot;.",
+   "performance": "The first line is a little tired of everyone. Leave a real silence after &quot;kuch nahi kaha&quot;, both times. &quot;Rath ruka raha&quot; is said with wonder. The last couplet is advice from someone who has needed it.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Rath ruka raha",
+    "caption": "Us dost ko bhejiye jisne samjhaya nahi, bas paas baitha raha.",
+    "source": "Bhagavad Gita, adhyaay 1 aur 2",
+    "pinned": "Gita ke pehle adhyaay mein Arjun apna saara dukh kehte hain, aur Krishna sunte hain. Upadesh doosre adhyaay mein shuru hota hai. Aapki baat aakhri baar kisne poori suni thi?",
+    "youtube": "Geeta to baad mein kahi, pehle... | Krishna Arjun kavita",
+    "tags": "#heerapadam #kanhakiduniya #bhagavadgita #dosti"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं रो पड़ी तो सब मुझे समझाने लग गए,",
+     "roman": "Main ro padi to sab mujhe samjhaane lag gaye,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
+     "text": "इक दोस्त था, वो पास रहा, कुछ नहीं कहा।",
+     "roman": "ik dost tha, wo paas raha, kuch nahi kaha."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "अर्जुन के हाथ काँपे, धनुष छूटने लगा,",
+     "roman": "Arjun ke haath kaampe, dhanush chhootne laga,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "सेनाएँ देखती रहीं, और रथ रुका रहा।",
+     "roman": "senaayein dekhti rahin, aur rath ruka raha."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "अर्जुन जो दिल में था, उसे कहता चला गया,",
+     "roman": "Arjun jo dil mein tha, use kehta chala gaya,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा ने पूरी बात सुनी, कुछ नहीं कहा।",
+     "roman": "Kanha ne poori baat suni, kuch nahi kaha."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "गीता तो बाद में कही, पहले यही किया,",
+     "roman": "Geeta to baad mein kahi, pehle yahi kiya,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "इक दोस्त रो रहा था, तो रथ रोक कर सुना।",
+     "roman": "ik dost ro raha tha, to rath rok kar suna."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कोई जो रोए, तो उसे समझाना बाद में,",
+     "roman": "Koi jo roye, to use samjhaana baad mein,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "बस रथ को रोक लेना, वहीं पास बैठना।",
+     "roman": "bas rath ko rok lena, wahin paas baithna."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 224,
+   "id": "KKD_04",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 4,
+   "title": "Phone chhupa diya",
+   "roman": "Phone chhupa diya",
+   "speaker": "Shri Radha",
+   "channel": "@heerapadam",
+   "seconds": 40,
+   "checked": "31 December 2026",
+   "mood": "Play, romance",
+   "who": "For anyone sitting next to someone who is on their phone",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 04 Shri Radha Play, romance",
+   "poem": true,
+   "revised": 1798723860000,
+   "hooks": {
+    "A": {
+     "type": "Scene",
+     "text": "Phone uska chhupa diya maine,",
+     "lines": [
+      {
+       "r": "Phone uska chhupa diya maine,",
+       "d": "फ़ोन उसका छुपा दिया मैंने,"
+      },
+      {
+       "r": "baat karni thi, aur kya karti.",
+       "d": "बात करनी थी, और क्या करती।"
+      }
+     ],
+     "words": 73,
+     "seconds": 39.6
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Phone uska chhupa diya maine,",
+       "d": "फ़ोन उसका छुपा दिया मैंने,"
+      },
+      {
+       "r": "baat karni thi, aur kya karti.",
+       "d": "बात करनी थी, और क्या करती।"
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Paas baitha hua bhi wo gum tha,",
+       "d": "पास बैठा हुआ भी वो गुम था,",
+       "subs": [
+        {
+         "r": "Paas baitha hua bhi",
+         "d": "पास बैठा हुआ भी"
+        },
+        {
+         "r": "wo gum tha,",
+         "d": "वो गुम था,"
+        }
+       ]
+      },
+      {
+       "r": "saamne main thi, par dikhi hi nahi.",
+       "d": "सामने मैं थी, पर दिखी ही नहीं।",
+       "subs": [
+        {
+         "r": "saamne main thi,",
+         "d": "सामने मैं थी,"
+        },
+        {
+         "r": "par dikhi hi nahi.",
+         "d": "पर दिखी ही नहीं।"
+        }
+       ]
+      },
+      {
+       "pause": "a small breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Baansuri aise hi chhupaayi thi",
+       "d": "बाँसुरी ऐसे ही छुपाई थी"
+      },
+      {
+       "r": "ek din Radhika ne Kanha ki.",
+       "d": "एक दिन राधिका ने कान्हा की।"
+      },
+      {
+       "r": "Uski dhun to sabhi ki thi, lekin",
+       "d": "उसकी धुन तो सभी की थी, लेकिन",
+       "subs": [
+        {
+         "r": "Uski dhun to",
+         "d": "उसकी धुन तो"
+        },
+        {
+         "r": "sabhi ki thi, lekin",
+         "d": "सभी की थी, लेकिन"
+        }
+       ]
+      },
+      {
+       "r": "unko sunna tha sirf apna naam.",
+       "d": "उनको सुनना था सिर्फ़ अपना नाम।"
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Usne kab naam se pukaara tha,",
+       "d": "उसने कब नाम से पुकारा था,",
+       "turn": true
+      },
+      {
+       "r": "yaad karne pe bhi nahi aaya.",
+       "d": "याद करने पे भी नहीं आया।"
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Usne poocha, \"kahaan hai phone mera?\"",
+       "d": "उसने पूछा, \"कहाँ है फ़ोन मेरा?\""
+      },
+      {
+       "r": "Maine bola ki \"pehle naam mera.\"",
+       "d": "मैंने बोला कि \"पहले नाम मेरा।\""
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on a poet",
+    "lead": "The poem is our own. The hidden flute is <a href=\"https://archive.org/details/satasai00bihauoft\" target=\"_blank\" rel=\"noopener noreferrer\">Bihari's</a> couplet: &quot;Batras-laalach laal ki, murli dhari lukaai&quot;, she hid his flute, greedy for the joy of talking to him.",
+    "notes": [
+     "Bihari doesn't name her. That it was Shri Radha is Braj tradition.",
+     "Why she wanted her own name is our telling. Keep it as play and longing, never jealousy."
+    ]
+   },
+   "review": "",
+   "turn": "&quot;Usne kab naam se pukaara tha.&quot; The joke stops being a joke.",
+   "onScreen": "",
+   "music": "Light and playful at the start. It drops away under &quot;yaad karne pe bhi nahi aaya&quot;, and one flute note answers the last line.",
+   "performance": "Start with mischief. &quot;Dikhi hi nahi&quot; is quick, as if it doesn't matter. Slow right down on &quot;yaad karne pe bhi nahi aaya&quot;. The last line has the smile back, with wet eyes.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Phone chhupa diya",
+    "caption": "Unhe tag kijiye jo paas baith kar bhi phone mein hote hain.",
+    "source": "Bihari, Satsai: \"Batras-laalach laal ki, murli dhari lukaai\"",
+    "pinned": "Bihari ka doha hai: \"Batras-laalach laal ki, murli dhari lukaai.\" Yaani baatein karne ke laalach mein murli chhupa di. Aapko aakhri baar naam se kisne pukaara tha?",
+    "youtube": "Maine uska phone chhupa diya | Radha Krishna kavita",
+    "tags": "#heerapadam #kanhakiduniya #radhakrishna #pyaar"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ोन उसका छुपा दिया मैंने,",
+     "roman": "Phone uska chhupa diya maine,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "बात करनी थी, और क्या करती।",
+     "roman": "baat karni thi, aur kya karti."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "पास बैठा हुआ भी वो गुम था,",
+     "roman": "Paas baitha hua bhi wo gum tha,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "सामने मैं थी, पर दिखी ही नहीं।",
+     "roman": "saamne main thi, par dikhi hi nahi."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "बाँसुरी ऐसे ही छुपाई थी",
+     "roman": "Baansuri aise hi chhupaayi thi"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "एक दिन राधिका ने कान्हा की।",
+     "roman": "ek din Radhika ne Kanha ki."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "उसकी धुन तो सभी की थी, लेकिन",
+     "roman": "Uski dhun to sabhi ki thi, lekin"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "उनको सुनना था सिर्फ़ अपना नाम।",
+     "roman": "unko sunna tha sirf apna naam."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "उसने कब नाम से पुकारा था,",
+     "roman": "Usne kab naam se pukaara tha,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "याद करने पे भी नहीं आया।",
+     "roman": "yaad karne pe bhi nahi aaya."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "उसने पूछा, \"कहाँ है फ़ोन मेरा?\"",
+     "roman": "Usne poocha, \"kahaan hai phone mera?\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैंने बोला कि \"पहले नाम मेरा।\"",
+     "roman": "Maine bola ki \"pehle naam mera.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 225,
+   "id": "KKD_05",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 5,
+   "title": "Sthaayi pata",
+   "roman": "Sthaayi pata",
+   "speaker": "Madhav se",
+   "channel": "@heerapadam",
+   "seconds": 54,
+   "checked": "31 December 2026",
+   "mood": "Longing",
+   "who": "For everyone who left home for work and still writes its address",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 05 Madhav se Longing",
+   "poem": true,
+   "revised": 1798723860000,
+   "hooks": {
+    "A": {
+     "type": "Viewer's wound",
+     "text": "Har form mein sthaayi pata ab bhi wahi likhti hoon main,",
+     "lines": [
+      {
+       "r": "Har form mein sthaayi pata ab bhi wahi likhti hoon main,",
+       "d": "हर फ़ॉर्म में स्थायी पता अब भी वही लिखती हूँ मैं,",
+       "subs": [
+        {
+         "r": "Har form mein sthaayi pata",
+         "d": "हर फ़ॉर्म में स्थायी पता"
+        },
+        {
+         "r": "ab bhi wahi likhti hoon main,",
+         "d": "अब भी वही लिखती हूँ मैं,"
+        }
+       ]
+      },
+      {
+       "r": "jis ghar mein ab main saal mein do-chaar din rehti hoon bas.",
+       "d": "जिस घर में अब मैं साल में दो-चार दिन रहती हूँ बस।",
+       "subs": [
+        {
+         "r": "jis ghar mein ab main",
+         "d": "जिस घर में अब मैं"
+        },
+        {
+         "r": "saal mein do-chaar din",
+         "d": "साल में दो-चार दिन"
+        },
+        {
+         "r": "rehti hoon bas.",
+         "d": "रहती हूँ बस।"
+        }
+       ]
+      }
+     ],
+     "words": 107,
+     "seconds": 54
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Har form mein sthaayi pata ab bhi wahi likhti hoon main,",
+       "d": "हर फ़ॉर्म में स्थायी पता अब भी वही लिखती हूँ मैं,",
+       "subs": [
+        {
+         "r": "Har form mein sthaayi pata",
+         "d": "हर फ़ॉर्म में स्थायी पता"
+        },
+        {
+         "r": "ab bhi wahi likhti hoon main,",
+         "d": "अब भी वही लिखती हूँ मैं,"
+        }
+       ]
+      },
+      {
+       "r": "jis ghar mein ab main saal mein do-chaar din rehti hoon bas.",
+       "d": "जिस घर में अब मैं साल में दो-चार दिन रहती हूँ बस।",
+       "subs": [
+        {
+         "r": "jis ghar mein ab main",
+         "d": "जिस घर में अब मैं"
+        },
+        {
+         "r": "saal mein do-chaar din",
+         "d": "साल में दो-चार दिन"
+        },
+        {
+         "r": "rehti hoon bas.",
+         "d": "रहती हूँ बस।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Is sheher mein tankhwaah hai, kamra bhi hai, sab kuch to hai,",
+       "d": "इस शहर में तनख़्वाह है, कमरा भी है, सब कुछ तो है,",
+       "subs": [
+        {
+         "r": "Is sheher mein tankhwaah hai,",
+         "d": "इस शहर में तनख़्वाह है,"
+        },
+        {
+         "r": "kamra bhi hai,",
+         "d": "कमरा भी है,"
+        },
+        {
+         "r": "sab kuch to hai,",
+         "d": "सब कुछ तो है,"
+        }
+       ]
+      },
+      {
+       "r": "bas shaam ko koi nahi kehta ki \"beta, aa gayi?\"",
+       "d": "बस शाम को कोई नहीं कहता कि \"बेटा, आ गई?\"",
+       "subs": [
+        {
+         "r": "bas shaam ko koi nahi kehta",
+         "d": "बस शाम को कोई नहीं कहता"
+        },
+        {
+         "r": "ki \"beta, aa gayi?\"",
+         "d": "कि \"बेटा, आ गई?\""
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Mathura mein sone ke mahal the, raaj tha, darbaar tha,",
+       "d": "मथुरा में सोने के महल थे, राज था, दरबार था,",
+       "subs": [
+        {
+         "r": "Mathura mein sone ke mahal the,",
+         "d": "मथुरा में सोने के महल थे,"
+        },
+        {
+         "r": "raaj tha, darbaar tha,",
+         "d": "राज था, दरबार था,"
+        }
+       ]
+      },
+      {
+       "r": "Madhav, tumhein phir bhi wahaan Braj ki gali aati thi yaad.",
+       "d": "माधव, तुम्हें फिर भी वहाँ ब्रज की गली आती थी याद।",
+       "subs": [
+        {
+         "r": "Madhav, tumhein phir bhi wahaan",
+         "d": "माधव, तुम्हें फिर भी वहाँ"
+        },
+        {
+         "r": "Braj ki gali aati thi yaad.",
+         "d": "ब्रज की गली आती थी याद।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Udho se tumne keh diya tha, \"Braj bhula paata nahi\",",
+       "d": "ऊधो से तुमने कह दिया था, \"ब्रज भुला पाता नहीं\",",
+       "subs": [
+        {
+         "r": "Udho se tumne keh diya tha,",
+         "d": "ऊधो से तुमने कह दिया था,"
+        },
+        {
+         "r": "\"Braj bhula paata nahi\",",
+         "d": "\"ब्रज भुला पाता नहीं\","
+        }
+       ],
+       "turn": true
+      },
+      {
+       "r": "main sabse kehti hoon ki \"ab to sheher hi ghar hai mera.\"",
+       "d": "मैं सबसे कहती हूँ कि \"अब तो शहर ही घर है मेरा।\"",
+       "subs": [
+        {
+         "r": "main sabse kehti hoon",
+         "d": "मैं सबसे कहती हूँ"
+        },
+        {
+         "r": "ki \"ab to sheher hi",
+         "d": "कि \"अब तो शहर ही"
+        },
+        {
+         "r": "ghar hai mera.\"",
+         "d": "घर है मेरा।\""
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Ik form tumko bhi mile, sthaayi pata bharna pade,",
+       "d": "इक फ़ॉर्म तुमको भी मिले, स्थायी पता भरना पड़े,",
+       "subs": [
+        {
+         "r": "Ik form tumko bhi mile,",
+         "d": "इक फ़ॉर्म तुमको भी मिले,"
+        },
+        {
+         "r": "sthaayi pata bharna pade,",
+         "d": "स्थायी पता भरना पड़े,"
+        }
+       ]
+      },
+      {
+       "r": "Madhav, bataao, tum bhi to Braj hi likhoge na wahaan?",
+       "d": "माधव, बताओ, तुम भी तो ब्रज ही लिखोगे ना वहाँ?",
+       "subs": [
+        {
+         "r": "Madhav, bataao, tum bhi to",
+         "d": "माधव, बताओ, तुम भी तो"
+        },
+        {
+         "r": "Braj hi likhoge na wahaan?",
+         "d": "ब्रज ही लिखोगे ना वहाँ?"
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on a poet",
+    "lead": "The poem is our own. Surdas has Krishna tell Uddhav, &quot;Udho, mohi Braj bisrat naahin&quot;, from golden Mathura (<a href=\"https://archive.org/download/in.ernet.dli.2015.308895/2015.308895.Bhramar-Geetsar_djvu.txt\" target=\"_blank\" rel=\"noopener noreferrer\">printed edition, scanned text</a>).",
+    "notes": [
+     "The form is our own play. Braj itself says he never left it."
+    ]
+   },
+   "review": "",
+   "turn": "&quot;Udho se tumne keh diya tha, 'Braj bhula paata nahi'.&quot; He could say it. She can't.",
+   "onScreen": "",
+   "music": "A single slow instrument, like an evening in a rented room. A flute enters on &quot;Mathura&quot; and stays to the end.",
+   "performance": "Plain and matter-of-fact, like someone filling in a form. &quot;Beta, aa gayi?&quot; is in the mother's voice, and it needs a breath after it. &quot;Ab to sheher hi ghar hai mera&quot; is the lie. The last question is fond, almost teasing.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Sthaayi pata",
+    "caption": "Aapka sthaayi pata aaj bhi kaunsa sheher ya gaon hai? Comment mein likhiye.",
+    "source": "Surdas: \"Udho, mohi Braj bisrat naahin\"",
+    "pinned": "Surdas ke pad mein Krishna Udho se kehte hain, \"Udho, mohi Braj bisrat naahin.\" Sone ki Mathura mein bhi Braj nahi bhoolta. Aapko ghar ki kaunsi baat nahi bhoolti?",
+    "youtube": "Sthaayi pata | Ghar se door rehne waalon ke liye",
+    "tags": "#heerapadam #kanhakiduniya #ghar #krishna"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "हर फ़ॉर्म में स्थायी पता अब भी वही लिखती हूँ मैं,",
+     "roman": "Har form mein sthaayi pata ab bhi wahi likhti hoon main,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "जिस घर में अब मैं साल में दो-चार दिन रहती हूँ बस।",
+     "roman": "jis ghar mein ab main saal mein do-chaar din rehti hoon bas."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "इस शहर में तनख़्वाह है, कमरा भी है, सब कुछ तो है,",
+     "roman": "Is sheher mein tankhwaah hai, kamra bhi hai, sab kuch to hai,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "बस शाम को कोई नहीं कहता कि \"बेटा, आ गई?\"",
+     "roman": "bas shaam ko koi nahi kehta ki \"beta, aa gayi?\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मथुरा में सोने के महल थे, राज था, दरबार था,",
+     "roman": "Mathura mein sone ke mahal the, raaj tha, darbaar tha,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "माधव, तुम्हें फिर भी वहाँ ब्रज की गली आती थी याद।",
+     "roman": "Madhav, tumhein phir bhi wahaan Braj ki gali aati thi yaad."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "ऊधो से तुमने कह दिया था, \"ब्रज भुला पाता नहीं\",",
+     "roman": "Udho se tumne keh diya tha, \"Braj bhula paata nahi\","
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं सबसे कहती हूँ कि \"अब तो शहर ही घर है मेरा।\"",
+     "roman": "main sabse kehti hoon ki \"ab to sheher hi ghar hai mera.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "इक फ़ॉर्म तुमको भी मिले, स्थायी पता भरना पड़े,",
+     "roman": "Ik form tumko bhi mile, sthaayi pata bharna pade,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "माधव, बताओ, तुम भी तो ब्रज ही लिखोगे ना वहाँ?",
+     "roman": "Madhav, bataao, tum bhi to Braj hi likhoge na wahaan?"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
     }
    ]
   },
@@ -1697,841 +2098,52 @@ window.HEERA_KANHA = {
    "roman": "Ek naam",
    "speaker": "Shri Radha",
    "channel": "@heerapadam",
-   "seconds": 30,
+   "seconds": 52,
    "checked": "31 December 2026",
    "mood": "Reverence",
-   "who": "For the name you don't say aloud",
+   "who": "For everyone who types a name every day and never says it aloud",
    "idea": "",
    "views": null,
    "likes": null,
    "keywords": "kanha ki duniya krishna radha episode 06 Shri Radha Reverence",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "True fact, as the tradition tells it",
-     "text": "Shukdev ji ek naam nahi le paaye.",
-     "lines": [
-      {
-       "r": "Shukdev ji ek naam...",
-       "d": "शुकदेव जी एक नाम..."
-      },
-      {
-       "r": "nahi le paaye.",
-       "d": "नहीं ले पाए।"
-      }
-     ],
-     "words": 51,
-     "seconds": 29.7
-    },
-    "B": {
-     "type": "True fact",
-     "text": "Ek naam par Shukdev ji chup rahe.",
-     "lines": [
-      {
-       "r": "Ek naam par",
-       "d": "एक नाम पर"
-      },
-      {
-       "r": "Shukdev ji chup rahe.",
-       "d": "शुकदेव जी चुप रहे।"
-      }
-     ],
-     "words": 51,
-     "seconds": 29.7
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Shukdev ji ek naam...",
-       "d": "शुकदेव जी एक नाम..."
-      },
-      {
-       "r": "nahi le paaye.",
-       "d": "नहीं ले पाए।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Bhagavat mein Krishna ki katha sunaayi...",
-       "d": "भागवत में कृष्ण की कथा सुनाई..."
-      },
-      {
-       "r": "makhan, bansuri, raas.",
-       "d": "माखन, बाँसुरी, रास।"
-      },
-      {
-       "r": "Par ek naam par chup rahe.",
-       "d": "पर एक नाम पर चुप रहे।"
-      },
-      {
-       "pause": "hush 0.8 s"
-      },
-      {
-       "r": "Vrindavan ke kuch sant kehte hain,",
-       "d": "वृंदावन के कुछ संत कहते हैं,"
-      },
-      {
-       "r": "wo naam lete hi",
-       "d": "वो नाम लेते ही"
-      },
-      {
-       "r": "Shukdev ji sudh-budh kho dete.",
-       "d": "शुकदेव जी सुध-बुध खो देते।"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Isliye naam chhupa diya,",
-       "d": "इसलिए नाम छुपा दिया,"
-      },
-      {
-       "r": "ek shabd mein: \"anayaa-raadhito.\"",
-       "d": "एक शब्द में: \"अनयाराधितो।\"",
-       "turn": true
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Kuch naam saans mein rehte hain.",
-       "d": "कुछ नाम साँस में रहते हैं।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "tradition",
-    "lead": "Radha's name isn't spoken openly in the Bhagavat. One answer in the Vrindavan tradition is that Shukdev would have gone into a trance on saying it, and that her name is held inside &quot;anayaaraadhito&quot; (<a href=\"https://vedabase.io/en/library/sb/10/30/28/\" target=\"_blank\" rel=\"noopener noreferrer\">10.30.28</a>).",
-    "notes": [
-     "The trance story is widely told, but <a href=\"https://www.jiva.org/why-radha-is-not-mentioned-in-bhagavata-purana/\" target=\"_blank\" rel=\"noopener noreferrer\">Jiva Institute</a> says it knows of no source for it. So the voice says &quot;<strong>kuch</strong> sant&quot;.",
-     "Always lead with the tradition's answer. Never say &quot;Radha isn't in the Bhagavat&quot; in the voice."
-    ]
-   },
-   "review": "is the trance story fine with \"kuch sant kehte hain\"? The search named Sanatan Goswami's commentary on the Brihad Bhagavatamrita as its origin, but we couldn't open the passage.",
-   "turn": "&quot;ek shabd mein: 'anayaa-raadhito.'&quot;",
-   "onScreen": "In &quot;anayaa-<strong>raadh</strong>ito&quot; only the letters &quot;raadh&quot; turn gold. The viewer finds the name; nobody announces it.",
-   "music": "Almost bare tanpura. One santoor note on &quot;raadh&quot; is the whole change.",
-   "performance": "Never say the name &quot;Radha&quot;. Slow down on &quot;raadh&quot; and leave a breath after the word.",
-   "phonetics": "",
-   "publish": {
-    "cover": "Wo naam kiska tha?",
-    "caption": "Bhagavat ki sabse gehri chuppi. Kaunsa naam aap sirf dil mein lete hain?",
-    "source": "Bhagavat 10.30.28, Vrindavan ki parampara",
-    "pinned": "Bhagavat 10.30.28: \"anayaaraadhito noonam bhagavaan harir ishvarah\". Vrindavan ke sant \"aaraadhito\" mein Shri Radha ka naam sunte hain.",
-    "youtube": "Shukdev ji ek naam nahi le paaye | Krishna katha",
-    "tags": "#heerapadam #kanhakiduniya #bhagavatam #vrindavan #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "शुकदेव जी एक नाम...",
-     "roman": "Shukdev ji ek naam..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "नहीं ले पाए।",
-     "roman": "nahi le paaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "भागवत में कृष्ण की कथा सुनाई...",
-     "roman": "Bhagavat mein Krishna ki katha sunaayi..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "माखन, बाँसुरी, रास।",
-     "roman": "makhan, bansuri, raas."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पर एक नाम पर चुप रहे।",
-     "roman": "Par ek naam par chup rahe."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "वृंदावन के कुछ संत कहते हैं,",
-     "roman": "Vrindavan ke kuch sant kehte hain,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "वो नाम लेते ही",
-     "roman": "wo naam lete hi"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "शुकदेव जी सुध-बुध खो देते।",
-     "roman": "Shukdev ji sudh-budh kho dete."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "इसलिए नाम छुपा दिया,",
-     "roman": "Isliye naam chhupa diya,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "एक शब्द में: \"अनयाराधितो।\"",
-     "roman": "ek shabd mein: \"anayaa-raadhito.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कुछ नाम साँस में रहते हैं।",
-     "roman": "Kuch naam saans mein rehte hain."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 227,
-   "id": "KKD_07",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 7,
-   "title": "Mol liya tha",
-   "roman": "Mol liya tha",
-   "speaker": "Maiya",
-   "channel": "@heerapadam",
-   "seconds": 31,
-   "checked": "31 December 2026",
-   "mood": "Vatsalya, deep",
-   "who": "For anyone raised by someone who didn't give birth to them",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 07 Maiya Vatsalya, deep",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "Scene",
-     "text": "\"Maiya, Dauu kehta hai mujhe mol liya tha.\"",
-     "lines": [
-      {
-       "r": "\"Maiya, Dauu kehta hai...",
-       "d": "\"मैया, दाऊ कहता है..."
-      },
-      {
-       "r": "mujhe mol liya tha.\"",
-       "d": "मुझे मोल लिया था।\""
-      }
-     ],
-     "words": 55,
-     "seconds": 31.4
-    },
-    "B": {
-     "type": "Poet's line",
-     "text": "\"Maiya mohi Dauu bahut khijaayo.\"",
-     "lines": [
-      {
-       "r": "\"Maiya mohi Dauu bahut khijaayo.\"",
-       "d": "\"मैया मोहि दाऊ बहुत खिझायो।\""
-      }
-     ],
-     "words": 52,
-     "seconds": 30.1
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "\"Maiya, Dauu kehta hai...",
-       "d": "\"मैया, दाऊ कहता है..."
-      },
-      {
-       "r": "mujhe mol liya tha.\"",
-       "d": "मुझे मोल लिया था।\""
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Surdas likhte hain, Kanha rooth gaye.",
-       "d": "सूरदास लिखते हैं, कान्हा रूठ गए।"
-      },
-      {
-       "r": "\"Baba gore, tum bhi gori...",
-       "d": "\"बाबा गोरे, तुम भी गोरी..."
-      },
-      {
-       "r": "main saanwla kyun?\"",
-       "d": "मैं साँवला क्यों?\""
-      },
-      {
-       "r": "Maiya us gusse par reejh gayin.",
-       "d": "मैया उस ग़ुस्से पर रीझ गईं।"
-      },
-      {
-       "pause": "hush 0.8 s"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Gaayon ki kasam khaayi,",
-       "d": "गायों की क़सम खाई,"
-      },
-      {
-       "r": "\"Haun maata, tu poot.\"",
-       "d": "\"हौं माता, तू पूत।\"",
-       "turn": true
-      },
-      {
-       "r": "Main maa, tu beta.",
-       "d": "मैं माँ, तू बेटा।"
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Janm Devaki ne diya tha.",
-       "d": "जन्म देवकी ने दिया था।"
-      },
-      {
-       "r": "Par rone ko jo god mili...",
-       "d": "पर रोने को जो गोद मिली..."
-      },
-      {
-       "r": "wo Yashoda ki thi.",
-       "d": "वो यशोदा की थी।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "poet",
-    "lead": "Surdas, &quot;Maiya mohi Dauu bahut khijaayo&quot; (<a href=\"https://kksongs.pages.dev/posts/songsv2/maiyyamohindaubahuta\" target=\"_blank\" rel=\"noopener noreferrer\">text in Roman letters</a>). The pad has all of these: &quot;bought&quot;, &quot;Nand is fair, Yashoda is fair&quot;, Yashoda charmed by his angry words, and her oath by the cows, &quot;haun maata, tu poot&quot;.",
-    "notes": [
-     "We quote only that last half-line and put the rest in our own Hindi.",
-     "Devaki is never made smaller. No &quot;real mother&quot; comparison."
-    ]
-   },
-   "review": "",
-   "turn": "&quot;Haun maata, tu poot.&quot;",
-   "onScreen": "",
-   "music": "A light, childlike bansuri under the complaint. It stops in the hush, and one warm sustained chord comes in on the oath.",
-   "performance": "A storyteller's hint of the child's sulk, without a child's voice. The oath is the most serious line in the reel.",
-   "phonetics": "&quot;haun&quot; rhymes with a nasal &quot;au&quot;, and &quot;poot&quot; has a long &quot;oo&quot;.",
-   "publish": {
-    "cover": "Mujhe mol liya tha?",
-    "caption": "Surdas ka ek pad. Dauu yaani bade bhai Balram. Aapko rone ke liye kiski god mili?",
-    "source": "Surdas, Sursagar",
-    "pinned": "Surdas: \"Maiya mohi Dauu bahut khijaayo...\" Aur aakhir mein Yashoda ki kasam: \"Sur Shyam mohi godhan ki saun, haun maata tu poot.\" Unke liye jinhone humein paala.",
-    "youtube": "\"Mujhe mol liya tha?\" | Yashoda Krishna, Surdas ka pad",
-    "tags": "#heerapadam #kanhakiduniya #surdas #yashoda #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"मैया, दाऊ कहता है...",
-     "roman": "\"Maiya, Dauu kehta hai..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "मुझे मोल लिया था।\"",
-     "roman": "mujhe mol liya tha.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "सूरदास लिखते हैं, कान्हा रूठ गए।",
-     "roman": "Surdas likhte hain, Kanha rooth gaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"बाबा गोरे, तुम भी गोरी...",
-     "roman": "\"Baba gore, tum bhi gori..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "मैं साँवला क्यों?\"",
-     "roman": "main saanwla kyun?\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "मैया उस ग़ुस्से पर रीझ गईं।",
-     "roman": "Maiya us gusse par reejh gayin."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "गायों की क़सम खाई,",
-     "roman": "Gaayon ki kasam khaayi,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"हौं माता, तू पूत।\"",
-     "roman": "\"Haun maata, tu poot.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "मैं माँ, तू बेटा।",
-     "roman": "Main maa, tu beta."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "जन्म देवकी ने दिया था।",
-     "roman": "Janm Devaki ne diya tha."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "पर रोने को जो गोद मिली...",
-     "roman": "Par rone ko jo god mili..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "वो यशोदा की थी।",
-     "roman": "wo Yashoda ki thi."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 228,
-   "id": "KKD_08",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 8,
-   "title": "Sabse gupt baat",
-   "roman": "Sabse gupt baat",
-   "speaker": "Gita mein sach mein",
-   "channel": "@heerapadam",
-   "seconds": 30,
-   "checked": "31 December 2026",
-   "mood": "Love",
-   "who": "For the people we explain everything to, except that we love them",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 08 Gita mein sach mein Love",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "True fact",
-     "text": "Gita ki sabse gupt baat, aakhir mein kahi.",
-     "lines": [
-      {
-       "r": "Gita ki sabse gupt baat...",
-       "d": "गीता की सबसे गुप्त बात..."
-      },
-      {
-       "r": "aakhir mein kahi.",
-       "d": "आख़िर में कही।"
-      }
-     ],
-     "words": 52,
-     "seconds": 30.1
-    },
-    "B": {
-     "type": "True fact",
-     "text": "Krishna ne ek baat do baar kahi.",
-     "lines": [
-      {
-       "r": "Krishna ne ek baat",
-       "d": "कृष्ण ने एक बात"
-      },
-      {
-       "r": "do baar kahi.",
-       "d": "दो बार कही।"
-      }
-     ],
-     "words": 51,
-     "seconds": 29.7
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Gita ki sabse gupt baat...",
-       "d": "गीता की सबसे गुप्त बात..."
-      },
-      {
-       "r": "aakhir mein kahi.",
-       "d": "आख़िर में कही।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "SCENE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Atharah adhyaay... karm, gyaan, dhyaan.",
-       "d": "अठारह अध्याय... कर्म, ज्ञान, ध्यान।"
-      },
-      {
-       "r": "Phir Krishna bole,",
-       "d": "फिर कृष्ण बोले,"
-      },
-      {
-       "r": "\"Partha, ab sabse gupt baat suno.\"",
-       "d": "\"पार्थ, अब सबसे गुप्त बात सुनो।\""
-      },
-      {
-       "pause": "hush 0.8 s"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Aur wajah bataayi...",
-       "d": "और वजह बताई..."
-      },
-      {
-       "r": "\"Ishto 'si me dridham.\"",
-       "d": "\"इष्टोऽसि मे दृढम्।\""
-      },
-      {
-       "r": "Tum mujhe bahut pyaare ho.",
-       "d": "तुम मुझे बहुत प्यारे हो।",
-       "turn": true
-      },
-      {
-       "r": "Agle shlok mein phir yahi kaha.",
-       "d": "अगले श्लोक में फिर यही कहा।"
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Hum bhi sab samjha dete hain...",
-       "d": "हम भी सब समझा देते हैं..."
-      },
-      {
-       "r": "bas yahi kehna reh jaata hai.",
-       "d": "बस यही कहना रह जाता है।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "text",
-    "lead": "<a href=\"https://vedabase.io/en/library/bg/18/64/\" target=\"_blank\" rel=\"noopener noreferrer\">Gita 18.64</a>, &quot;sarva-guhyatamam... ishto 'si me dridham&quot;, and <a href=\"https://vedabase.io/en/library/bg/18/65/\" target=\"_blank\" rel=\"noopener noreferrer\">18.65</a>, &quot;...priyo 'si me&quot;.",
-    "notes": [
-     "&quot;You are dear to me&quot; is his <em>reason</em> for telling the secret (&quot;wajah bataayi&quot;). The teaching itself is &quot;keep your mind on me&quot; (18.65). The script never says that love is the whole secret.",
-     "He says it in both verses, in different words."
-    ]
-   },
-   "review": "",
-   "turn": "&quot;Tum mujhe bahut pyaare ho.&quot;",
-   "onScreen": "",
-   "music": "Steady and thoughtful, tanpura with a few piano notes. It stops in the hush and opens fully on the turn.",
-   "performance": "Build it like a big secret, then say the turn very simply.",
-   "phonetics": "&quot;ish-to-si may drid-ham&quot;.",
-   "publish": {
-    "cover": "Gita ka aakhri raaz",
-    "caption": "Gita 18.64-65. Aapne aakhri baar kisse kaha tha, \"tum mujhe pyaare ho\"?",
-    "source": "Bhagavad Gita 18.64-65",
-    "pinned": "Gita 18.64: \"ishto 'si me dridham\", tum mujhe bahut pyaare ho. 18.65: \"priyo 'si me\", tum mujhe priya ho. Do shlok, ek hi wajah.",
-    "youtube": "Krishna ne Gita ke aakhir mein do baar kya kaha?",
-    "tags": "#heerapadam #kanhakiduniya #bhagavadgita #arjun #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "गीता की सबसे गुप्त बात...",
-     "roman": "Gita ki sabse gupt baat..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "आख़िर में कही।",
-     "roman": "aakhir mein kahi."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "अठारह अध्याय... कर्म, ज्ञान, ध्यान।",
-     "roman": "Atharah adhyaay... karm, gyaan, dhyaan."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "फिर कृष्ण बोले,",
-     "roman": "Phir Krishna bole,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"पार्थ, अब सबसे गुप्त बात सुनो।\"",
-     "roman": "\"Partha, ab sabse gupt baat suno.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "और वजह बताई...",
-     "roman": "Aur wajah bataayi..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"इष्टोऽसि मे दृढम्।\"",
-     "roman": "\"Ishto 'si me dridham.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तुम मुझे बहुत प्यारे हो।",
-     "roman": "Tum mujhe bahut pyaare ho."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "अगले श्लोक में फिर यही कहा।",
-     "roman": "Agle shlok mein phir yahi kaha."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "हम भी सब समझा देते हैं...",
-     "roman": "Hum bhi sab samjha dete hain..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "बस यही कहना रह जाता है।",
-     "roman": "bas yahi kehna reh jaata hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 229,
-   "id": "KKD_09",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 9,
-   "title": "Nahi laute",
-   "roman": "Nahi laute",
-   "speaker": "Madhav se",
-   "channel": "@heerapadam",
-   "seconds": 29,
-   "checked": "31 December 2026",
-   "mood": "Longing, then comfort",
-   "who": "For anyone still waiting for someone",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 09 Madhav se Longing, then comfort",
-   "old": true,
+   "poem": true,
+   "revised": 1798727700000,
    "hooks": {
     "A": {
      "type": "Viewer's wound",
-     "text": "Madhav, tum bhi to nahi laute.",
+     "text": "Kal dost ne jo poochha, \"tera password kya?\"",
      "lines": [
       {
-       "r": "Madhav, tum bhi to nahi laute.",
-       "d": "माधव, तुम भी तो नहीं लौटे।"
-      }
-     ],
-     "words": 50,
-     "seconds": 29.3
-    },
-    "B": {
-     "type": "Viewer's wound",
-     "text": "Usne kaha tha, \"aaunga.\" Nahi aaya.",
-     "lines": [
-      {
-       "r": "Usne kaha tha, \"aaunga.\"",
-       "d": "उसने कहा था, \"आऊँगा।\""
+       "r": "Kal dost ne jo poochha, \"tera password kya?\"",
+       "d": "कल दोस्त ने जो पूछा, \"तेरा पासवर्ड क्या?\"",
+       "subs": [
+        {
+         "r": "Kal dost ne jo poochha,",
+         "d": "कल दोस्त ने जो पूछा,"
+        },
+        {
+         "r": "\"tera password kya?\"",
+         "d": "\"तेरा पासवर्ड क्या?\""
+        }
+       ]
       },
       {
-       "r": "Nahi aaya.",
-       "d": "नहीं आया।"
+       "r": "Main chup rahi, wo naam kisi ka hai, kya kahoon.",
+       "d": "मैं चुप रही, वो नाम किसी का है, क्या कहूँ।",
+       "subs": [
+        {
+         "r": "Main chup rahi, wo naam",
+         "d": "मैं चुप रही, वो नाम"
+        },
+        {
+         "r": "kisi ka hai, kya kahoon.",
+         "d": "किसी का है, क्या कहूँ।"
+        }
+       ]
       }
      ],
-     "words": 50,
-     "seconds": 29.3
+     "words": 102,
+     "seconds": 51.9
     }
    },
    "beats": [
@@ -2540,11 +2152,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Madhav, tum bhi to nahi laute.",
-       "d": "माधव, तुम भी तो नहीं लौटे।"
+       "r": "Kal dost ne jo poochha, \"tera password kya?\"",
+       "d": "कल दोस्त ने जो पूछा, \"तेरा पासवर्ड क्या?\"",
+       "subs": [
+        {
+         "r": "Kal dost ne jo poochha,",
+         "d": "कल दोस्त ने जो पूछा,"
+        },
+        {
+         "r": "\"tera password kya?\"",
+         "d": "\"तेरा पासवर्ड क्या?\""
+        }
+       ]
       },
       {
-       "pause": "one full breath"
+       "r": "Main chup rahi, wo naam kisi ka hai, kya kahoon.",
+       "d": "मैं चुप रही, वो नाम किसी का है, क्या कहूँ।",
+       "subs": [
+        {
+         "r": "Main chup rahi, wo naam",
+         "d": "मैं चुप रही, वो नाम"
+        },
+        {
+         "r": "kisi ka hai, kya kahoon.",
+         "d": "किसी का है, क्या कहूँ।"
+        }
+       ]
       }
      ]
     },
@@ -2563,23 +2196,63 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Wo bhi keh kar gaya tha,",
-       "d": "वो भी कह कर गया था,"
+       "r": "Din mein pachaas baar likha hai wo ek naam,",
+       "d": "दिन में पचास बार लिखा है वो एक नाम,",
+       "subs": [
+        {
+         "r": "Din mein pachaas baar",
+         "d": "दिन में पचास बार"
+        },
+        {
+         "r": "likha hai wo ek naam,",
+         "d": "लिखा है वो एक नाम,"
+        }
+       ]
       },
       {
-       "r": "\"jaldi aaunga.\"",
-       "d": "\"जल्दी आऊँगा।\""
+       "r": "par aaj tak zubaan pe aaya nahi kabhi.",
+       "d": "पर आज तक ज़ुबान पे आया नहीं कभी।",
+       "subs": [
+        {
+         "r": "par aaj tak zubaan pe",
+         "d": "पर आज तक ज़ुबान पे"
+        },
+        {
+         "r": "aaya nahi kabhi.",
+         "d": "आया नहीं कभी।"
+        }
+       ]
       },
       {
-       "r": "Aur main ab tak...",
-       "d": "और मैं अब तक..."
+       "r": "Likhti hoon naam, dikhte hain taare hi taare bas,",
+       "d": "लिखती हूँ नाम, दिखते हैं तारे ही तारे बस,",
+       "subs": [
+        {
+         "r": "Likhti hoon naam,",
+         "d": "लिखती हूँ नाम,"
+        },
+        {
+         "r": "dikhte hain taare hi taare bas,",
+         "d": "दिखते हैं तारे ही तारे बस,"
+        }
+       ]
       },
       {
-       "r": "darwaaza dekhti hoon.",
-       "d": "दरवाज़ा देखती हूँ।"
+       "r": "koi na jaan paaye ki peechhe hai kiska naam.",
+       "d": "कोई न जान पाए कि पीछे है किसका नाम।",
+       "subs": [
+        {
+         "r": "koi na jaan paaye",
+         "d": "कोई न जान पाए"
+        },
+        {
+         "r": "ki peechhe hai kiska naam.",
+         "d": "कि पीछे है किसका नाम।"
+        }
+       ]
       },
       {
-       "pause": "hush 0.6 s"
+       "pause": "one full breath"
       }
      ]
     },
@@ -2588,16 +2261,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Tumne bhi gopiyon ko kehlwaaya tha,",
-       "d": "तुमने भी गोपियों को कहलवाया था,"
+       "r": "Shukdev ji bhi ruk gaye the ek naam par,",
+       "d": "शुकदेव जी भी रुक गए थे एक नाम पर,",
+       "subs": [
+        {
+         "r": "Shukdev ji bhi ruk gaye the",
+         "d": "शुकदेव जी भी रुक गए थे"
+        },
+        {
+         "r": "ek naam par,",
+         "d": "एक नाम पर,"
+        }
+       ]
       },
       {
-       "r": "\"main aaunga.\"",
-       "d": "\"मैं आऊँगा।\""
-      },
-      {
-       "r": "Gopiyaan barson raah dekhti rahin.",
-       "d": "गोपियाँ बरसों राह देखती रहीं।"
+       "r": "poori katha sunaayi, wahi naam reh gaya.",
+       "d": "पूरी कथा सुनाई, वही नाम रह गया।",
+       "subs": [
+        {
+         "r": "poori katha sunaayi,",
+         "d": "पूरी कथा सुनाई,"
+        },
+        {
+         "r": "wahi naam reh gaya.",
+         "d": "वही नाम रह गया।"
+        }
+       ]
       }
      ]
     },
@@ -2606,13 +2295,36 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Par Braj kehta hai...",
-       "d": "पर ब्रज कहता है..."
+       "r": "Kehte hain, ek shabd mein rakh kar chhupa diya,",
+       "d": "कहते हैं, एक शब्द में रख कर छुपा दिया,",
+       "subs": [
+        {
+         "r": "Kehte hain, ek shabd mein",
+         "d": "कहते हैं, एक शब्द में"
+        },
+        {
+         "r": "rakh kar chhupa diya,",
+         "d": "रख कर छुपा दिया,"
+        }
+       ],
+       "turn": true
       },
       {
-       "r": "tum kabhi gaye hi nahi the.",
-       "d": "तुम कभी गए ही नहीं थे।",
-       "turn": true
+       "r": "sunte hi bhakt aaj bhi pehchaan lete hain.",
+       "d": "सुनते ही भक्त आज भी पहचान लेते हैं।",
+       "subs": [
+        {
+         "r": "sunte hi bhakt aaj bhi",
+         "d": "सुनते ही भक्त आज भी"
+        },
+        {
+         "r": "pehchaan lete hain.",
+         "d": "पहचान लेते हैं।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
       }
      ]
     },
@@ -2621,11 +2333,35 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Shaayad wo bhi gaya hi nahi.",
-       "d": "शायद वो भी गया ही नहीं।"
+       "r": "Ungli galat pade to ye poochhe hai laptop,",
+       "d": "उँगली ग़लत पड़े तो ये पूछे है लैपटॉप,",
+       "subs": [
+        {
+         "r": "Ungli galat pade to",
+         "d": "उँगली ग़लत पड़े तो"
+        },
+        {
+         "r": "ye poochhe hai laptop,",
+         "d": "ये पूछे है लैपटॉप,"
+        }
+       ]
       },
       {
-       "pause": "silence 0.7 s"
+       "r": "\"Bhoole hain password?\" Main kehti hoon, \"ji nahi.\"",
+       "d": "\"भूले हैं पासवर्ड?\" मैं कहती हूँ, \"जी नहीं।\"",
+       "subs": [
+        {
+         "r": "\"Bhoole hain password?\"",
+         "d": "\"भूले हैं पासवर्ड?\""
+        },
+        {
+         "r": "Main kehti hoon, \"ji nahi.\"",
+         "d": "मैं कहती हूँ, \"जी नहीं।\""
+        }
+       ]
+      },
+      {
+       "pause": "silence"
       }
      ]
     },
@@ -2634,45 +2370,60 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
       },
       {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
       }
      ]
     }
    ],
    "source": {
-    "kind": "text, then tradition",
-    "lead": "",
+    "kind": "ours, on tradition",
+    "lead": "The poem is our own. Shri Radha's name isn't spoken openly in the Bhagavat, and Vaishnav teachers hear it inside &quot;anayaaraadhito&quot; (<a href=\"https://vedabase.io/en/library/sb/10/30/28/\" target=\"_blank\" rel=\"noopener noreferrer\">10.30.28</a>).",
     "notes": [
-     "He sent the gopis word, &quot;I'll return&quot;, through a messenger (<a href=\"https://vedabase.io/en/library/sb/10/39/35/\" target=\"_blank\" rel=\"noopener noreferrer\">10.39.35</a>).",
-     "The Vrindavan tradition says that Nand's Krishna never leaves Vrindavan (<a href=\"https://vedabase.io/en/library/cc/antya/1/67/\" target=\"_blank\" rel=\"noopener noreferrer\">Chaitanya Charitamrita, Antya 1.67</a>).",
-     "Some readings of the texts do have him going back, so the script tells only what the gopis lived through: years of waiting."
+     "That Shukdev ji held the name back on purpose is what the tradition says, so the voice says &quot;kehte hain&quot;.",
+     "The popular story that he would have fallen into a trance is left out: <a href=\"https://www.jiva.org/why-radha-is-not-mentioned-in-bhagavata-purana/\" target=\"_blank\" rel=\"noopener noreferrer\">Jiva Institute</a> knows of no source for it."
     ]
    },
-   "review": "\"tum kabhi gaye hi nahi the\", as Braj's faith.",
-   "turn": "&quot;tum kabhi gaye hi nahi the.&quot;",
-   "onScreen": "",
-   "music": "Sparse piano, waiting. The hush is nearly silent, and a warm bansuri rises just before the turn.",
-   "performance": "The hook is a friend's complaint, not an accusation. Say &quot;wo&quot; without explaining who, so everyone can fill in their own person. The last line goes back to that same &quot;wo&quot;.",
+   "review": "is \"kehte hain, ek shabd mein rakh kar chhupa diya\" a fair way to put the tradition, and is it respectful to set the name beside a password?",
+   "turn": "&quot;Kehte hain, ek shabd mein rakh kar chhupa diya.&quot; Hiding a name can be a way of keeping it safe.",
+   "onScreen": "The password box fills with stars on &quot;taare hi taare&quot;. On the turn the word &quot;anayaa-<strong>raadh</strong>-ito&quot; appears, and only &quot;raadh&quot; turns gold. The voice never says the name.",
+   "music": "A few soft notes, like keys being pressed. They stop on &quot;wahi naam reh gaya&quot;, and one warm note comes in as the letters turn gold.",
+   "performance": "Start light, a little embarrassed at being asked. &quot;Aaya nahi kabhi&quot; is very quiet. Slow down for Shukdev ji. The laptop's question is flat, like a machine, and &quot;ji nahi&quot; has a small smile in it.",
    "phonetics": "",
    "publish": {
-    "cover": "Laute kyun nahi?",
-    "caption": "Jo chale gaye, unke naam. Aap kiska intezaar karte hain?",
-    "source": "Bhagavat 10.39.35, Braj ki parampara",
-    "pinned": "Bhagavat 10.39.35: jaate hue Krishna ne gopiyon ko sandesa bhejwaaya, \"main aaunga\". Aur Vrindavan ki parampara maanti hai ki Nandlal Vrindavan chhod kar kabhi gaye hi nahi (Chaitanya Charitamrita, Antya 1.67).",
-    "youtube": "Krishna ne kaha tha, main aaunga | Madhav se",
-    "tags": "#heerapadam #kanhakiduniya #vrindavan #krishna #gopi"
+    "cover": "Password mein kiska naam hai?",
+    "caption": "Kaunsa naam aap roz likhte hain, par kabhi bolte nahi?",
+    "source": "Shrimad Bhagavat 10.30.28 aur Vaishnav parampara",
+    "pinned": "Bhagavat (10.30.28) ke shabd \"anayaaraadhito\" mein bhakt Shri Radha ka naam sunte hain. Aapne \"raadh\" pehchaana tha?",
+    "youtube": "Mera password kiska naam hai? | Shri Radha kavita",
+    "tags": "#heerapadam #kanhakiduniya #radharani #hindikavita"
    },
    "segments": [
     {
      "start": 0,
      "end": 0,
-     "text": "माधव, तुम भी तो नहीं लौटे।",
-     "roman": "Madhav, tum bhi to nahi laute."
+     "text": "कल दोस्त ने जो पूछा, \"तेरा पासवर्ड क्या?\"",
+     "roman": "Kal dost ne jo poochha, \"tera password kya?\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं चुप रही, वो नाम किसी का है, क्या कहूँ।",
+     "roman": "Main chup rahi, wo naam kisi ka hai, kya kahoon."
     },
     {
      "start": 0,
@@ -2683,125 +2434,134 @@ window.HEERA_KANHA = {
     {
      "start": 0,
      "end": 0,
-     "text": "वो भी कह कर गया था,",
-     "roman": "Wo bhi keh kar gaya tha,"
+     "text": "दिन में पचास बार लिखा है वो एक नाम,",
+     "roman": "Din mein pachaas baar likha hai wo ek naam,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "\"जल्दी आऊँगा।\"",
-     "roman": "\"jaldi aaunga.\""
+     "text": "पर आज तक ज़ुबान पे आया नहीं कभी।",
+     "roman": "par aaj tak zubaan pe aaya nahi kabhi."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "और मैं अब तक...",
-     "roman": "Aur main ab tak..."
+     "text": "लिखती हूँ नाम, दिखते हैं तारे ही तारे बस,",
+     "roman": "Likhti hoon naam, dikhte hain taare hi taare bas,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "दरवाज़ा देखती हूँ।",
-     "roman": "darwaaza dekhti hoon."
+     "text": "कोई न जान पाए कि पीछे है किसका नाम।",
+     "roman": "koi na jaan paaye ki peechhe hai kiska naam."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तुमने भी गोपियों को कहलवाया था,",
-     "roman": "Tumne bhi gopiyon ko kehlwaaya tha,"
+     "text": "शुकदेव जी भी रुक गए थे एक नाम पर,",
+     "roman": "Shukdev ji bhi ruk gaye the ek naam par,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "\"मैं आऊँगा।\"",
-     "roman": "\"main aaunga.\""
+     "text": "पूरी कथा सुनाई, वही नाम रह गया।",
+     "roman": "poori katha sunaayi, wahi naam reh gaya."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "गोपियाँ बरसों राह देखती रहीं।",
-     "roman": "Gopiyaan barson raah dekhti rahin."
+     "text": "कहते हैं, एक शब्द में रख कर छुपा दिया,",
+     "roman": "Kehte hain, ek shabd mein rakh kar chhupa diya,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "पर ब्रज कहता है...",
-     "roman": "Par Braj kehta hai..."
+     "text": "सुनते ही भक्त आज भी पहचान लेते हैं।",
+     "roman": "sunte hi bhakt aaj bhi pehchaan lete hain."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तुम कभी गए ही नहीं थे।",
-     "roman": "tum kabhi gaye hi nahi the."
+     "text": "उँगली ग़लत पड़े तो ये पूछे है लैपटॉप,",
+     "roman": "Ungli galat pade to ye poochhe hai laptop,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "शायद वो भी गया ही नहीं।",
-     "roman": "Shaayad wo bhi gaya hi nahi."
+     "text": "\"भूले हैं पासवर्ड?\" मैं कहती हूँ, \"जी नहीं।\"",
+     "roman": "\"Bhoole hain password?\" Main kehti hoon, \"ji nahi.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
     }
    ]
   },
   {
-   "n": 230,
-   "id": "KKD_10",
+   "n": 227,
+   "id": "KKD_07",
    "platform": "kanha",
    "kind": "talk",
    "language": "Hindi",
-   "ep": 10,
-   "title": "Kalam ruk gayi",
-   "roman": "Kalam ruk gayi",
-   "speaker": "Shri Radha",
+   "ep": 7,
+   "title": "Tu meri hi hai",
+   "roman": "Tu meri hi hai",
+   "speaker": "Maiya",
    "channel": "@heerapadam",
-   "seconds": 32,
+   "seconds": 57,
    "checked": "31 December 2026",
-   "mood": "Maan, romance",
-   "who": "For anyone who thinks bending makes you smaller",
+   "mood": "Vatsalya, laughter to tears",
+   "who": "For anyone raised by someone who didn't give birth to them",
    "idea": "",
    "views": null,
    "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 10 Shri Radha Maan, romance",
-   "old": true,
+   "keywords": "kanha ki duniya krishna radha episode 07 Maiya Vatsalya, laughter to tears",
+   "poem": true,
+   "revised": 1798727700000,
    "hooks": {
     "A": {
      "type": "Scene",
-     "text": "Ek kavi ki kalam ruk gayi.",
+     "text": "Bhai bola ki \"tujhe koode se laaye the hum,\"",
      "lines": [
       {
-       "r": "Ek kavi ki kalam ruk gayi.",
-       "d": "एक कवि की कलम रुक गई।"
-      }
-     ],
-     "words": 56,
-     "seconds": 31.8
-    },
-    "B": {
-     "type": "Scene",
-     "text": "Ek pankti... kavi likh na saka.",
-     "lines": [
-      {
-       "r": "Ek pankti...",
-       "d": "एक पंक्ति..."
+       "r": "Bhai bola ki \"tujhe koode se laaye the hum,\"",
+       "d": "भाई बोला कि \"तुझे कूड़े से लाए थे हम,\"",
+       "subs": [
+        {
+         "r": "Bhai bola ki \"tujhe",
+         "d": "भाई बोला कि \"तुझे"
+        },
+        {
+         "r": "koode se laaye the hum,\"",
+         "d": "कूड़े से लाए थे हम,\""
+        }
+       ]
       },
       {
-       "r": "kavi likh na saka.",
-       "d": "कवि लिख न सका।"
+       "r": "main ye sach maan ke royi thi, bahut chhoti thi.",
+       "d": "मैं ये सच मान के रोई थी, बहुत छोटी थी।",
+       "subs": [
+        {
+         "r": "main ye sach maan ke",
+         "d": "मैं ये सच मान के"
+        },
+        {
+         "r": "royi thi, bahut chhoti thi.",
+         "d": "रोई थी, बहुत छोटी थी।"
+        }
+       ]
       }
      ],
-     "words": 56,
-     "seconds": 31.8
+     "words": 115,
+     "seconds": 57.4
     }
    },
    "beats": [
@@ -2810,8 +2570,32 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Ek kavi ki kalam ruk gayi.",
-       "d": "एक कवि की कलम रुक गई।"
+       "r": "Bhai bola ki \"tujhe koode se laaye the hum,\"",
+       "d": "भाई बोला कि \"तुझे कूड़े से लाए थे हम,\"",
+       "subs": [
+        {
+         "r": "Bhai bola ki \"tujhe",
+         "d": "भाई बोला कि \"तुझे"
+        },
+        {
+         "r": "koode se laaye the hum,\"",
+         "d": "कूड़े से लाए थे हम,\""
+        }
+       ]
+      },
+      {
+       "r": "main ye sach maan ke royi thi, bahut chhoti thi.",
+       "d": "मैं ये सच मान के रोई थी, बहुत छोटी थी।",
+       "subs": [
+        {
+         "r": "main ye sach maan ke",
+         "d": "मैं ये सच मान के"
+        },
+        {
+         "r": "royi thi, bahut chhoti thi.",
+         "d": "रोई थी, बहुत छोटी थी।"
+        }
+       ]
       }
      ]
     },
@@ -2826,47 +2610,104 @@ window.HEERA_KANHA = {
      ]
     },
     {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Maa ne godi mein bithaaya, mujhe chup karwaaya,",
+       "d": "माँ ने गोदी में बिठाया, मुझे चुप करवाया,",
+       "subs": [
+        {
+         "r": "Maa ne godi mein bithaaya,",
+         "d": "माँ ने गोदी में बिठाया,"
+        },
+        {
+         "r": "mujhe chup karwaaya,",
+         "d": "मुझे चुप करवाया,"
+        }
+       ]
+      },
+      {
+       "r": "aur hans kar kaha, \"pagli, tu to meri hi hai.\"",
+       "d": "और हँस कर कहा, \"पगली, तू तो मेरी ही है।\"",
+       "subs": [
+        {
+         "r": "aur hans kar kaha,",
+         "d": "और हँस कर कहा,"
+        },
+        {
+         "r": "\"pagli, tu to meri hi hai.\"",
+         "d": "\"पगली, तू तो मेरी ही है।\""
+        }
+       ]
+      },
+      {
+       "pause": "a small breath"
+      }
+     ]
+    },
+    {
      "beat": "SCENE",
      "wrap": false,
      "lines": [
       {
-       "r": "Geet Govind mein...",
-       "d": "गीत गोविंद में..."
+       "r": "Ek din Dauu ne Kanha ko yahi chheda tha,",
+       "d": "एक दिन दाऊ ने कान्हा को यही छेड़ा था,",
+       "subs": [
+        {
+         "r": "Ek din Dauu ne Kanha ko",
+         "d": "एक दिन दाऊ ने कान्हा को"
+        },
+        {
+         "r": "yahi chheda tha,",
+         "d": "यही छेड़ा था,"
+        }
+       ]
       },
       {
-       "r": "Shri Radha roothi thin.",
-       "d": "श्री राधा रूठी थीं।"
+       "r": "\"Tu Yashoda ka nahi, mol liya tha tujhko.\"",
+       "d": "\"तू यशोदा का नहीं, मोल लिया था तुझको।\"",
+       "subs": [
+        {
+         "r": "\"Tu Yashoda ka nahi,",
+         "d": "\"तू यशोदा का नहीं,"
+        },
+        {
+         "r": "mol liya tha tujhko.\"",
+         "d": "मोल लिया था तुझको।\""
+        }
+       ]
       },
       {
-       "r": "Kanha ko kehna tha,",
-       "d": "कान्हा को कहना था,"
+       "r": "Maa ne gaayon ki qasam kha ke kaha tha us din,",
+       "d": "माँ ने गायों की क़सम खा के कहा था उस दिन,",
+       "subs": [
+        {
+         "r": "Maa ne gaayon ki qasam",
+         "d": "माँ ने गायों की क़सम"
+        },
+        {
+         "r": "kha ke kaha tha us din,",
+         "d": "खा के कहा था उस दिन,"
+        }
+       ]
       },
       {
-       "r": "\"apne komal charan...",
-       "d": "\"अपने कोमल चरण..."
+       "r": "\"Main teri maa hoon, Kanhaiya, tu mera beta hai.\"",
+       "d": "\"मैं तेरी माँ हूँ, कन्हैया, तू मेरा बेटा है।\"",
+       "subs": [
+        {
+         "r": "\"Main teri maa hoon, Kanhaiya,",
+         "d": "\"मैं तेरी माँ हूँ, कन्हैया,"
+        },
+        {
+         "r": "tu mera beta hai.\"",
+         "d": "तू मेरा बेटा है।\""
+        }
+       ]
       },
       {
-       "r": "mere sir par rakh do.\"",
-       "d": "मेरे सिर पर रख दो।\""
-      },
-      {
-       "r": "Kehte hain, Jayadev ruk gaye...",
-       "d": "कहते हैं, जयदेव रुक गए..."
-      },
-      {
-       "r": "Bhagwaan aisa kaise kahein?",
-       "d": "भगवान ऐसा कैसे कहें?"
-      },
-      {
-       "r": "Nahaane gaye...",
-       "d": "नहाने गए..."
-      },
-      {
-       "pause": "hush 0.8 s"
-      },
-      {
-       "r": "lautkar dekha, pankti likhi thi.",
-       "d": "लौटकर देखा, पंक्ति लिखी थी।"
+       "pause": "one full breath"
       }
      ]
     },
@@ -2875,9 +2716,36 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Khud Kanha likh gaye the.",
-       "d": "ख़ुद कान्हा लिख गए थे।",
+       "r": "Janm to Devaki ne unko diya tha, phir bhi",
+       "d": "जन्म तो देवकी ने उनको दिया था, फिर भी",
+       "subs": [
+        {
+         "r": "Janm to Devaki ne",
+         "d": "जन्म तो देवकी ने"
+        },
+        {
+         "r": "unko diya tha, phir bhi",
+         "d": "उनको दिया था, फिर भी"
+        }
+       ]
+      },
+      {
+       "r": "wo qasam jhooth nahi thi, wo unhi ki maa thi.",
+       "d": "वो क़सम झूठ नहीं थी, वो उन्हीं की माँ थी।",
+       "subs": [
+        {
+         "r": "wo qasam jhooth nahi thi,",
+         "d": "वो क़सम झूठ नहीं थी,"
+        },
+        {
+         "r": "wo unhi ki maa thi.",
+         "d": "वो उन्हीं की माँ थी।"
+        }
+       ],
        "turn": true
+      },
+      {
+       "pause": "one full breath"
       }
      ]
     },
@@ -2886,15 +2754,39 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Prem mein Bhagwaan bhi jhukte hain...",
-       "d": "प्रेम में भगवान भी झुकते हैं..."
+       "r": "Ab pata hai mujhe, bhai ne to sach bola tha,",
+       "d": "अब पता है मुझे, भाई ने तो सच बोला था,",
+       "subs": [
+        {
+         "r": "Ab pata hai mujhe,",
+         "d": "अब पता है मुझे,"
+        },
+        {
+         "r": "bhai ne to sach bola tha,",
+         "d": "भाई ने तो सच बोला था,"
+        }
+       ]
       },
       {
-       "r": "aur chhote nahi hote.",
-       "d": "और छोटे नहीं होते।"
+       "r": "maa ne bhi sach hi kaha tha ki \"tu meri hi hai.\"",
+       "d": "माँ ने भी सच ही कहा था कि \"तू मेरी ही है।\"",
+       "subs": [
+        {
+         "r": "maa ne bhi sach hi",
+         "d": "माँ ने भी सच ही"
+        },
+        {
+         "r": "kaha tha ki",
+         "d": "कहा था कि"
+        },
+        {
+         "r": "\"tu meri hi hai.\"",
+         "d": "\"तू मेरी ही है।\""
+        }
+       ]
       },
       {
-       "pause": "silence 0.7 s"
+       "pause": "silence"
       }
      ]
     },
@@ -2903,43 +2795,59 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
       },
       {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
       }
      ]
     }
    ],
    "source": {
-    "kind": "poet, then tradition",
-    "lead": "Jayadev's Geet Govind, Ashtapadi 19, &quot;dehi pada pallavam udaaram&quot;: place your tender feet on my head. The legend of the finished line is labelled &quot;kehte hain&quot; (<a href=\"https://natyasutraonline.com/gita-govinda/epic/gods-writings-prabandh19\" target=\"_blank\" rel=\"noopener noreferrer\">one telling</a>).",
+    "kind": "ours, on a poet",
+    "lead": "The poem is our own. The teasing and the oath are from Surdas, &quot;Maiya mohi Dauu bahut khijaayo&quot; (<a href=\"https://kksongs.pages.dev/posts/songsv2/maiyyamohindaubahuta\" target=\"_blank\" rel=\"noopener noreferrer\">text in Roman letters</a>): Dauu says Krishna was bought, and Yashoda swears by the cows, &quot;haun maata, tu poot&quot;.",
     "notes": [
-     "In some versions it's Lord Jagannath who writes it, in the poet's form. The reviewer should confirm that &quot;Kanha&quot; is fine here."
+     "Devaki is never made smaller. The poem says both things: she gave birth to him, and Yashoda's oath was true."
     ]
    },
-   "review": "\"Khud Kanha likh gaye the\", where some versions say Lord Jagannath.",
-   "turn": "&quot;Khud Kanha likh gaye the.&quot;",
+   "review": "",
+   "turn": "&quot;Wo qasam jhooth nahi thi, wo unhi ki maa thi.&quot; Dauu was right about the birth, and Yashoda was still telling the truth.",
    "onScreen": "",
-   "music": "A slow, romantic sitar or santoor. It pauses with the pen, a soft shimmer comes on &quot;pankti likhi thi&quot;, and it opens on the turn.",
-   "performance": "Tell it like a secret about a real room. A full breath before &quot;Khud Kanha&quot;.",
+   "music": "Playful and childlike under the teasing. It softens on the oath, stops after &quot;phir bhi&quot;, and only one long note holds the last couplet.",
+   "performance": "The hook is funny, so let people laugh. Maa's &quot;pagli&quot; is quick and warm. The oath is the most serious line. Then &quot;Ab pata hai mujhe&quot; comes after a full breath, without crying: she found out long ago, and she is at peace with it. Leave a gap before the last &quot;tu meri hi hai&quot;.",
    "phonetics": "",
    "publish": {
-    "cover": "Kavi kyun ruk gaya?",
-    "caption": "Geet Govind ki ek pankti ki katha. Aapke liye pehle kaun jhukta hai?",
-    "source": "Jayadev, Geet Govind (Ashtapadi 19)",
-    "pinned": "Jayadev, Geet Govind: \"dehi pada pallavam udaaram\". Parampara kehti hai ki ye pankti kavi ne nahi, khud Bhagwaan ne likhi thi.",
-    "youtube": "Jayadev ki kalam kyun ruk gayi? | Radha Krishna",
-    "tags": "#heerapadam #kanhakiduniya #geetgovind #radhakrishna #jayadev"
+    "cover": "Koode se laaye the?",
+    "caption": "Unke liye jinhone janm nahi diya, par maa ban kar paala. Unhe bhejiye.",
+    "source": "Surdas: \"Maiya mohi Dauu bahut khijaayo\"",
+    "pinned": "Surdas ke pad mein Dauu kehte hain ki Kanha ko mol liya tha, aur Yashoda gaayon ki qasam kha kar kehti hain: \"haun maata, tu poot.\" Aapko bachpan mein kya keh kar chidhaate the?",
+    "youtube": "\"Tujhe koode se laaye the\" | Yashoda Krishna kavita",
+    "tags": "#heerapadam #kanhakiduniya #maa #yashoda"
    },
    "segments": [
     {
      "start": 0,
      "end": 0,
-     "text": "एक कवि की कलम रुक गई।",
-     "roman": "Ek kavi ki kalam ruk gayi."
+     "text": "भाई बोला कि \"तुझे कूड़े से लाए थे हम,\"",
+     "roman": "Bhai bola ki \"tujhe koode se laaye the hum,\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं ये सच मान के रोई थी, बहुत छोटी थी।",
+     "roman": "main ye sach maan ke royi thi, bahut chhoti thi."
     },
     {
      "start": 0,
@@ -2950,86 +2858,1335 @@ window.HEERA_KANHA = {
     {
      "start": 0,
      "end": 0,
-     "text": "गीत गोविंद में...",
-     "roman": "Geet Govind mein..."
+     "text": "माँ ने गोदी में बिठाया, मुझे चुप करवाया,",
+     "roman": "Maa ne godi mein bithaaya, mujhe chup karwaaya,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "श्री राधा रूठी थीं।",
-     "roman": "Shri Radha roothi thin."
+     "text": "और हँस कर कहा, \"पगली, तू तो मेरी ही है।\"",
+     "roman": "aur hans kar kaha, \"pagli, tu to meri hi hai.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा को कहना था,",
-     "roman": "Kanha ko kehna tha,"
+     "text": "एक दिन दाऊ ने कान्हा को यही छेड़ा था,",
+     "roman": "Ek din Dauu ne Kanha ko yahi chheda tha,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "\"अपने कोमल चरण...",
-     "roman": "\"apne komal charan..."
+     "text": "\"तू यशोदा का नहीं, मोल लिया था तुझको।\"",
+     "roman": "\"Tu Yashoda ka nahi, mol liya tha tujhko.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "मेरे सिर पर रख दो।\"",
-     "roman": "mere sir par rakh do.\""
+     "text": "माँ ने गायों की क़सम खा के कहा था उस दिन,",
+     "roman": "Maa ne gaayon ki qasam kha ke kaha tha us din,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कहते हैं, जयदेव रुक गए...",
-     "roman": "Kehte hain, Jayadev ruk gaye..."
+     "text": "\"मैं तेरी माँ हूँ, कन्हैया, तू मेरा बेटा है।\"",
+     "roman": "\"Main teri maa hoon, Kanhaiya, tu mera beta hai.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "भगवान ऐसा कैसे कहें?",
-     "roman": "Bhagwaan aisa kaise kahein?"
+     "text": "जन्म तो देवकी ने उनको दिया था, फिर भी",
+     "roman": "Janm to Devaki ne unko diya tha, phir bhi"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "नहाने गए...",
-     "roman": "Nahaane gaye..."
+     "text": "वो क़सम झूठ नहीं थी, वो उन्हीं की माँ थी।",
+     "roman": "wo qasam jhooth nahi thi, wo unhi ki maa thi."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "लौटकर देखा, पंक्ति लिखी थी।",
-     "roman": "lautkar dekha, pankti likhi thi."
+     "text": "अब पता है मुझे, भाई ने तो सच बोला था,",
+     "roman": "Ab pata hai mujhe, bhai ne to sach bola tha,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "ख़ुद कान्हा लिख गए थे।",
-     "roman": "Khud Kanha likh gaye the."
+     "text": "माँ ने भी सच ही कहा था कि \"तू मेरी ही है।\"",
+     "roman": "maa ne bhi sach hi kaha tha ki \"tu meri hi hai.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "प्रेम में भगवान भी झुकते हैं...",
-     "roman": "Prem mein Bhagwaan bhi jhukte hain..."
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "और छोटे नहीं होते।",
-     "roman": "aur chhote nahi hote."
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 228,
+   "id": "KKD_08",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 8,
+   "title": "Pahunch kar phone kar dena",
+   "roman": "Pahunch kar phone kar dena",
+   "speaker": "Gita mein sach mein",
+   "channel": "@heerapadam",
+   "seconds": 62,
+   "checked": "31 December 2026",
+   "mood": "Love, a father's",
+   "who": "For everyone whose father never says it, and asks about the ticket instead",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 08 Gita mein sach mein Love, a father's",
+   "poem": true,
+   "revised": 1798727700000,
+   "hooks": {
+    "A": {
+     "type": "Scene",
+     "text": "Khadi thi rail, Papa aa ke khidki par yahi bole,",
+     "lines": [
+      {
+       "r": "Khadi thi rail, Papa aa ke khidki par yahi bole,",
+       "d": "खड़ी थी रेल, पापा आ के खिड़की पर यही बोले,",
+       "subs": [
+        {
+         "r": "Khadi thi rail, Papa aa ke",
+         "d": "खड़ी थी रेल, पापा आ के"
+        },
+        {
+         "r": "khidki par yahi bole,",
+         "d": "खिड़की पर यही बोले,"
+        }
+       ]
+      },
+      {
+       "r": "\"Ticket rakh li? Dawa rakh li? Pahunch kar phone kar dena.\"",
+       "d": "\"टिकट रख ली? दवा रख ली? पहुँच कर फ़ोन कर देना।\"",
+       "subs": [
+        {
+         "r": "\"Ticket rakh li? Dawa rakh li?",
+         "d": "\"टिकट रख ली? दवा रख ली?"
+        },
+        {
+         "r": "Pahunch kar phone kar dena.\"",
+         "d": "पहुँच कर फ़ोन कर देना।\""
+        }
+       ]
+      }
+     ],
+     "words": 125,
+     "seconds": 61.7
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Khadi thi rail, Papa aa ke khidki par yahi bole,",
+       "d": "खड़ी थी रेल, पापा आ के खिड़की पर यही बोले,",
+       "subs": [
+        {
+         "r": "Khadi thi rail, Papa aa ke",
+         "d": "खड़ी थी रेल, पापा आ के"
+        },
+        {
+         "r": "khidki par yahi bole,",
+         "d": "खिड़की पर यही बोले,"
+        }
+       ]
+      },
+      {
+       "r": "\"Ticket rakh li? Dawa rakh li? Pahunch kar phone kar dena.\"",
+       "d": "\"टिकट रख ली? दवा रख ली? पहुँच कर फ़ोन कर देना।\"",
+       "subs": [
+        {
+         "r": "\"Ticket rakh li? Dawa rakh li?",
+         "d": "\"टिकट रख ली? दवा रख ली?"
+        },
+        {
+         "r": "Pahunch kar phone kar dena.\"",
+         "d": "पहुँच कर फ़ोन कर देना।\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Main hans di, \"haan, pata hai sab,\" magar wo phir bhi ruk-ruk kar",
+       "d": "मैं हँस दी, \"हाँ, पता है सब,\" मगर वो फिर भी रुक-रुक कर",
+       "subs": [
+        {
+         "r": "Main hans di,",
+         "d": "मैं हँस दी,"
+        },
+        {
+         "r": "\"haan, pata hai sab,\"",
+         "d": "\"हाँ, पता है सब,\""
+        },
+        {
+         "r": "magar wo phir bhi ruk-ruk kar",
+         "d": "मगर वो फिर भी रुक-रुक कर"
+        }
+       ]
+      },
+      {
+       "r": "kabhi paani, kabhi chaadar, kabhi paison pe aate the.",
+       "d": "कभी पानी, कभी चादर, कभी पैसों पे आते थे।",
+       "subs": [
+        {
+         "r": "kabhi paani, kabhi chaadar,",
+         "d": "कभी पानी, कभी चादर,"
+        },
+        {
+         "r": "kabhi paison pe aate the.",
+         "d": "कभी पैसों पे आते थे।"
+        }
+       ]
+      },
+      {
+       "r": "Laga, kuch aur kehna tha, magar gaadi ne seeti di,",
+       "d": "लगा, कुछ और कहना था, मगर गाड़ी ने सीटी दी,",
+       "subs": [
+        {
+         "r": "Laga, kuch aur kehna tha,",
+         "d": "लगा, कुछ और कहना था,"
+        },
+        {
+         "r": "magar gaadi ne seeti di,",
+         "d": "मगर गाड़ी ने सीटी दी,"
+        }
+       ]
+      },
+      {
+       "r": "\"Nahi, kuch bhi nahi, jaao,\" kaha, phir der tak dekha.",
+       "d": "\"नहीं, कुछ भी नहीं, जाओ,\" कहा, फिर देर तक देखा।",
+       "subs": [
+        {
+         "r": "\"Nahi, kuch bhi nahi, jaao,\"",
+         "d": "\"नहीं, कुछ भी नहीं, जाओ,\""
+        },
+        {
+         "r": "kaha, phir der tak dekha.",
+         "d": "कहा, फिर देर तक देखा।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Kahi Geeta mein Kanha ne bahut si baat Arjun se,",
+       "d": "कही गीता में कान्हा ने बहुत सी बात अर्जुन से,",
+       "subs": [
+        {
+         "r": "Kahi Geeta mein Kanha ne",
+         "d": "कही गीता में कान्हा ने"
+        },
+        {
+         "r": "bahut si baat Arjun se,",
+         "d": "बहुत सी बात अर्जुन से,"
+        }
+       ]
+      },
+      {
+       "r": "magar jo gupt thi sabse, use rakkha tha aakhir mein.",
+       "d": "मगर जो गुप्त थी सबसे, उसे रक्खा था आख़िर में।",
+       "subs": [
+        {
+         "r": "magar jo gupt thi sabse,",
+         "d": "मगर जो गुप्त थी सबसे,"
+        },
+        {
+         "r": "use rakkha tha aakhir mein.",
+         "d": "उसे रक्खा था आख़िर में।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Wajah poochho to itni si, \"mujhe pyaare ho tum, Arjun,\"",
+       "d": "वजह पूछो तो इतनी सी, \"मुझे प्यारे हो तुम, अर्जुन,\"",
+       "subs": [
+        {
+         "r": "Wajah poochho to itni si,",
+         "d": "वजह पूछो तो इतनी सी,"
+        },
+        {
+         "r": "\"mujhe pyaare ho tum, Arjun,\"",
+         "d": "\"मुझे प्यारे हो तुम, अर्जुन,\""
+        }
+       ],
+       "turn": true
+      },
+      {
+       "r": "yahi ik baat Kanha ne wahaan do baar boli thi.",
+       "d": "यही इक बात कान्हा ने वहाँ दो बार बोली थी।",
+       "subs": [
+        {
+         "r": "yahi ik baat Kanha ne",
+         "d": "यही इक बात कान्हा ने"
+        },
+        {
+         "r": "wahaan do baar boli thi.",
+         "d": "वहाँ दो बार बोली थी।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Main gaadi mein samajh paayi, wo khidki par jo kehte the,",
+       "d": "मैं गाड़ी में समझ पाई, वो खिड़की पर जो कहते थे,",
+       "subs": [
+        {
+         "r": "Main gaadi mein samajh paayi,",
+         "d": "मैं गाड़ी में समझ पाई,"
+        },
+        {
+         "r": "wo khidki par jo kehte the,",
+         "d": "वो खिड़की पर जो कहते थे,"
+        }
+       ]
+      },
+      {
+       "r": "\"pahunch kar phone kar dena\" ka matlab bas yahi to tha.",
+       "d": "\"पहुँच कर फ़ोन कर देना\" का मतलब बस यही तो था।",
+       "subs": [
+        {
+         "r": "\"pahunch kar phone kar dena\" ka",
+         "d": "\"पहुँच कर फ़ोन कर देना\" का"
+        },
+        {
+         "r": "matlab bas yahi to tha.",
+         "d": "मतलब बस यही तो था।"
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on scripture",
+    "lead": "The poem is our own. Near the end of the Gita, Krishna calls one teaching the most secret of all and gives the reason, &quot;you are very dear to me&quot; (<a href=\"https://vedabase.io/en/library/bg/18/64/\" target=\"_blank\" rel=\"noopener noreferrer\">18.64</a>). He says it again in the next verse (<a href=\"https://vedabase.io/en/library/bg/18/65/\" target=\"_blank\" rel=\"noopener noreferrer\">18.65</a>).",
+    "notes": [
+     "&quot;You are dear to me&quot; is his <em>reason</em> for telling the secret, and the poem says so (&quot;wajah&quot;). The teaching itself is to keep the mind on him.",
+     "&quot;Do baar&quot; means these two verses. The words differ a little."
+    ]
+   },
+   "review": "",
+   "turn": "&quot;Wajah poochho to itni si, 'mujhe pyaare ho tum, Arjun.'&quot; After the whole Gita, the reason is this small.",
+   "onScreen": "",
+   "music": "A slow rhythm like a waiting train, very low. It drops out on &quot;phir der tak dekha&quot;, and a warm string rises on &quot;mujhe pyaare ho tum&quot;.",
+   "performance": "Papa's lines are brisk and practical, one after another. &quot;Nahi, kuch bhi nahi, jaao&quot; is too quick, as if he has been caught. Hold the silence after &quot;der tak dekha&quot;. The last line is slow, with the smile of someone who has just understood.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Pahunch kar phone kar dena",
+    "caption": "Aapke papa \"I love you\" ki jagah kya kehte hain?",
+    "source": "Bhagavad Gita 18.64-65",
+    "pinned": "Gita ke ant mein Krishna sabse gupt baat kehte hain, aur wajah batate hain: \"ishto 'si me dridham\", tum mujhe bahut pyaare ho (18.64). Agle shlok mein phir yahi. Aapke papa ye baat kaise kehte hain?",
+    "youtube": "Papa ne khidki par kya kaha | Gita ki sabse gupt baat",
+    "tags": "#heerapadam #kanhakiduniya #papa #bhagavadgita"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "खड़ी थी रेल, पापा आ के खिड़की पर यही बोले,",
+     "roman": "Khadi thi rail, Papa aa ke khidki par yahi bole,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
+     "text": "\"टिकट रख ली? दवा रख ली? पहुँच कर फ़ोन कर देना।\"",
+     "roman": "\"Ticket rakh li? Dawa rakh li? Pahunch kar phone kar dena.\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं हँस दी, \"हाँ, पता है सब,\" मगर वो फिर भी रुक-रुक कर",
+     "roman": "Main hans di, \"haan, pata hai sab,\" magar wo phir bhi ruk-ruk kar"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कभी पानी, कभी चादर, कभी पैसों पे आते थे।",
+     "roman": "kabhi paani, kabhi chaadar, kabhi paison pe aate the."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "लगा, कुछ और कहना था, मगर गाड़ी ने सीटी दी,",
+     "roman": "Laga, kuch aur kehna tha, magar gaadi ne seeti di,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"नहीं, कुछ भी नहीं, जाओ,\" कहा, फिर देर तक देखा।",
+     "roman": "\"Nahi, kuch bhi nahi, jaao,\" kaha, phir der tak dekha."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कही गीता में कान्हा ने बहुत सी बात अर्जुन से,",
+     "roman": "Kahi Geeta mein Kanha ne bahut si baat Arjun se,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मगर जो गुप्त थी सबसे, उसे रक्खा था आख़िर में।",
+     "roman": "magar jo gupt thi sabse, use rakkha tha aakhir mein."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "वजह पूछो तो इतनी सी, \"मुझे प्यारे हो तुम, अर्जुन,\"",
+     "roman": "Wajah poochho to itni si, \"mujhe pyaare ho tum, Arjun,\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "यही इक बात कान्हा ने वहाँ दो बार बोली थी।",
+     "roman": "yahi ik baat Kanha ne wahaan do baar boli thi."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं गाड़ी में समझ पाई, वो खिड़की पर जो कहते थे,",
+     "roman": "Main gaadi mein samajh paayi, wo khidki par jo kehte the,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"पहुँच कर फ़ोन कर देना\" का मतलब बस यही तो था।",
+     "roman": "\"pahunch kar phone kar dena\" ka matlab bas yahi to tha."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 229,
+   "id": "KKD_09",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 9,
+   "title": "Baahar ki batti",
+   "roman": "Baahar ki batti",
+   "speaker": "Madhav se",
+   "channel": "@heerapadam",
+   "seconds": 49,
+   "checked": "31 December 2026",
+   "mood": "Longing, then comfort",
+   "who": "For anyone who still leaves the light on for someone",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 09 Madhav se Longing, then comfort",
+   "poem": true,
+   "revised": 1798727700000,
+   "hooks": {
+    "A": {
+     "type": "Viewer's wound",
+     "text": "Raat baahar ki batti jalti hai,",
+     "lines": [
+      {
+       "r": "Raat baahar ki batti jalti hai,",
+       "d": "रात बाहर की बत्ती जलती है,"
+      },
+      {
+       "r": "koi ab tak nahi hai ghar aaya.",
+       "d": "कोई अब तक नहीं है घर आया।",
+       "subs": [
+        {
+         "r": "koi ab tak",
+         "d": "कोई अब तक"
+        },
+        {
+         "r": "nahi hai ghar aaya.",
+         "d": "नहीं है घर आया।"
+        }
+       ]
+      }
+     ],
+     "words": 96,
+     "seconds": 49.4
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Raat baahar ki batti jalti hai,",
+       "d": "रात बाहर की बत्ती जलती है,"
+      },
+      {
+       "r": "koi ab tak nahi hai ghar aaya.",
+       "d": "कोई अब तक नहीं है घर आया।",
+       "subs": [
+        {
+         "r": "koi ab tak",
+         "d": "कोई अब तक"
+        },
+        {
+         "r": "nahi hai ghar aaya.",
+         "d": "नहीं है घर आया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Usne jaate hue kaha tha bas,",
+       "d": "उसने जाते हुए कहा था बस,"
+      },
+      {
+       "r": "\"so na jaana, main jaldi aaunga.\"",
+       "d": "\"सो न जाना, मैं जल्दी आऊँगा।\"",
+       "subs": [
+        {
+         "r": "\"so na jaana,",
+         "d": "\"सो न जाना,"
+        },
+        {
+         "r": "main jaldi aaunga.\"",
+         "d": "मैं जल्दी आऊँगा।\""
+        }
+       ]
+      },
+      {
+       "r": "Log kehte hain, \"ab bujha bhi do,\"",
+       "d": "लोग कहते हैं, \"अब बुझा भी दो,\"",
+       "subs": [
+        {
+         "r": "Log kehte hain,",
+         "d": "लोग कहते हैं,"
+        },
+        {
+         "r": "\"ab bujha bhi do,\"",
+         "d": "\"अब बुझा भी दो,\""
+        }
+       ]
+      },
+      {
+       "r": "main button tak gayi hoon, lauti hoon.",
+       "d": "मैं बटन तक गई हूँ, लौटी हूँ।",
+       "subs": [
+        {
+         "r": "main button tak gayi hoon,",
+         "d": "मैं बटन तक गई हूँ,"
+        },
+        {
+         "r": "lauti hoon.",
+         "d": "लौटी हूँ।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Braj mein ik ghar hai, jismein ab bhi roz",
+       "d": "ब्रज में इक घर है, जिसमें अब भी रोज़",
+       "subs": [
+        {
+         "r": "Braj mein ik ghar hai,",
+         "d": "ब्रज में इक घर है,"
+        },
+        {
+         "r": "jismein ab bhi roz",
+         "d": "जिसमें अब भी रोज़"
+        }
+       ]
+      },
+      {
+       "r": "sej sajti hai, paani rakhte hain.",
+       "d": "सेज सजती है, पानी रखते हैं।",
+       "subs": [
+        {
+         "r": "sej sajti hai,",
+         "d": "सेज सजती है,"
+        },
+        {
+         "r": "paani rakhte hain.",
+         "d": "पानी रखते हैं।"
+        }
+       ]
+      },
+      {
+       "r": "Koi kehta nahi wahaan aa kar,",
+       "d": "कोई कहता नहीं वहाँ आ कर,"
+      },
+      {
+       "r": "\"jo gaye hain, wo ab na aayenge.\"",
+       "d": "\"जो गए हैं, वो अब न आएँगे।\"",
+       "subs": [
+        {
+         "r": "\"jo gaye hain,",
+         "d": "\"जो गए हैं,"
+        },
+        {
+         "r": "wo ab na aayenge.\"",
+         "d": "वो अब न आएँगे।\""
+        }
+       ]
+      },
+      {
+       "pause": "a small breath"
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Braj ye kehta hai, wo gaye hi nahi,",
+       "d": "ब्रज ये कहता है, वो गए ही नहीं,",
+       "subs": [
+        {
+         "r": "Braj ye kehta hai,",
+         "d": "ब्रज ये कहता है,"
+        },
+        {
+         "r": "wo gaye hi nahi,",
+         "d": "वो गए ही नहीं,"
+        }
+       ],
+       "turn": true
+      },
+      {
+       "r": "bas zara der se ghar aate hain.",
+       "d": "बस ज़रा देर से घर आते हैं।",
+       "subs": [
+        {
+         "r": "bas zara der se",
+         "d": "बस ज़रा देर से"
+        },
+        {
+         "r": "ghar aate hain.",
+         "d": "घर आते हैं।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Madhav, us batti ko main jalne doon?",
+       "d": "माधव, उस बत्ती को मैं जलने दूँ?",
+       "subs": [
+        {
+         "r": "Madhav, us batti ko",
+         "d": "माधव, उस बत्ती को"
+        },
+        {
+         "r": "main jalne doon?",
+         "d": "मैं जलने दूँ?"
+        }
+       ]
+      },
+      {
+       "r": "Kya pata, wo bhi der se aaye.",
+       "d": "क्या पता, वो भी देर से आए।",
+       "subs": [
+        {
+         "r": "Kya pata,",
+         "d": "क्या पता,"
+        },
+        {
+         "r": "wo bhi der se aaye.",
+         "d": "वो भी देर से आए।"
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on a living tradition",
+    "lead": "The poem is our own. In Vrindavan's Nidhivan, the Rang Mahal is made ready every evening with a bed, water and paan for Shri Radha and Krishna, and locked until morning (<a href=\"https://www.thedailyjagran.com/spiritual/nidhivan-mystery-why-no-one-stays-in-vrindavans-sacred-forest-after-dark-10336590\" target=\"_blank\" rel=\"noopener noreferrer\">report</a>).",
+    "notes": [
+     "Leaving Braj, he did send word that he would come back (<a href=\"https://vedabase.io/en/library/sb/10/39/35/\" target=\"_blank\" rel=\"noopener noreferrer\">Bhagavat 10.39.35</a>).",
+     "&quot;Wo gaye hi nahi&quot; is the faith of Vrindavan (<a href=\"https://vedabase.io/en/library/cc/antya/1/67/\" target=\"_blank\" rel=\"noopener noreferrer\">Chaitanya Charitamrita, Antya 1.67</a>), so the poem says &quot;Braj ye kehta hai&quot;."
+    ]
+   },
+   "review": "\"wo gaye hi nahi, bas zara der se ghar aate hain\", as Braj's faith and Nidhivan's evening seva.",
+   "turn": "&quot;Braj ye kehta hai, wo gaye hi nahi.&quot; For Braj he isn't gone. He's only late.",
+   "onScreen": "",
+   "music": "Almost nothing, a low night-time hum with one instrument. A flute comes from far away on &quot;Braj ye kehta hai&quot; and is still there at the end.",
+   "performance": "Quiet, the way people speak when the house is asleep. &quot;Lauti hoon&quot; is tired, and it isn't the first time. Don't say who has gone; everyone will put in their own person. The last line is hope, said very softly, and she half knows.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Baahar ki batti",
+    "caption": "Aap kiske liye batti jalti chhodte hain?",
+    "source": "Nidhivan, Vrindavan ki parampara",
+    "pinned": "Vrindavan ke Nidhivan mein aaj bhi har shaam Rang Mahal mein sej sajti hai aur paani rakha jaata hai. Braj maanta hai ki Kanha kabhi gaye hi nahi. Aap kiska intezaar karte hain?",
+    "youtube": "Baahar ki batti | Jo laute nahi, unke naam",
+    "tags": "#heerapadam #kanhakiduniya #vrindavan #krishna"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "रात बाहर की बत्ती जलती है,",
+     "roman": "Raat baahar ki batti jalti hai,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कोई अब तक नहीं है घर आया।",
+     "roman": "koi ab tak nahi hai ghar aaya."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "उसने जाते हुए कहा था बस,",
+     "roman": "Usne jaate hue kaha tha bas,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"सो न जाना, मैं जल्दी आऊँगा।\"",
+     "roman": "\"so na jaana, main jaldi aaunga.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "लोग कहते हैं, \"अब बुझा भी दो,\"",
+     "roman": "Log kehte hain, \"ab bujha bhi do,\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "मैं बटन तक गई हूँ, लौटी हूँ।",
+     "roman": "main button tak gayi hoon, lauti hoon."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "ब्रज में इक घर है, जिसमें अब भी रोज़",
+     "roman": "Braj mein ik ghar hai, jismein ab bhi roz"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "सेज सजती है, पानी रखते हैं।",
+     "roman": "sej sajti hai, paani rakhte hain."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कोई कहता नहीं वहाँ आ कर,",
+     "roman": "Koi kehta nahi wahaan aa kar,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"जो गए हैं, वो अब न आएँगे।\"",
+     "roman": "\"jo gaye hain, wo ab na aayenge.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "ब्रज ये कहता है, वो गए ही नहीं,",
+     "roman": "Braj ye kehta hai, wo gaye hi nahi,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "बस ज़रा देर से घर आते हैं।",
+     "roman": "bas zara der se ghar aate hain."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "माधव, उस बत्ती को मैं जलने दूँ?",
+     "roman": "Madhav, us batti ko main jalne doon?"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "क्या पता, वो भी देर से आए।",
+     "roman": "Kya pata, wo bhi der se aaye."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 230,
+   "id": "KKD_10",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 10,
+   "title": "Raat bhar \"sorry\"",
+   "roman": "Raat bhar \"sorry\"",
+   "speaker": "Shri Radha",
+   "channel": "@heerapadam",
+   "seconds": 55,
+   "checked": "31 December 2026",
+   "mood": "Maan, romance",
+   "who": "For anyone who has typed sorry and deleted it",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 10 Shri Radha Maan, romance",
+   "poem": true,
+   "revised": 1798727700000,
+   "hooks": {
+    "A": {
+     "type": "Viewer's wound",
+     "text": "Raat bhar \"sorry\" likha maine, mitaaya raat bhar,",
+     "lines": [
+      {
+       "r": "Raat bhar \"sorry\" likha maine, mitaaya raat bhar,",
+       "d": "रात भर \"सॉरी\" लिखा मैंने, मिटाया रात भर,",
+       "subs": [
+        {
+         "r": "Raat bhar \"sorry\" likha maine,",
+         "d": "रात भर \"सॉरी\" लिखा मैंने,"
+        },
+        {
+         "r": "mitaaya raat bhar,",
+         "d": "मिटाया रात भर,"
+        }
+       ]
+      },
+      {
+       "r": "\"typing\" dikhta raha uska bhi, phir wo ruk gaya.",
+       "d": "\"टाइपिंग\" दिखता रहा उसका भी, फिर वो रुक गया।",
+       "subs": [
+        {
+         "r": "\"typing\" dikhta raha uska bhi,",
+         "d": "\"टाइपिंग\" दिखता रहा उसका भी,"
+        },
+        {
+         "r": "phir wo ruk gaya.",
+         "d": "फिर वो रुक गया।"
+        }
+       ]
+      }
+     ],
+     "words": 108,
+     "seconds": 54.5
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Raat bhar \"sorry\" likha maine, mitaaya raat bhar,",
+       "d": "रात भर \"सॉरी\" लिखा मैंने, मिटाया रात भर,",
+       "subs": [
+        {
+         "r": "Raat bhar \"sorry\" likha maine,",
+         "d": "रात भर \"सॉरी\" लिखा मैंने,"
+        },
+        {
+         "r": "mitaaya raat bhar,",
+         "d": "मिटाया रात भर,"
+        }
+       ]
+      },
+      {
+       "r": "\"typing\" dikhta raha uska bhi, phir wo ruk gaya.",
+       "d": "\"टाइपिंग\" दिखता रहा उसका भी, फिर वो रुक गया।",
+       "subs": [
+        {
+         "r": "\"typing\" dikhta raha uska bhi,",
+         "d": "\"टाइपिंग\" दिखता रहा उसका भी,"
+        },
+        {
+         "r": "phir wo ruk gaya.",
+         "d": "फिर वो रुक गया।"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Phone ulta rakh diya, uth kar rasoi mein gayi,",
+       "d": "फ़ोन उल्टा रख दिया, उठ कर रसोई में गई,",
+       "subs": [
+        {
+         "r": "Phone ulta rakh diya,",
+         "d": "फ़ोन उल्टा रख दिया,"
+        },
+        {
+         "r": "uth kar rasoi mein gayi,",
+         "d": "उठ कर रसोई में गई,"
+        }
+       ]
+      },
+      {
+       "r": "sochti thi, \"wo bhi to ik baar jhuk sakta tha na.\"",
+       "d": "सोचती थी, \"वो भी तो इक बार झुक सकता था ना।\"",
+       "subs": [
+        {
+         "r": "sochti thi, \"wo bhi to",
+         "d": "सोचती थी, \"वो भी तो"
+        },
+        {
+         "r": "ik baar jhuk sakta tha na.\"",
+         "d": "इक बार झुक सकता था ना।\""
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Geet likhte-likhte ik din ruk gaye Jaydev bhi,",
+       "d": "गीत लिखते-लिखते इक दिन रुक गए जयदेव भी,",
+       "subs": [
+        {
+         "r": "Geet likhte-likhte ik din",
+         "d": "गीत लिखते-लिखते इक दिन"
+        },
+        {
+         "r": "ruk gaye Jaydev bhi,",
+         "d": "रुक गए जयदेव भी,"
+        }
+       ]
+      },
+      {
+       "r": "Radhika ke saamne Kanha jhukein, kaise likhein?",
+       "d": "राधिका के सामने कान्हा झुकें, कैसे लिखें?",
+       "subs": [
+        {
+         "r": "Radhika ke saamne",
+         "d": "राधिका के सामने"
+        },
+        {
+         "r": "Kanha jhukein, kaise likhein?",
+         "d": "कान्हा झुकें, कैसे लिखें?"
+        }
+       ]
+      },
+      {
+       "r": "Chhod kar panna adhoora, wo nahaane ko gaye,",
+       "d": "छोड़ कर पन्ना अधूरा, वो नहाने को गए,",
+       "subs": [
+        {
+         "r": "Chhod kar panna adhoora,",
+         "d": "छोड़ कर पन्ना अधूरा,"
+        },
+        {
+         "r": "wo nahaane ko gaye,",
+         "d": "वो नहाने को गए,"
+        }
+       ]
+      },
+      {
+       "r": "laut kar dekha, likhi thi pankti poori, saamne.",
+       "d": "लौट कर देखा, लिखी थी पंक्ति पूरी, सामने।",
+       "subs": [
+        {
+         "r": "laut kar dekha, likhi thi",
+         "d": "लौट कर देखा, लिखी थी"
+        },
+        {
+         "r": "pankti poori, saamne.",
+         "d": "पंक्ति पूरी, सामने।"
+        }
+       ]
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Kehte hain, Kanha ne aa kar khud likhi thi pankti wo,",
+       "d": "कहते हैं, कान्हा ने आ कर ख़ुद लिखी थी पंक्ति वो,",
+       "subs": [
+        {
+         "r": "Kehte hain, Kanha ne aa kar",
+         "d": "कहते हैं, कान्हा ने आ कर"
+        },
+        {
+         "r": "khud likhi thi pankti wo,",
+         "d": "ख़ुद लिखी थी पंक्ति वो,"
+        }
+       ],
+       "turn": true
+      },
+      {
+       "r": "prem mein jhuk kar wo chhote ho gaye the kya kabhi?",
+       "d": "प्रेम में झुक कर वो छोटे हो गए थे क्या कभी?",
+       "subs": [
+        {
+         "r": "prem mein jhuk kar wo chhote",
+         "d": "प्रेम में झुक कर वो छोटे"
+        },
+        {
+         "r": "ho gaye the kya kabhi?",
+         "d": "हो गए थे क्या कभी?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Chai le kar main bhi lauti, phone seedha jab kiya,",
+       "d": "चाय ले कर मैं भी लौटी, फ़ोन सीधा जब किया,",
+       "subs": [
+        {
+         "r": "Chai le kar main bhi lauti,",
+         "d": "चाय ले कर मैं भी लौटी,"
+        },
+        {
+         "r": "phone seedha jab kiya,",
+         "d": "फ़ोन सीधा जब किया,"
+        }
+       ]
+      },
+      {
+       "r": "saamne uska likha tha, \"yaar, galti meri thi.\"",
+       "d": "सामने उसका लिखा था, \"यार, ग़लती मेरी थी।\"",
+       "subs": [
+        {
+         "r": "saamne uska likha tha,",
+         "d": "सामने उसका लिखा था,"
+        },
+        {
+         "r": "\"yaar, galti meri thi.\"",
+         "d": "\"यार, ग़लती मेरी थी।\""
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on tradition",
+    "lead": "The poem is our own. In Jayadev's Geet Govind (Ashtapadi 19) Krishna asks Shri Radha to place her feet on his head, &quot;dehi pada pallavam udaaram&quot;. The story goes that Jayadev couldn't write it, went to bathe, and found the line written (<a href=\"https://natyasutraonline.com/gita-govinda/epic/gods-writings-prabandh19\" target=\"_blank\" rel=\"noopener noreferrer\">one telling</a>).",
+    "notes": [
+     "It is a legend, so the voice says &quot;kehte hain&quot;.",
+     "In some versions it is Lord Jagannath who writes it."
+    ]
+   },
+   "review": "\"Kanha ne aa kar khud likhi thi\", where some versions say Lord Jagannath.",
+   "turn": "&quot;Kehte hain, Kanha ne aa kar khud likhi thi pankti wo.&quot; The one everybody bows to wrote the line about bowing.",
+   "onScreen": "Show the chat only from behind her hand or as a blurred glow until the last line. &quot;Yaar, galti meri thi&quot; is the first message anyone can read.",
+   "music": "Restless and small at the start, like a phone lighting up in the dark. It settles on &quot;Geet likhte-likhte&quot;, holds its breath on &quot;laut kar dekha&quot;, and opens on the last line.",
+   "performance": "The first couplet is tired and a bit stubborn. &quot;Jhuk sakta tha na&quot; is a complaint, so let it be unfair. Tell Jayadev's story like a secret. Say &quot;yaar, galti meri thi&quot; in his plain voice, with no drama at all.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Pehle kaun jhukega?",
+    "caption": "Use bhejiye jise aapne \"sorry\" likh kar mita diya tha.",
+    "source": "Jayadev, Geet Govind (Ashtapadi 19)",
+    "pinned": "Geet Govind mein Krishna Shri Radha se kehte hain: \"dehi pada pallavam udaaram\". Kehte hain ye pankti Jayadev likh nahi paaye, aur Bhagwaan khud likh gaye. Aap dono mein pehle kaun jhukta hai?",
+    "youtube": "Raat bhar sorry likha, mitaaya | Radha Krishna kavita",
+    "tags": "#heerapadam #kanhakiduniya #radhakrishna #geetgovind"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "रात भर \"सॉरी\" लिखा मैंने, मिटाया रात भर,",
+     "roman": "Raat bhar \"sorry\" likha maine, mitaaya raat bhar,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"टाइपिंग\" दिखता रहा उसका भी, फिर वो रुक गया।",
+     "roman": "\"typing\" dikhta raha uska bhi, phir wo ruk gaya."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ोन उल्टा रख दिया, उठ कर रसोई में गई,",
+     "roman": "Phone ulta rakh diya, uth kar rasoi mein gayi,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "सोचती थी, \"वो भी तो इक बार झुक सकता था ना।\"",
+     "roman": "sochti thi, \"wo bhi to ik baar jhuk sakta tha na.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "गीत लिखते-लिखते इक दिन रुक गए जयदेव भी,",
+     "roman": "Geet likhte-likhte ik din ruk gaye Jaydev bhi,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "राधिका के सामने कान्हा झुकें, कैसे लिखें?",
+     "roman": "Radhika ke saamne Kanha jhukein, kaise likhein?"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "छोड़ कर पन्ना अधूरा, वो नहाने को गए,",
+     "roman": "Chhod kar panna adhoora, wo nahaane ko gaye,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "लौट कर देखा, लिखी थी पंक्ति पूरी, सामने।",
+     "roman": "laut kar dekha, likhi thi pankti poori, saamne."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कहते हैं, कान्हा ने आ कर ख़ुद लिखी थी पंक्ति वो,",
+     "roman": "Kehte hain, Kanha ne aa kar khud likhi thi pankti wo,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "प्रेम में झुक कर वो छोटे हो गए थे क्या कभी?",
+     "roman": "prem mein jhuk kar wo chhote ho gaye the kya kabhi?"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "चाय ले कर मैं भी लौटी, फ़ोन सीधा जब किया,",
+     "roman": "Chai le kar main bhi lauti, phone seedha jab kiya,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "सामने उसका लिखा था, \"यार, ग़लती मेरी थी।\"",
+     "roman": "saamne uska likha tha, \"yaar, galti meri thi.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
     }
    ]
   },
@@ -3042,45 +4199,44 @@ window.HEERA_KANHA = {
    "ep": 11,
    "title": "Das-bees dil",
    "roman": "Das-bees dil",
-   "speaker": "Verse",
+   "speaker": "Surdas se",
    "channel": "@heerapadam",
-   "seconds": 28,
+   "seconds": 41,
    "checked": "31 December 2026",
    "mood": "Wit and ache",
-   "who": "For anyone whose one heart is already given",
+   "who": "For everyone who has been told to move on",
    "idea": "",
    "views": null,
    "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 11 Verse Wit and ache",
-   "old": true,
+   "keywords": "kanha ki duniya krishna radha episode 11 Surdas se Wit and ache",
+   "poem": true,
+   "revised": 1798727700000,
    "hooks": {
     "A": {
-     "type": "Poet's line, in our Hindi",
-     "text": "Hamaare paas das-bees dil nahi, Udho.",
-     "lines": [
-      {
-       "r": "Hamaare paas das-bees dil nahi, Udho.",
-       "d": "हमारे पास दस-बीस दिल नहीं, ऊधो।"
-      }
-     ],
-     "words": 46,
-     "seconds": 27.6
-    },
-    "B": {
      "type": "Scene",
-     "text": "Udho aaye the, gopiyon ko yog sikhaane.",
+     "text": "Dost ne phone mera le ke kaha,",
      "lines": [
       {
-       "r": "Udho aaye the,",
-       "d": "ऊधो आए थे,"
+       "r": "Dost ne phone mera le ke kaha,",
+       "d": "दोस्त ने फ़ोन मेरा ले के कहा,",
+       "subs": [
+        {
+         "r": "Dost ne phone mera",
+         "d": "दोस्त ने फ़ोन मेरा"
+        },
+        {
+         "r": "le ke kaha,",
+         "d": "ले के कहा,"
+        }
+       ]
       },
       {
-       "r": "gopiyon ko yog sikhaane.",
-       "d": "गोपियों को योग सिखाने।"
+       "r": "\"Dekh, das-bees hain yahaan ladke.\"",
+       "d": "\"देख, दस-बीस हैं यहाँ लड़के।\""
       }
      ],
-     "words": 47,
-     "seconds": 28
+     "words": 76,
+     "seconds": 40.8
     }
    },
    "beats": [
@@ -3089,8 +4245,440 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Hamaare paas das-bees dil nahi, Udho.",
-       "d": "हमारे पास दस-बीस दिल नहीं, ऊधो।"
+       "r": "Dost ne phone mera le ke kaha,",
+       "d": "दोस्त ने फ़ोन मेरा ले के कहा,",
+       "subs": [
+        {
+         "r": "Dost ne phone mera",
+         "d": "दोस्त ने फ़ोन मेरा"
+        },
+        {
+         "r": "le ke kaha,",
+         "d": "ले के कहा,"
+        }
+       ]
+      },
+      {
+       "r": "\"Dekh, das-bees hain yahaan ladke.\"",
+       "d": "\"देख, दस-बीस हैं यहाँ लड़के।\""
+      }
+     ]
+    },
+    {
+     "beat": "WELCOME",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Kanha ki duniya mein... swaagat hai.",
+       "d": "कान्हा की दुनिया में... स्वागत है।"
+      }
+     ]
+    },
+    {
+     "beat": "WOUND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "\"Ek ko bhool, aage badh bhi ja,\"",
+       "d": "\"एक को भूल, आगे बढ़ भी जा,\"",
+       "subs": [
+        {
+         "r": "\"Ek ko bhool,",
+         "d": "\"एक को भूल,"
+        },
+        {
+         "r": "aage badh bhi ja,\"",
+         "d": "आगे बढ़ भी जा,\""
+        }
+       ]
+      },
+      {
+       "r": "pyaar se hi kaha tha usne bhi.",
+       "d": "प्यार से ही कहा था उसने भी।",
+       "subs": [
+        {
+         "r": "pyaar se hi",
+         "d": "प्यार से ही"
+        },
+        {
+         "r": "kaha tha usne bhi.",
+         "d": "कहा था उसने भी।"
+        }
+       ]
+      },
+      {
+       "pause": "a small breath"
+      }
+     ]
+    },
+    {
+     "beat": "SCENE",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Gopiyon se bhi yoon hi Udho ne",
+       "d": "गोपियों से भी यूँ ही ऊधो ने",
+       "subs": [
+        {
+         "r": "Gopiyon se bhi",
+         "d": "गोपियों से भी"
+        },
+        {
+         "r": "yoon hi Udho ne",
+         "d": "यूँ ही ऊधो ने"
+        }
+       ]
+      },
+      {
+       "r": "aa ke bola tha, \"Shyam ko chhodo.\"",
+       "d": "आ के बोला था, \"श्याम को छोड़ो।\"",
+       "subs": [
+        {
+         "r": "aa ke bola tha,",
+         "d": "आ के बोला था,"
+        },
+        {
+         "r": "\"Shyam ko chhodo.\"",
+         "d": "\"श्याम को छोड़ो।\""
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "beat": "TURN",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Gopiyaan boleen, \"man nahi das-bees,",
+       "d": "गोपियाँ बोलीं, \"मन नहीं दस-बीस,",
+       "subs": [
+        {
+         "r": "Gopiyaan boleen,",
+         "d": "गोपियाँ बोलीं,"
+        },
+        {
+         "r": "\"man nahi das-bees,",
+         "d": "\"मन नहीं दस-बीस,"
+        }
+       ]
+      },
+      {
+       "r": "ek tha, Shyam le gaye usko.\"",
+       "d": "एक था, श्याम ले गए उसको।\"",
+       "subs": [
+        {
+         "r": "ek tha,",
+         "d": "एक था,"
+        },
+        {
+         "r": "Shyam le gaye usko.\"",
+         "d": "श्याम ले गए उसको।\""
+        }
+       ],
+       "turn": true
+      },
+      {
+       "pause": "one full breath"
+      }
+     ]
+    },
+    {
+     "beat": "LAND",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Phone waapas liya, kaha usse,",
+       "d": "फ़ोन वापस लिया, कहा उससे,",
+       "subs": [
+        {
+         "r": "Phone waapas liya,",
+         "d": "फ़ोन वापस लिया,"
+        },
+        {
+         "r": "kaha usse,",
+         "d": "कहा उससे,"
+        }
+       ]
+      },
+      {
+       "r": "\"ladke das-bees hain, magar dil ek.",
+       "d": "\"लड़के दस-बीस हैं, मगर दिल एक।",
+       "subs": [
+        {
+         "r": "\"ladke das-bees hain,",
+         "d": "\"लड़के दस-बीस हैं,"
+        },
+        {
+         "r": "magar dil ek.",
+         "d": "मगर दिल एक।"
+        }
+       ]
+      },
+      {
+       "r": "Aur wo ek bhi kahaan hai yahaan,",
+       "d": "और वो एक भी कहाँ है यहाँ,",
+       "subs": [
+        {
+         "r": "Aur wo ek bhi",
+         "d": "और वो एक भी"
+        },
+        {
+         "r": "kahaan hai yahaan,",
+         "d": "कहाँ है यहाँ,"
+        }
+       ]
+      },
+      {
+       "r": "jisko bhooloon, usi ke paas hai wo.\"",
+       "d": "जिसको भूलूँ, उसी के पास है वो।\"",
+       "subs": [
+        {
+         "r": "jisko bhooloon,",
+         "d": "जिसको भूलूँ,"
+        },
+        {
+         "r": "usi ke paas hai wo.\"",
+         "d": "उसी के पास है वो।\""
+        }
+       ]
+      },
+      {
+       "pause": "silence"
+      }
+     ]
+    },
+    {
+     "beat": "OUTRO",
+     "wrap": true,
+     "lines": [
+      {
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
+      },
+      {
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
+      }
+     ]
+    }
+   ],
+   "source": {
+    "kind": "ours, on a poet",
+    "lead": "The poem is our own. The gopis' answer is Surdas, Bhramar Geet: &quot;Udho, man naahin das bees / ek huto so gayo Syam sang, ko aaraadhe Ees&quot; (<a href=\"https://archive.org/download/in.ernet.dli.2015.308895/2015.308895.Bhramar-Geetsar_djvu.txt\" target=\"_blank\" rel=\"noopener noreferrer\">printed edition, scanned text</a>).",
+    "notes": [
+     "Many people know it as &quot;man <strong>na bhaye</strong> das bees&quot;. The pinned comment gives both.",
+     "&quot;Shyam ko chhodo&quot; is our short form of Udho's lesson: he asks them to turn from Krishna's form to the formless."
+    ]
+   },
+   "review": "",
+   "turn": "&quot;Ek tha, Shyam le gaye usko.&quot; The friend counts boys, and the gopis count hearts.",
+   "onScreen": "",
+   "music": "Light, quick plucks under the friend. On &quot;Ek tha&quot; everything falls away to one held note, and it doesn't come back.",
+   "performance": "The friend is funny and kind, never the villain. Say &quot;das-bees&quot; the same way both times so the echo lands. The wit lasts until &quot;magar dil ek&quot;. The last couplet is slower, still almost a joke.",
+   "phonetics": "",
+   "publish": {
+    "cover": "Das-bees dil?",
+    "caption": "Us dost ko tag kijiye jo kehta hai, \"move on kar le\".",
+    "source": "Surdas, Bhramar Geet",
+    "pinned": "Surdas: \"Udho, man naahin das bees (kahin-kahin: na bhaye das bees), ek huto so gayo Syam sang.\" Gopiyon ka ek hi man tha, wo Shyam le gaye. Aapka dil kiske paas hai?",
+    "youtube": "Udho, man na bhaye das bees | Move on? | Surdas",
+    "tags": "#heerapadam #kanhakiduniya #surdas #moveon"
+   },
+   "segments": [
+    {
+     "start": 0,
+     "end": 0,
+     "text": "दोस्त ने फ़ोन मेरा ले के कहा,",
+     "roman": "Dost ne phone mera le ke kaha,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"देख, दस-बीस हैं यहाँ लड़के।\"",
+     "roman": "\"Dekh, das-bees hain yahaan ladke.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "कान्हा की दुनिया में... स्वागत है।",
+     "roman": "Kanha ki duniya mein... swaagat hai."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"एक को भूल, आगे बढ़ भी जा,\"",
+     "roman": "\"Ek ko bhool, aage badh bhi ja,\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "प्यार से ही कहा था उसने भी।",
+     "roman": "pyaar se hi kaha tha usne bhi."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "गोपियों से भी यूँ ही ऊधो ने",
+     "roman": "Gopiyon se bhi yoon hi Udho ne"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "आ के बोला था, \"श्याम को छोड़ो।\"",
+     "roman": "aa ke bola tha, \"Shyam ko chhodo.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "गोपियाँ बोलीं, \"मन नहीं दस-बीस,",
+     "roman": "Gopiyaan boleen, \"man nahi das-bees,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "एक था, श्याम ले गए उसको।\"",
+     "roman": "ek tha, Shyam le gaye usko.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ोन वापस लिया, कहा उससे,",
+     "roman": "Phone waapas liya, kaha usse,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "\"लड़के दस-बीस हैं, मगर दिल एक।",
+     "roman": "\"ladke das-bees hain, magar dil ek."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "और वो एक भी कहाँ है यहाँ,",
+     "roman": "Aur wo ek bhi kahaan hai yahaan,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "जिसको भूलूँ, उसी के पास है वो।\"",
+     "roman": "jisko bhooloon, usi ke paas hai wo.\""
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
+    }
+   ]
+  },
+  {
+   "n": 232,
+   "id": "KKD_12",
+   "platform": "kanha",
+   "kind": "talk",
+   "language": "Hindi",
+   "ep": 12,
+   "title": "Dheere chali",
+   "roman": "Dheere chali",
+   "speaker": "Shri Radha",
+   "channel": "@heerapadam",
+   "seconds": 55,
+   "checked": "31 December 2026",
+   "mood": "Maan, play",
+   "who": "For anyone who walks off angry, but slowly",
+   "idea": "",
+   "views": null,
+   "likes": null,
+   "keywords": "kanha ki duniya krishna radha episode 12 Shri Radha Maan, play",
+   "poem": true,
+   "revised": 1798727700000,
+   "hooks": {
+    "A": {
+     "type": "Scene",
+     "text": "Rooth kar aage chali thi main, magar dheere chali,",
+     "lines": [
+      {
+       "r": "Rooth kar aage chali thi main, magar dheere chali,",
+       "d": "रूठ कर आगे चली थी मैं, मगर धीरे चली,",
+       "subs": [
+        {
+         "r": "Rooth kar aage chali thi main,",
+         "d": "रूठ कर आगे चली थी मैं,"
+        },
+        {
+         "r": "magar dheere chali,",
+         "d": "मगर धीरे चली,"
+        }
+       ]
+      },
+      {
+       "r": "peechhe-peechhe uske qadmon ki bhi aahat saath thi.",
+       "d": "पीछे-पीछे उसके क़दमों की भी आहट साथ थी।",
+       "subs": [
+        {
+         "r": "peechhe-peechhe uske",
+         "d": "पीछे-पीछे उसके"
+        },
+        {
+         "r": "qadmon ki bhi aahat saath thi.",
+         "d": "क़दमों की भी आहट साथ थी।"
+        }
+       ]
+      }
+     ],
+     "words": 109,
+     "seconds": 54.9
+    }
+   },
+   "beats": [
+    {
+     "beat": "HOOK",
+     "wrap": false,
+     "lines": [
+      {
+       "r": "Rooth kar aage chali thi main, magar dheere chali,",
+       "d": "रूठ कर आगे चली थी मैं, मगर धीरे चली,",
+       "subs": [
+        {
+         "r": "Rooth kar aage chali thi main,",
+         "d": "रूठ कर आगे चली थी मैं,"
+        },
+        {
+         "r": "magar dheere chali,",
+         "d": "मगर धीरे चली,"
+        }
+       ]
+      },
+      {
+       "r": "peechhe-peechhe uske qadmon ki bhi aahat saath thi.",
+       "d": "पीछे-पीछे उसके क़दमों की भी आहट साथ थी।",
+       "subs": [
+        {
+         "r": "peechhe-peechhe uske",
+         "d": "पीछे-पीछे उसके"
+        },
+        {
+         "r": "qadmon ki bhi aahat saath thi.",
+         "d": "क़दमों की भी आहट साथ थी।"
+        }
+       ]
       }
      ]
     },
@@ -3109,27 +4697,63 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Surdas ke ek pad mein...",
-       "d": "सूरदास के एक पद में..."
+       "r": "Radhika bhi yoon hi roothi thin, na palteen ek baar,",
+       "d": "राधिका भी यूँ ही रूठी थीं, न पलटीं एक बार,",
+       "subs": [
+        {
+         "r": "Radhika bhi yoon hi roothi thin,",
+         "d": "राधिका भी यूँ ही रूठी थीं,"
+        },
+        {
+         "r": "na palteen ek baar,",
+         "d": "न पलटीं एक बार,"
+        }
+       ]
       },
       {
-       "r": "Krishna Mathura ja chuke the.",
-       "d": "कृष्ण मथुरा जा चुके थे।"
+       "r": "baansuri bajti rahi, Kanha bulaate hi rahe.",
+       "d": "बाँसुरी बजती रही, कान्हा बुलाते ही रहे।",
+       "subs": [
+        {
+         "r": "baansuri bajti rahi,",
+         "d": "बाँसुरी बजती रही,"
+        },
+        {
+         "r": "Kanha bulaate hi rahe.",
+         "d": "कान्हा बुलाते ही रहे।"
+        }
+       ]
       },
       {
-       "r": "Udho gopiyon ko yog sikhaane aaye.",
-       "d": "ऊधो गोपियों को योग सिखाने आए।"
+       "r": "Phool la kar raaste mein rakh diye, dekha nahi,",
+       "d": "फूल ला कर रास्ते में रख दिए, देखा नहीं,",
+       "subs": [
+        {
+         "r": "Phool la kar raaste mein",
+         "d": "फूल ला कर रास्ते में"
+        },
+        {
+         "r": "rakh diye, dekha nahi,",
+         "d": "रख दिए, देखा नहीं,"
+        }
+       ]
       },
       {
-       "r": "Gopiyaan boleen,",
-       "d": "गोपियाँ बोलीं,"
+       "r": "par qadam unke bhi us din kuch zara dheeme hi the.",
+       "d": "पर क़दम उनके भी उस दिन कुछ ज़रा धीमे ही थे।",
+       "subs": [
+        {
+         "r": "par qadam unke bhi us din",
+         "d": "पर क़दम उनके भी उस दिन"
+        },
+        {
+         "r": "kuch zara dheeme hi the.",
+         "d": "कुछ ज़रा धीमे ही थे।"
+        }
+       ]
       },
       {
-       "r": "\"Udho, man naahin das bees.\"",
-       "d": "\"ऊधो, मन नाहीं दस बीस।\""
-      },
-      {
-       "pause": "hush 0.6 s"
+       "pause": "a small breath"
       }
      ]
     },
@@ -3138,13 +4762,36 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Ek hi tha...",
-       "d": "एक ही था..."
+       "r": "Aur phir peechhe se wo aahat achaanak ruk gayi,",
+       "d": "और फिर पीछे से वो आहट अचानक रुक गई,",
+       "subs": [
+        {
+         "r": "Aur phir peechhe se wo aahat",
+         "d": "और फिर पीछे से वो आहट"
+        },
+        {
+         "r": "achaanak ruk gayi,",
+         "d": "अचानक रुक गई,"
+        }
+       ]
       },
       {
-       "r": "wo Shyam ke saath chala gaya.",
-       "d": "वो श्याम के साथ चला गया।",
+       "r": "baansuri se jo na palteen, is khamoshi se mudeen.",
+       "d": "बाँसुरी से जो न पलटीं, इस ख़मोशी से मुड़ीं।",
+       "subs": [
+        {
+         "r": "baansuri se jo na palteen,",
+         "d": "बाँसुरी से जो न पलटीं,"
+        },
+        {
+         "r": "is khamoshi se mudeen.",
+         "d": "इस ख़मोशी से मुड़ीं।"
+        }
+       ],
        "turn": true
+      },
+      {
+       "pause": "one full breath"
       }
      ]
     },
@@ -3153,15 +4800,63 @@ window.HEERA_KANHA = {
      "wrap": false,
      "lines": [
       {
-       "r": "Ab tumhaare Ishwar ko...",
-       "d": "अब तुम्हारे ईश्वर को..."
+       "r": "Main bhi ghabra kar mudi, aahat jo uski ruk gayi,",
+       "d": "मैं भी घबरा कर मुड़ी, आहट जो उसकी रुक गई,",
+       "subs": [
+        {
+         "r": "Main bhi ghabra kar mudi,",
+         "d": "मैं भी घबरा कर मुड़ी,"
+        },
+        {
+         "r": "aahat jo uski ruk gayi,",
+         "d": "आहट जो उसकी रुक गई,"
+        }
+       ]
       },
       {
-       "r": "kis dil se poojein?",
-       "d": "किस दिल से पूजें?"
+       "r": "wo to joote ka khula feeta tha baitha baandhne.",
+       "d": "वो तो जूते का खुला फ़ीता था बैठा बाँधने।",
+       "subs": [
+        {
+         "r": "wo to joote ka khula feeta",
+         "d": "वो तो जूते का खुला फ़ीता"
+        },
+        {
+         "r": "tha baitha baandhne.",
+         "d": "था बैठा बाँधने।"
+        }
+       ]
       },
       {
-       "pause": "silence 0.7 s"
+       "r": "Usne poochha, \"ab bhi gussa?\" Maine bola, \"haan, bahut,\"",
+       "d": "उसने पूछा, \"अब भी ग़ुस्सा?\" मैंने बोला, \"हाँ, बहुत,\"",
+       "subs": [
+        {
+         "r": "Usne poochha, \"ab bhi gussa?\"",
+         "d": "उसने पूछा, \"अब भी ग़ुस्सा?\""
+        },
+        {
+         "r": "Maine bola, \"haan, bahut,\"",
+         "d": "मैंने बोला, \"हाँ, बहुत,\""
+        }
+       ]
+      },
+      {
+       "r": "aur phir aage chali main, aur bhi dheere chali.",
+       "d": "और फिर आगे चली मैं, और भी धीरे चली।",
+       "subs": [
+        {
+         "r": "aur phir aage chali main,",
+         "d": "और फिर आगे चली मैं,"
+        },
+        {
+         "r": "aur bhi dheere chali.",
+         "d": "और भी धीरे चली।"
+        }
+       ]
+      },
+      {
+       "pause": "silence"
       }
      ]
     },
@@ -3170,297 +4865,59 @@ window.HEERA_KANHA = {
      "wrap": true,
      "lines": [
       {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
+       "r": "Thake hue ho kabhi, to yahaan chale aana.",
+       "d": "थके हुए हो कभी, तो यहाँ चले आना।",
+       "subs": [
+        {
+         "r": "Thake hue ho kabhi,",
+         "d": "थके हुए हो कभी,"
+        },
+        {
+         "r": "to yahaan chale aana.",
+         "d": "तो यहाँ चले आना।"
+        }
+       ]
       },
       {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
-      }
-     ]
-    }
-   ],
-   "source": {
-    "kind": "poet",
-    "lead": "Surdas, Bhramar Geet: &quot;Udho, man naahin das bees / ek huto so gayo Syam sang, ko aaraadhe Ees&quot; (<a href=\"https://archive.org/download/in.ernet.dli.2015.308895/2015.308895.Bhramar-Geetsar_djvu.txt\" target=\"_blank\" rel=\"noopener noreferrer\">printed edition, scanned text</a>).",
-    "notes": [
-     "Many people know it as &quot;man <strong>na bhaye</strong> das bees&quot;. The pinned comment gives both, so nobody corrects us.",
-     "Surdas says &quot;man&quot; (mind and heart). &quot;Dil&quot; in the hook is our Hindi."
-    ]
-   },
-   "review": "",
-   "turn": "&quot;wo Shyam ke saath chala gaya.&quot;",
-   "onScreen": "",
-   "music": "Light, witty santoor plucks. On &quot;Ek hi tha&quot; everything falls away to one held note.",
-   "performance": "Wit first, with a raised eyebrow. The wit gives out on &quot;Ek hi tha&quot;. The last line is a real question.",
-   "phonetics": "&quot;naa-heen&quot;, with a nasal ending.",
-   "publish": {
-    "cover": "Das-bees dil nahi",
-    "caption": "Gopiyon ka ek jawaab, Surdas ki kalam se. Aapka ek dil kiske saath gaya?",
-    "source": "Surdas, Bhramar Geet",
-    "pinned": "Surdas: \"Udho, man naahin das bees (kahin-kahin: na bhaye das bees). Ek huto so gayo Syam sang, ko aaraadhe Ees.\" Ek hi man tha, wo Shyam ke saath gaya. Ab Ishwar ko kaun pooje?",
-    "youtube": "Udho, man na bhaye das bees | Surdas, Bhramar Geet",
-    "tags": "#heerapadam #kanhakiduniya #surdas #bhramargeet #krishna"
-   },
-   "segments": [
-    {
-     "start": 0,
-     "end": 0,
-     "text": "हमारे पास दस-बीस दिल नहीं, ऊधो।",
-     "roman": "Hamaare paas das-bees dil nahi, Udho."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की दुनिया में... स्वागत है।",
-     "roman": "Kanha ki duniya mein... swaagat hai."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "सूरदास के एक पद में...",
-     "roman": "Surdas ke ek pad mein..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कृष्ण मथुरा जा चुके थे।",
-     "roman": "Krishna Mathura ja chuke the."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "ऊधो गोपियों को योग सिखाने आए।",
-     "roman": "Udho gopiyon ko yog sikhaane aaye."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "गोपियाँ बोलीं,",
-     "roman": "Gopiyaan boleen,"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "\"ऊधो, मन नाहीं दस बीस।\"",
-     "roman": "\"Udho, man naahin das bees.\""
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "एक ही था...",
-     "roman": "Ek hi tha..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "वो श्याम के साथ चला गया।",
-     "roman": "wo Shyam ke saath chala gaya."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "अब तुम्हारे ईश्वर को...",
-     "roman": "Ab tumhaare Ishwar ko..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "किस दिल से पूजें?",
-     "roman": "kis dil se poojein?"
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
-    }
-   ]
-  },
-  {
-   "n": 232,
-   "id": "KKD_12",
-   "platform": "kanha",
-   "kind": "talk",
-   "language": "Hindi",
-   "ep": 12,
-   "title": "Nahi palteen",
-   "roman": "Nahi palteen",
-   "speaker": "Shri Radha",
-   "channel": "@heerapadam",
-   "seconds": 28,
-   "checked": "31 December 2026",
-   "mood": "Maan, play",
-   "who": "For anyone who has sulked and hoped to be followed",
-   "idea": "",
-   "views": null,
-   "likes": null,
-   "keywords": "kanha ki duniya krishna radha episode 12 Shri Radha Maan, play",
-   "old": true,
-   "hooks": {
-    "A": {
-     "type": "Scene",
-     "text": "Bansuri baji... Radha nahi palteen.",
-     "lines": [
-      {
-       "r": "Bansuri baji... Radha nahi palteen.",
-       "d": "बाँसुरी बजी... राधा नहीं पलटीं।"
-      }
-     ],
-     "words": 48,
-     "seconds": 28.4
-    },
-    "B": {
-     "type": "Scene",
-     "text": "\"Aaj nahi bolungi,\" Radha ne kaha.",
-     "lines": [
-      {
-       "r": "\"Aaj nahi bolungi,\" Radha ne kaha.",
-       "d": "\"आज नहीं बोलूँगी,\" राधा ने कहा।"
-      }
-     ],
-     "words": 49,
-     "seconds": 28.9
-    }
-   },
-   "beats": [
-    {
-     "beat": "HOOK",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Bansuri baji... Radha nahi palteen.",
-       "d": "बाँसुरी बजी... राधा नहीं पलटीं।"
-      }
-     ]
-    },
-    {
-     "beat": "WELCOME",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki duniya mein... swaagat hai.",
-       "d": "कान्हा की दुनिया में... स्वागत है।"
-      }
-     ]
-    },
-    {
-     "beat": "VERSE",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Yamuna kinaare roothi baithi thin,",
-       "d": "यमुना किनारे रूठी बैठी थीं,"
-      },
-      {
-       "r": "Kanha ki taraf peeth karke.",
-       "d": "कान्हा की तरफ़ पीठ करके।"
-      },
-      {
-       "r": "\"Aaj nahi bolungi.\"",
-       "d": "\"आज नहीं बोलूँगी।\""
-      },
-      {
-       "r": "Kadamb se phool gire...",
-       "d": "कदंब से फूल गिरे..."
-      },
-      {
-       "r": "nahi palteen.",
-       "d": "नहीं पलटीं।"
-      },
-      {
-       "r": "Kanha ne pukaara...",
-       "d": "कान्हा ने पुकारा..."
-      },
-      {
-       "r": "nahi palteen.",
-       "d": "नहीं पलटीं।"
-      },
-      {
-       "pause": "hush 0.8 s"
-      }
-     ]
-    },
-    {
-     "beat": "TURN",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Par baithin bhi bas itni door...",
-       "d": "पर बैठीं भी बस इतनी दूर...",
-       "turn": true
-      },
-      {
-       "r": "ki unki aahat sun sakein.",
-       "d": "कि उनकी आहट सुन सकें।"
-      }
-     ]
-    },
-    {
-     "beat": "LAND",
-     "wrap": false,
-     "lines": [
-      {
-       "r": "Roothna bhi ek bahaana hai...",
-       "d": "रूठना भी एक बहाना है..."
-      },
-      {
-       "r": "paas baithne ka.",
-       "d": "पास बैठने का।"
-      },
-      {
-       "pause": "silence 0.7 s"
-      }
-     ]
-    },
-    {
-     "beat": "OUTRO",
-     "wrap": true,
-     "lines": [
-      {
-       "r": "Kanha ki aur baatein sunni hon...",
-       "d": "कान्हा की और बातें सुननी हों..."
-      },
-      {
-       "r": "to follow kar lijiye.",
-       "d": "तो फ़ॉलो कर लीजिए।"
+       "r": "Follow kar lena.",
+       "d": "फ़ॉलो कर लेना।"
       }
      ]
     }
    ],
    "source": {
     "kind": "ours",
-    "lead": "An original verse on Radha's maan. The caption says it's our poem, so nobody takes it for scripture.",
+    "lead": "The poem is our own, on the feeling of Braj's maan leela, when Shri Radha is upset and waits to be coaxed. The scene isn't from scripture, and the pinned comment says so.",
     "notes": [
-     "Reel 30 also began from her sulking. That one said she sulks so that he'll coax her; this one says the sulking is an excuse to sit close."
+     "Reel 30 also began with her sulking. That one was about being coaxed. This one is about listening for the steps."
     ]
    },
    "review": "",
-   "turn": "&quot;Par baithin bhi bas itni door...&quot;",
+   "turn": "&quot;Baansuri se jo na palteen, is khamoshi se mudeen.&quot; His calling didn't turn her. The moment he stopped following did.",
    "onScreen": "",
-   "music": "A solo flute that calls once before each &quot;nahi palteen&quot; and gets no answer. On the turn a second instrument (santoor) finally answers it.",
-   "performance": "Each &quot;nahi palteen&quot; is a little softer than the last, with a smile beginning in the third.",
+   "music": "A walking rhythm with a flute that calls and gets no answer. Everything stops with the footsteps. It starts again on &quot;aur phir aage chali main&quot;, slower.",
+   "performance": "Proud and amused at yourself. &quot;Magar dheere chali&quot; is a confession out of the side of the mouth. Leave real silence after &quot;ruk gayi&quot;. The shoelace is the laugh. In the last line slow down on each word of &quot;aur bhi dheere chali&quot;.",
    "phonetics": "",
    "publish": {
-    "cover": "Radha kyun nahi palteen?",
-    "caption": "Radha ji ke maan par hamaari ek chhoti kavita. Aap rooth kar kitni door baithte hain?",
+    "cover": "Rooth kar, magar dheere",
+    "caption": "Use bhejiye jo rooth kar bhi dheere chalta hai, taaki aap saath aa sakein.",
     "source": "HeeraPadam ki kavita",
-    "pinned": "Ye kavita hamaari hai, Braj ki maan leela ki bhaavna par. \"Maan\" yaani wo narmi bhari naaraazgi jo manaaye jaane ka intezaar karti hai.",
-    "youtube": "Radha nahi palteen | Radha Krishna kavita",
+    "pinned": "Ye kavita hamaari hai, Braj ki maan leela ki bhaavna par. Aap rooth kar tez chalte hain ya dheere?",
+    "youtube": "Rooth kar chali, magar dheere | Radha Krishna kavita",
     "tags": "#heerapadam #kanhakiduniya #radhakrishna #hindikavita"
    },
    "segments": [
     {
      "start": 0,
      "end": 0,
-     "text": "बाँसुरी बजी... राधा नहीं पलटीं।",
-     "roman": "Bansuri baji... Radha nahi palteen."
+     "text": "रूठ कर आगे चली थी मैं, मगर धीरे चली,",
+     "roman": "Rooth kar aage chali thi main, magar dheere chali,"
+    },
+    {
+     "start": 0,
+     "end": 0,
+     "text": "पीछे-पीछे उसके क़दमों की भी आहट साथ थी।",
+     "roman": "peechhe-peechhe uske qadmon ki bhi aahat saath thi."
     },
     {
      "start": 0,
@@ -3471,80 +4928,74 @@ window.HEERA_KANHA = {
     {
      "start": 0,
      "end": 0,
-     "text": "यमुना किनारे रूठी बैठी थीं,",
-     "roman": "Yamuna kinaare roothi baithi thin,"
+     "text": "राधिका भी यूँ ही रूठी थीं, न पलटीं एक बार,",
+     "roman": "Radhika bhi yoon hi roothi thin, na palteen ek baar,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा की तरफ़ पीठ करके।",
-     "roman": "Kanha ki taraf peeth karke."
+     "text": "बाँसुरी बजती रही, कान्हा बुलाते ही रहे।",
+     "roman": "baansuri bajti rahi, Kanha bulaate hi rahe."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "\"आज नहीं बोलूँगी।\"",
-     "roman": "\"Aaj nahi bolungi.\""
+     "text": "फूल ला कर रास्ते में रख दिए, देखा नहीं,",
+     "roman": "Phool la kar raaste mein rakh diye, dekha nahi,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कदंब से फूल गिरे...",
-     "roman": "Kadamb se phool gire..."
+     "text": "पर क़दम उनके भी उस दिन कुछ ज़रा धीमे ही थे।",
+     "roman": "par qadam unke bhi us din kuch zara dheeme hi the."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "नहीं पलटीं।",
-     "roman": "nahi palteen."
+     "text": "और फिर पीछे से वो आहट अचानक रुक गई,",
+     "roman": "Aur phir peechhe se wo aahat achaanak ruk gayi,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा ने पुकारा...",
-     "roman": "Kanha ne pukaara..."
+     "text": "बाँसुरी से जो न पलटीं, इस ख़मोशी से मुड़ीं।",
+     "roman": "baansuri se jo na palteen, is khamoshi se mudeen."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "नहीं पलटीं।",
-     "roman": "nahi palteen."
+     "text": "मैं भी घबरा कर मुड़ी, आहट जो उसकी रुक गई,",
+     "roman": "Main bhi ghabra kar mudi, aahat jo uski ruk gayi,"
     },
     {
      "start": 0,
      "end": 0,
-     "text": "पर बैठीं भी बस इतनी दूर...",
-     "roman": "Par baithin bhi bas itni door..."
+     "text": "वो तो जूते का खुला फ़ीता था बैठा बाँधने।",
+     "roman": "wo to joote ka khula feeta tha baitha baandhne."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कि उनकी आहट सुन सकें।",
-     "roman": "ki unki aahat sun sakein."
+     "text": "उसने पूछा, \"अब भी ग़ुस्सा?\" मैंने बोला, \"हाँ, बहुत,\"",
+     "roman": "Usne poochha, \"ab bhi gussa?\" Maine bola, \"haan, bahut,\""
     },
     {
      "start": 0,
      "end": 0,
-     "text": "रूठना भी एक बहाना है...",
-     "roman": "Roothna bhi ek bahaana hai..."
+     "text": "और फिर आगे चली मैं, और भी धीरे चली।",
+     "roman": "aur phir aage chali main, aur bhi dheere chali."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "पास बैठने का।",
-     "roman": "paas baithne ka."
+     "text": "थके हुए हो कभी, तो यहाँ चले आना।",
+     "roman": "Thake hue ho kabhi, to yahaan chale aana."
     },
     {
      "start": 0,
      "end": 0,
-     "text": "कान्हा की और बातें सुननी हों...",
-     "roman": "Kanha ki aur baatein sunni hon..."
-    },
-    {
-     "start": 0,
-     "end": 0,
-     "text": "तो फ़ॉलो कर लीजिए।",
-     "roman": "to follow kar lijiye."
+     "text": "फ़ॉलो कर लेना।",
+     "roman": "Follow kar lena."
     }
    ]
   }

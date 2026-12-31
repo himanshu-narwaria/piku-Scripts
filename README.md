@@ -18,7 +18,7 @@ A number never changes. New scripts are added at the next number (#233, #234, ..
 ## Verify the Kanha episodes
 
 1. Open **Kanha ki Duniya**. The overview shows progress, the three opening tunes and the fixed lines.
-2. Open an episode that is ready and read it. The scripts are being rewritten as poems, one at a time; the ones marked "Old draft" have nothing to verify yet.
+2. Open an episode and read it. All 12 are poems. (An episode without a "Form" line in the source shows as "Old draft" and can't be verified.)
 3. Press **Verified** (`V`), or **Needs a change** and write what should change.
 4. When you're done, press **Copy my review** on the overview and send the text.
 

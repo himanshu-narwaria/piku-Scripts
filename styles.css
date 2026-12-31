@@ -275,6 +275,8 @@ h3 { font-size: 15px; font-weight: 600; line-height: 1.45; }
 .poem .couplet .line-rom { font-size: .68em; line-height: 1.7; }
 .poem .only-rom .couplet .line-rom { font-size: .92em; }
 .poem .pause { margin: -14px 0; }
+.verse { display: block; padding-left: 1.1em; text-indent: -1.1em; }
+.half { display: inline-block; text-indent: 0; }
 
 .ep-side { display: flex; flex-direction: column; gap: 26px; font-size: 14.5px; }
 .note-card h2 { font-size: 18px; margin-bottom: 6px; }

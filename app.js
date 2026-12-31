@@ -1162,14 +1162,14 @@
     $('detail').innerHTML =
       '<header class="home-head">' +
         '<h1>Kanha ki Duniya</h1>' +
-        '<p class="home-lead">' + (old ? 'The scripts are being rewritten as poems, one at a time. Read the one that is ready, then mark it verified or say what should change.' : left ? 'Read an episode, then mark it verified or say what should change.' : 'You have checked every episode. Copy your review and paste it into the chat.') + '</p>' +
+        '<p class="home-lead">' + (old ? 'The scripts are being rewritten as poems. Read the ones that are ready, then mark each one verified or say what should change.' : left ? 'Read an episode, then mark it verified or say what should change.' : 'You have checked every episode. Copy your review and paste it into the chat.') + '</p>' +
         '<ol class="ep-strip" aria-label="Episodes">' + eps.map(v => {
           const s = verifyOf(v);
           return '<li><button type="button" class="' + (v.old ? 's-old' : 's-' + (s || 'none')) + '" data-open="' + v.id + '" title="' + esc(v.title) + '" aria-label="Episode ' + v.ep + ', ' + esc(v.title) + ', ' + (v.old ? 'old draft' : VERIFY_LABEL[s]) + '">' + pad(v.ep) + '</button></li>';
         }).join('') + '</ol>' +
         '<p class="home-count"><b>' + ok + '</b> verified <span>·</span> <b>' + change + '</b> to change <span>·</span> <b>' + left + '</b> to read' + (old ? ' <span>·</span> <b>' + old + '</b> waiting for a rewrite' : '') + '</p>' +
         '<div class="links">' +
-          (next ? '<button type="button" class="primary" data-open="' + next.id + '">' + (ok + change ? 'Continue with episode ' : old ? 'Read episode ' : 'Start with episode ') + pad(next.ep) + icon('right') + '</button>' : '') +
+          (next ? '<button type="button" class="primary" data-open="' + next.id + '">' + (ok + change ? 'Continue with episode ' : 'Start with episode ') + pad(next.ep) + icon('right') + '</button>' : '') +
           '<button type="button" class="' + (next ? 'outline' : 'primary') + '" id="copyReview">' + icon('copy') + 'Copy my review</button>' +
         '</div>' +
       '</header>' +
@@ -1212,9 +1212,11 @@
     const line = l => l.pause
       ? '<p class="pause">' + esc(l.pause) + '</p>'
       : '<div class="line-wrap' + (l.turn ? ' is-turn' : '') + '"><span class="line-dev" lang="hi">' + highlight(l.d) + '</span><span class="line-rom">' + highlight(l.r) + '</span></div>';
+    // On a narrow screen a line of verse breaks only at its own pause, where the subtitle breaks too.
+    const verse = (l, k) => '<span class="verse">' + (l.subs || [l]).map(s => '<span class="half">' + highlight(s[k]) + '</span>').join(' ') + '</span>';
     const couplet = c => c.pause
       ? '<p class="pause">' + esc(c.pause) + '</p>'
-      : '<div class="couplet"><p class="line-dev" lang="hi">' + c.lines.map(l => highlight(l.d)).join('<br>') + '</p><p class="line-rom">' + c.lines.map(l => highlight(l.r)).join('<br>') + '</p></div>';
+      : '<div class="couplet"><p class="line-dev" lang="hi">' + c.lines.map(l => verse(l, 'd')).join('') + '</p><p class="line-rom">' + c.lines.map(l => verse(l, 'r')).join('') + '</p></div>';
     const choice = L => '<label class="hook-card"><input type="radio" name="hook" value="' + L + '"' + (L === pick ? ' checked' : '') + '>' +
       '<span class="hook-body"><span class="hook-name">Hook ' + L + ' <small>' + esc(v.hooks[L].type) + '</small></span><span class="hook-text">' + esc(v.hooks[L].text) + '</span></span></label>';
     const pub = [['Cover', 'cover'], ['Caption', 'caption'], ['Source line', 'source'], ['Pinned comment', 'pinned'], ['YouTube title', 'youtube'], ['Hashtags', 'tags']];
